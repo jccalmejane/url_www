@@ -1,0 +1,617 @@
+[
+  {
+    "slug": "atelier-point-de-croix",
+    "name": "Atelier Point de Croix",
+    "img": "/media/activities/broderie.png",
+    "description": "Bienvenue aux débutantes comme aux expertes ! Nous vous invitons à partager la passion du Point de Croix dans un groupe convivial ; venez broder selon vos envies, nous y échangeons notre savoir-faire, nos idées et astuces.\n\nNous partageons nos anecdotes autour d’une tasse de thé et nos rires résonnent... D’un fil si fin, nous tissons des liens d’amitié. Chaque croix raconte une histoire, l’ouvrage brodé devient une toile de mémoire. Notre Atelier est ouvert à celles et ceux qui désirent découvrir cette passion.",
+    "practical": {
+      "animateur": "Corinne BRICHARD – 01 30 41 39 63 – 06 07 48 57 18 – corinne.brichard@wanadoo.fr",
+      "lieu": "Salle de la Ferme",
+      "cotisation": "15 €",
+      "horaires": "Mardi 14h-17h30"
+    },
+    "events": [
+      {
+        "date": "26-27 SEPT",
+        "title": "Exposition des ouvrages de l’atelier",
+        "desc": "Exposition des ouvrages de l’atelier Point de croix.",
+        "place": "Salle de la Ferme – Longvilliers"
+      }
+    ],
+    "journal": [],
+    "categorie": "Activités artistiques et manuelles"
+  },
+  {
+    "slug": "tricot",
+    "name": "Tricot « D’un fil à l’autre »",
+    "img": "/media/activities/kneating.png",
+    "description": "Apportez vos aiguilles, vos pelotes et vos modèles, et vous réaliserez un ouvrage simple ou plus élaboré au fil des séances : écharpe, pull, doudou…",
+    "practical": {
+      "animateur": "Albine PINSEEL – 06 20 19 98 65 – albine.pinseel@laposte.net",
+      "lieu": "Bibliothèque de Rochefort",
+      "cotisation": "15 €",
+      "horaires": "Mercredi 17h15-19h15"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités artistiques et manuelles"
+  },
+  {
+    "slug": "arts-plastiques",
+    "name": "Arts plastiques",
+    "img": "/media/activities/plastics.png",
+    "description": "Les enfants seront guidés dans une exploration artistique et créative. Ils pourront créer en découvrant des périodes artistiques, des techniques, des artistes, et seront sensibilisés à l’histoire de l’art. Utilisations de médiums variés : craies grasses ou sèches, objets de récupération, terre, gouache, aquarelle, feutres, calligraphie, collage, techniques mixtes.\n\nLes œuvres seront exposées en fin d’année à la bibliothèque de Rochefort.",
+    "practical": {
+      "public": "Enfants du CE2 à la 6e",
+      "animateur": "Isabelle MENARD – 06 87 71 07 13 – mysabelle@wanadoo.fr",
+      "lieu": "Ancien presbytère",
+      "cotisation": "210 € et 190 € pour le deuxième enfant. Stage : 160 € – 2h/jour sur 5 jours pendant les vacances scolaires (Groupe 1 : CP/CE1 – Groupe 2 : CE2/6e)",
+      "horaires": "Mercredi 10h-12h"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités artistiques et manuelles"
+  },
+  {
+    "slug": "dessin-et-peinture",
+    "name": "Atelier libre de Dessin et Peinture",
+    "img": "/media/activities/painting.png",
+    "description": "Autonomie et convivialité ! C’est ce que vous trouverez au sein de cet atelier libre, où toutes les techniques et les sujets s’expriment… avec à la clé de bien belles expos !",
+    "practical": {
+      "animateur": "Monique CRISTOFOLI – 06 67 10 17 06 – moniquecristofoli@gmail.com",
+      "lieu": "Ancien presbytère",
+      "cotisation": "35 €",
+      "horaires": "Adultes : lundi 14h-17h"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités artistiques et manuelles"
+  },
+  {
+    "slug": "couture",
+    "name": "Couture",
+    "img": "/media/activities/couture.png",
+    "description": "Si vous avez envie de vous essayer à la couture, n’hésitez pas, c’est une activité qui apporte tant de bienfaits : elle vous permettra de vous épanouir et vous offrira de vrais moments de plaisir et d’échanges avec le groupe. Sous l’œil expérimenté et les conseils avisés de Guylène, vous pourrez réaliser tous les projets dont vous rêvez. La couture plus qu’un hobby… une thérapie !",
+    "practical": {
+      "animateur": "Guylène de BLOEDT – 07 87 13 80 95 – missguigui.creations@gmail.com",
+      "contact": "Jacqueline LÉCUYER – 06 02 07 59 07 – jacqueline.lecuyer@wanadoo.fr",
+      "lieu": "Salle de la Ferme",
+      "cotisation": "Lundi 130 € – mercredi 150 € – samedi 120 € (si 10 personnes inscrites, sinon montant réactualisé)",
+      "horaires": "Lundis 19h-21h30 (14 séances) • mercredis 10h15-13h15 (16 séances) • samedis 9h15-12h15 (13 séances)"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités artistiques et manuelles"
+  },
+  {
+    "slug": "refection-de-siege",
+    "name": "Réfection de Sièges",
+    "img": "/media/activities/armchair.png",
+    "description": "Redonner du style à vos anciens sièges. Que vous soyez néophytes ou expérimentés, rejoignez-nous pour jouer du marteau et des ciseaux avec Jérémie, tapissier professionnel, qui vous guidera pas à pas.",
+    "practical": {
+      "animateur": "Jérémie BURGON – 06 76 18 40 72 – burgon.tapissier@gmail.com",
+      "contact": "Martine MERELLE – 06 81 38 18 85 – martine.merelle@gmail.com",
+      "lieu": "Salle de la Ferme",
+      "cotisation": "450 € si 8 à 10 personnes inscrites (sinon montant réactualisé)",
+      "horaires": "2 jeudis par mois, 13h-18h – 17 séances du 1er octobre au 10 juin",
+      "note": "10 places disponibles"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités artistiques et manuelles"
+  },
+  {
+    "slug": "patine-peinture-decorative",
+    "name": "Patine sur meubles / Peinture décorative",
+    "img": "/media/activities/patine.png",
+    "description": "Envie de relooker vos meubles et objets en pièce unique ? Sous l’œil expert de Valérie qui vous transmettra ses recettes d’atelier, vous découvrirez de nombreuses techniques de patine traditionnelle ou contemporaine. Vous pouvez vous initier au décor peint, trompe-l’œil, effets de matière, effets métallisés… Tout l’art de la peinture décorative à portée de main !",
+    "practical": {
+      "animateur": "Valérie LECLERCQ – 06 80 71 30 61 – valerieleclercq.deco@gmail.com",
+      "contact": "Sylvie THIBAUD – 06 75 70 26 51 – sylvie.thibaud@hotmail.com",
+      "lieu": "Salle des Fêtes",
+      "cotisation": "440 €",
+      "horaires": "1 lundi par mois, 9h-16h (9 séances)"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités artistiques et manuelles"
+  },
+  {
+    "slug": "culture-et-decouvertes",
+    "name": "Culture et Découvertes",
+    "img": "/media/activities/culture.png",
+    "description": "Découvrez les richesses patrimoniales, historiques, industrielles de notre territoire ! Les explications d’un guide accompagnateur et la convivialité d’un groupe sympathique offrent à chaque visite un moment fort, enrichissant et inoubliable. À vos agendas !",
+    "practical": {
+      "animateur": "Françoise MOULIN – 01 30 47 58 44 – 06 62 33 05 47 – famou78@gmail.com • Joëlle CAPY – 06 75 47 01 37 – jokpi@orange.fr",
+      "contact": "Michel MOULIN – 01 30 47 58 44 – 06 07 68 36 01 – famou78@gmail.com",
+      "cotisation": "10 € + sorties à partir de 25 €",
+      "horaires": "1 fois par mois et 3 à 4 grandes expositions parisiennes"
+    },
+    "events": [
+      {
+        "date": "JEU 24 SEPT 2026",
+        "title": "Journée dans le Vexin",
+        "desc": "Visite théâtralisée du village de Genainville « Sur les pas de Rodolphe Salis » (propriétaire du Chat Noir à Montmartre). Domaine de Villarceaux à Chaussy."
+      },
+      {
+        "date": "VEN 16 OCT 2026",
+        "title": "Histoire du Louvre",
+        "desc": "Histoire du Louvre au gré de son architecture. Jardins des Champs-Élysées."
+      },
+      {
+        "date": "JEU 19 NOV 2026",
+        "title": "Église Sainte-Thérèse d’Elisabethville",
+        "desc": "À Aubergenville (78). Maisonnettes des Sœurs Boulanger à Gargenville (78)."
+      },
+      {
+        "date": "VEN 27 NOV 2026",
+        "title": "Exposition Paul Cézanne",
+        "desc": "« Cézanne et nous » au Grand Palais."
+      },
+      {
+        "date": "VEN 11 DÉC 2026",
+        "title": "Musée de la Libération de Paris",
+        "desc": "Général Leclerc – Jean Moulin, et maison-atelier Jean Lurçat."
+      },
+      {
+        "date": "VEN 8 JAN 2027",
+        "title": "Exposition Mary Cassatt",
+        "desc": "« Le choix de l'indépendance », au musée d'Orsay."
+      },
+      {
+        "date": "JEU 21 JAN 2027",
+        "title": "Hôtel Kergorlay-Langsdorff et Musée Clemenceau",
+        "desc": "Visite de l'hôtel Kergorlay-Langsdorff, puis du musée Clemenceau."
+      },
+      {
+        "date": "VEN 26 FÉV 2027",
+        "title": "Vie Romantique et Gustave Moreau",
+        "desc": "Musée de la Vie Romantique et musée Gustave Moreau."
+      },
+      {
+        "date": "JEU 18 MARS 2027",
+        "title": "Journée à Montargis",
+        "desc": "Visite guidée de « la Venise du Gâtinais » aux 131 ponts et passerelles. Musée de Chine. Découverte de la véritable prasline."
+      },
+      {
+        "date": "VEN 2 AVR 2027",
+        "title": "Expositions Marie Laurencin et Bruxelles 1900",
+        "desc": "Marie Laurencin au musée du Luxembourg et Bruxelles 1900 au Petit Palais."
+      },
+      {
+        "date": "23 OU 29 AVR 2027",
+        "title": "Journée à Châteaudun",
+        "desc": "Le château et les grottes du Foulon (vendredi 23 ou jeudi 29 avril, à confirmer)."
+      },
+      {
+        "date": "JEU 20 MAI 2027",
+        "title": "Journée à Milly-la-Forêt",
+        "desc": "Le Cyclop, l'Écomusée des pompiers et la chapelle Saint-Blaise-des-Simples."
+      },
+      {
+        "date": "1-4 JUIN 2027",
+        "title": "Séjour en Berry",
+        "desc": "Bourges (quartier historique, palais Jacques-Cœur, cathédrale, les Marais) • Menetou-Salon (château et dégustation, village des potiers de La Borne, « Cathédrale » de Jean Linard à Neuvy-Deux-Clochers) • Mehun-sur-Yèvre (cité médiévale, cité de la porcelaine) • Valençay (château et parc)."
+      }
+    ],
+    "journal": [],
+    "categorie": "Activités culturelles"
+  },
+  {
+    "slug": "genealogie",
+    "name": "Généalogie",
+    "img": "/media/activities/genealogy.png",
+    "description": "L’histoire familiale vous passionne ? Vous êtes curieux du passé ? Débutants ou initiés, cet atelier est pour vous : apprenons à utiliser ensemble toutes les ressources numérisées. Avec l’émulation du groupe pour s’organiser, se « débloquer » et progresser dans vos recherches !",
+    "practical": {
+      "public": "Adultes et jeunes à partir de 14 ans",
+      "animateur": "Joëlle CAPY – 06 75 47 01 37 – jokpi@orange.fr",
+      "lieu": "Maison d’Isabelle",
+      "cotisation": "15 €",
+      "horaires": "1 jeudi par mois, 14h-16h30 (9 séances)"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités culturelles"
+  },
+  {
+    "slug": "rencontres-poesie-chansons",
+    "name": "Rencontres en Poésie et Chansons",
+    "img": "/media/activities/poetry.png",
+    "description": "Si vous avez envie d’écrire, de dire, de chanter un poème ou un texte qui vous touche, ou tout simplement d’écouter, venez nous rejoindre. Chaque mois, dans un esprit de partage bienveillant, une soirée à thème réunit passionnés et amateurs de poésie sous toutes ses formes.",
+    "practical": {
+      "animateur": "Joëlle CAPY – 06 75 47 01 37 – jokpi@orange.fr",
+      "lieu": "Bibliothèque de Rochefort",
+      "cotisation": "15 €",
+      "horaires": "1 vendredi par mois, 20h30 (9 séances)"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités culturelles"
+  },
+  {
+    "slug": "theatre-enfants",
+    "name": "Théâtre enfants",
+    "img": "/media/activities/theatre-enfants.png",
+    "description": "Les enfants découvrent le théâtre de manière ludique et adaptée (jeux créatifs, jeux d’expression, jeux vocaux). Ils seront amenés progressivement à apprendre un texte pour se produire sur scène en fin d’année.",
+    "practical": {
+      "public": "Enfants",
+      "animateur": "Isabelle MÉNARD – 06 87 71 07 13 – mysabelle@wanadoo.fr",
+      "lieu": "Salle des Fêtes",
+      "cotisation": "220 € – 200 € pour le 2e enfant. Stage : 160 € – 2h/jour sur 5 jours pendant les vacances scolaires",
+      "horaires": "Jeudi 16h45-18h",
+      "note": "Isabelle propose éventuellement d’accompagner les enfants de la sortie de l’école à 16h30 jusqu’à la salle, sous réserve d’une autorisation parentale signée."
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités culturelles"
+  },
+  {
+    "slug": "theatre-ados",
+    "name": "Théâtre ados",
+    "img": "/media/activities/theatre-ados.png",
+    "description": "As-tu envie d’exprimer ta créativité et ton imaginaire ? Alors, viens nous rejoindre. Les lycéens qui le souhaitent peuvent expérimenter les textes qu’ils présentent au bac. En juin, tous en scène devant un public.",
+    "practical": {
+      "public": "Ados",
+      "animateur": "Isabelle MÉNARD – 06 87 71 07 13 – mysabelle@wanadoo.fr",
+      "lieu": "Salle des Fêtes",
+      "cotisation": "220 € – 200 € pour le 2e enfant. Stage : 160 € – 2h/jour sur 5 jours pendant les vacances scolaires",
+      "horaires": "Jeudi 18h45-20h15"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités culturelles"
+  },
+  {
+    "slug": "theatre-adultes",
+    "name": "Théâtre adultes",
+    "img": "/media/activities/theatre.png",
+    "description": "Motivé et prêt à vivre une aventure ? Envie de participer à la création d’une pièce de théâtre ? Atelier convivial animé par Isabelle, ancienne comédienne professionnelle, professeur de théâtre depuis 25 ans.",
+    "practical": {
+      "public": "Adultes",
+      "animateur": "Isabelle MÉNARD – 06 87 71 07 13 – mysabelle@wanadoo.fr",
+      "lieu": "Salle des Fêtes",
+      "cotisation": "210 €",
+      "horaires": "Jeudi 20h30-22h30"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités culturelles"
+  },
+  {
+    "slug": "theatre-jeux-improvisations",
+    "name": "Théâtre, jeux et improvisations",
+    "img": "/media/activities/theatre-impro.png",
+    "description": "S’exercer ou se perfectionner à l’art théâtral à travers des exercices d’expressions, de dictions, d’improvisations… sans avoir les contraintes d’un engagement sur le long terme.",
+    "practical": {
+      "public": "Adultes",
+      "animateur": "Isabelle MÉNARD – 06 87 71 07 13 – mysabelle@wanadoo.fr",
+      "lieu": "Salle des Fêtes",
+      "cotisation": "180 € – gratuit pour les adhérents du cours du jeudi",
+      "horaires": "Mardi 20h30-21h30"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités culturelles"
+  },
+  {
+    "slug": "piano",
+    "name": "Piano",
+    "img": "/media/activities/piano.png",
+    "description": "Découvrez la joie de jouer du piano dès les premières leçons ! Grâce à une pédagogie adaptée, chacun progresse à son rythme et développe sa sensibilité musicale. Que vous soyez débutant ou déjà musicien, les cours s’adaptent à votre rythme et à vos envies. Venez découvrir un instrument passionnant !",
+    "practical": {
+      "public": "Enfants et adultes",
+      "animateur": "Thomas SOLTANI – 06 52 06 84 67 – soltanithomas@hotmail.com",
+      "contact": "Catherine MARIAU – 06 40 25 11 04 – c.mariau@wanadoo.fr",
+      "lieu": "Salle Rabette",
+      "cotisation": "700 € ou 1er versement de 234 € et deux trimestres à 233 €",
+      "horaires": "Mercredi toute la journée et samedi matin – horaires à déterminer"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités musicales"
+  },
+  {
+    "slug": "guitare-et-guitare-basse",
+    "name": "Guitare et Guitare basse",
+    "img": "/media/activities/guitar.png",
+    "description": "Classique ou électrique, l’apprentissage de la guitare est à la fois ludique et sérieux avec Christophe. Ses conseils et sa pédagogie vous feront progresser très vite !",
+    "practical": {
+      "public": "Enfants et adultes",
+      "animateur": "Christophe AUBERT – 06 32 90 71 89 – lordkris007@yahoo.com",
+      "contact": "Catherine MARIAU – 06 40 25 11 04 – c.mariau@wanadoo.fr",
+      "lieu": "Salle Rabette",
+      "cotisation": "780 € ou 1er versement de 260 € et deux trimestres à 260 €",
+      "horaires": "Mercredi et vendredi, horaires à déterminer (cours individuels de 30 mn – 30 séances)"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités musicales"
+  },
+  {
+    "slug": "batterie",
+    "name": "Batterie",
+    "img": "/media/activities/drums.png",
+    "description": "Des rythmes vous trottent dans la tête ? Une énergie explosive ? Envie de donner la cadence ? Mettez-vous aux commandes, c’est vous qui entrez en scène : blues, funk, rock…",
+    "practical": {
+      "public": "Enfants, ados, adultes – débutants",
+      "animateur": "Christophe AUBERT – 06 32 90 71 89 – lordkris007@yahoo.com",
+      "contact": "Catherine MARIAU – 06 40 25 11 04 – c.mariau@wanadoo.fr",
+      "lieu": "Salle Rabette",
+      "cotisation": "780 € ou 1er versement de 260 € et deux trimestres à 260 €",
+      "horaires": "Jours et horaires à déterminer (cours individuels de 30 mn – 30 séances)"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités musicales"
+  },
+  {
+    "slug": "atelier-blues",
+    "name": "Atelier Blues",
+    "img": "/media/activities/blues.png",
+    "description": "Tu joues de la guitare, de la basse, de l’harmonica, de la batterie, du saxophone ou autres, tu chantes... Tu aimes le blues et souhaites le partager en formation blues sur du standard : Hey Joe (Jimi Hendrix), Boom-Boom (John Lee Hooker), Peter Gunn, Blues Brothers. La musique est meilleure quand elle est partagée !",
+    "practical": {
+      "animateur": "Christophe AUBERT – 06 32 90 71 89 – lordkris007@yahoo.com",
+      "contact": "Catherine MARIAU – 06 40 25 11 04 – c.mariau@wanadoo.fr",
+      "lieu": "Salle Rabette",
+      "cotisation": "378 € ou 1er versement de 126 € et deux trimestres à 126 €",
+      "horaires": "Jours et horaires à déterminer",
+      "note": "Minimum d’inscrits : 4"
+    },
+    "events": [
+      {
+        "date": "14 DÉC",
+        "title": "Concert Atelier Blues",
+        "desc": "Restitution de l’atelier – entrée libre.",
+        "place": "Auditorium municipal"
+      }
+    ],
+    "journal": [
+      {
+        "date": "Juin 2026",
+        "title": "Répétition de fin de saison",
+        "text": "Dernière répétition avant l’été — merci à tous les participants !",
+        "photos": [
+          "/media/activities/blues.png"
+        ]
+      }
+    ],
+    "categorie": "Activités musicales"
+  },
+  {
+    "slug": "eveil-musical",
+    "name": "Éveil Musical",
+    "img": "/media/activities/musicawakening.png",
+    "description": "Maracas, tambourins, triangle… Pieds et mains guident le rythme pour un apprentissage ludique et sensoriel, grâce à la passion communicative de Christophe.",
+    "practical": {
+      "animateur": "Christophe AUBERT – 06 32 90 71 89 – lordkris007@yahoo.com",
+      "contact": "Catherine MARIAU – 06 40 25 11 04 – c.mariau@wanadoo.fr",
+      "lieu": "École de Longvilliers",
+      "cotisation": "408 € ou 1er versement de 136 € et deux trimestres à 136 €",
+      "horaires": "Mardi 17h15",
+      "note": "Minimum d’inscrits : 4"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités musicales"
+  },
+  {
+    "slug": "jeux-musicaux",
+    "name": "Jeux musicaux",
+    "img": "/media/activities/musicgames.png",
+    "description": "Musiciens en herbe, venez faire de la musique avec l’univers coloré et rythmé de Christophe. Chants et chansons mi-groupe de rock avec batterie, guitare, micro et set de table DJ. Initiation à la musique brésilienne.",
+    "practical": {
+      "public": "Enfants de 6-8 ans",
+      "animateur": "Christophe AUBERT – 06 32 90 71 89 – lordkris007@yahoo.com",
+      "contact": "Catherine MARIAU – 06 40 25 11 04 – c.mariau@wanadoo.fr",
+      "lieu": "Salle Rabette",
+      "cotisation": "408 € ou 1er versement de 136 € et deux trimestres à 136 €",
+      "horaires": "Mercredi 10h-10h45",
+      "note": "Minimum d’inscrits : 4"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités musicales"
+  },
+  {
+    "slug": "sophrologie",
+    "name": "Sophrologie",
+    "img": "/media/activities/sophro.png",
+    "description": "Adultes — Accordez-vous un rendez-vous avec vous... Méthode psychocorporelle qui s’adapte aux besoins de chacun, basée sur la respiration, la décontraction musculaire, associées à des postures, des visualisations en pleine conscience.\n\nAdos et enfants — Isabelle est sophrologue diplômée et formée à la Sophrologie Ludique. Cette méthode est particulièrement adaptée aux difficultés éprouvées par les enfants et les adolescents. Ils apprennent des techniques utiles pour faire face aux situations qui les perturbent. Ils sont accompagnés dans le développement de leurs compétences relationnelles et scolaires (agitation, anxiété, sommeil, timidité, conflits, peur). La sophrologie les aide à communiquer de façon constructive avec les autres, à réguler leurs émotions.",
+    "practical": {
+      "public": "Adultes, ados et enfants",
+      "animateur": "Isabelle MÉNARD – 06 87 71 07 13 – mysabelle@wanadoo.fr",
+      "lieu": "Salle de la Ferme",
+      "cotisation": "Adultes : 260 € pour 1 cours – stage 90 €, 2h/jour sur 4 jours (week-end hors vacances scolaires). Enfants et ados : 50 €/séance en individuel (45 € à partir de 8 séances) – stages pendant les vacances scolaires : enfant 20 € (1h/jour sur 5 jours), ados 25 € (1h ou 1h30/jour sur 5 jours)",
+      "horaires": "Adultes : jeudi 10h15-11h45 ou lundi 20h15-21h30. Enfants et ados : suivi individuel sur rendez-vous ou en stage"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités sportives et de bien-être"
+  },
+  {
+    "slug": "golf",
+    "name": "Golf",
+    "img": "/media/activities/golf.png",
+    "website": "https://www.golfeurs-de-la-remarde.com/",
+    "description": "Rejoignez les Golfeurs de la Remarde ! C’est permettre au plus grand nombre de joueuses et de joueurs de bénéficier de conditions financières attractives sur le magnifique golf de Rochefort, de participer à des rencontres amicales et sportives en Île-de-France, de profiter des voyages que nous organisons deux fois par an et de rencontrer dans des circonstances conviviales d’autres personnes qui partagent la même passion.",
+    "practical": {
+      "contact": "Michel MESNEAU – 06 74 53 31 47 – contact@golfeurs-de-la-remarde.com – www.golfeurs-de-la-remarde.com",
+      "cotisation": "40 €, 2e personne 25 €, 6 € pour mineurs de -18 ans ou étudiant de -25 ans"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités sportives et de bien-être"
+  },
+  {
+    "slug": "gym-kine",
+    "name": "Gym Kiné",
+    "img": "/media/activities/kine.png",
+    "description": "Étirements, gainage, relaxation… Cette gymnastique douce et assouplissante saura préserver votre santé. Elle cible particulièrement la prévention pour les maux du dos, grâce à l’expérience d’un professeur kiné.",
+    "practical": {
+      "animateur": "Yannick LE GUILLOU",
+      "contact": "Jacqueline DAELE – 06 18 72 51 45 – jdaele@orange.fr",
+      "lieu": "Salle des Fêtes",
+      "cotisation": "195 €",
+      "horaires": "Mercredi 19h15-20h15"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités sportives et de bien-être"
+  },
+  {
+    "slug": "marche-dynamique",
+    "name": "Marche dynamique",
+    "img": "/media/activities/fastwalk.png",
+    "description": "Dans le cadre idéal de Rochefort, Longvilliers et leurs environs, profitez des bienfaits de la nature grâce à une marche dynamique. Encadré par Yvonne et Marc, le groupe se retrouve tous les mardis et vendredis matin pour une marche d’environ 10 km et 2h sur des parcours variés et renouvelés afin d’apprécier la diversité des panoramas. Plaisir assuré dans une ambiance très conviviale.",
+    "practical": {
+      "contact": "Marc HENRY – 06 74 67 76 30 • Yvonne HENRY – 06 78 00 56 08 – marc-yvonne.henry@wanadoo.fr",
+      "lieu": "RDV au départ de la marche à 9h",
+      "cotisation": "10 €",
+      "horaires": "Mardi et vendredi : départ à 9h"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités sportives et de bien-être"
+  },
+  {
+    "slug": "yoga",
+    "name": "Yoga",
+    "img": "/media/activities/yoga.png",
+    "description": "Le yoga vise à mettre en harmonie les différents aspects de notre être par l’apaisement des fluctuations du mental. Abordable par tous, quel que soit l’âge, les mouvements sont réalisés en conscience, guidés par le souffle, un chemin qui mène à mieux connaître son corps en respectant ses limites.\n\nLes bienfaits du yoga sur la santé sont nombreux : assouplissement, renforcement musculaire, allongement de l’axe vertébral, augmentation de la capacité pulmonaire, stimulation des organes internes, développement de l’attention et de la concentration…\n\nFormée à l’Institut français de yoga (IFY), Patricia transmet un yoga traditionnel et adapté à la vie occidentale, dans une démarche qui respecte la personne, ses besoins et ses aspirations.",
+    "practical": {
+      "animateur": "Patricia KALACHE – 06 83 61 56 56 – patkalache@yahoo.fr",
+      "contact": "Catherine MARIAU – 06 40 25 11 04 – c.mariau@wanadoo.fr",
+      "lieu": "Salle de la Ferme",
+      "cotisation": "320 €",
+      "horaires": "Mercredi 19h-20h – 2e cours 20h-21h",
+      "note": "Nouveau ! 20 places disponibles, soit 10 par cours"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités sportives et de bien-être"
+  },
+  {
+    "slug": "tir-a-larc",
+    "name": "Tir à l’arc",
+    "img": "/media/activities/archery.png",
+    "website": "https://lesarchersdeguilerouge.sportsregions.fr/",
+    "description": "Sport de patience, d’adresse et de concentration, le tir à l’arc est à la portée de tous, en loisir ou en compétition. La Compagnie des Archers de Gui Le Rouge sera heureuse de vous accueillir sur son terrain permanent et de vous proposer une initiation encadrée d’entraîneurs diplômés afin de vous faire progresser et de vous accompagner dans la découverte du parcours nature et 3D.",
+    "practical": {
+      "public": "Enfants, ados, adultes",
+      "contact": "Francine PIRON – 06 68 34 78 68 – lesarchersdeguilerouge@outlook.com",
+      "lieu": "Route de Bullion (face aux Petits Chaillots)",
+      "cotisation": "Jeunes 83 € – adultes 124 €. Tarifs indicatifs, à vérifier sur le site lesarchersdeguilerouge.sportsregions.fr",
+      "horaires": "Samedi (horaires variables), initiation à partir de 14h30"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités sportives et de bien-être"
+  },
+  {
+    "slug": "marche-douce",
+    "name": "Marche douce & Nature",
+    "img": "/media/activities/slowwalk.png",
+    "description": "La marche douce, animée par Bénédicte, s’adresse à toutes celles et ceux qui souhaitent marcher dans une ambiance sympathique, à leur rythme, sur un petit parcours (3 à 6,5 km) avec un dénivelé limité et à allure modérée, pour profiter au mieux de la nature environnante. Pour répondre aux amateurs(-trices) de circuits courts, la marche se fait encore plus douce un vendredi sur deux (maximum 4 km) !",
+    "practical": {
+      "animateur": "Bénédicte DOREY – 06 81 60 00 46 – au-fil-des-sentiers@orange.fr",
+      "lieu": "RV au départ de la marche, précisé chaque mercredi par courriel",
+      "cotisation": "10 €",
+      "horaires": "Vendredi 9h15"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités sportives et de bien-être"
+  },
+  {
+    "slug": "stretching-pilates-gym-tonic",
+    "name": "Stretching & Pilates / Gym Tonic",
+    "img": "/media/activities/stretching.png",
+    "description": "Envie d’une activité physique qui allie détente et tonicité ? Isabelle vous concocte un fameux programme. Le lundi : séance axée sur les étirements avec base Pilates. Le jeudi : cardio abdos fessiers (renforcement musculaire tonique espacé d’intervalles de récupération, inspiré du fameux HIIT, High Intensity Interval Training, adapté à chacun en fonction de son âge et de sa forme). Un cours au choix ou les deux.",
+    "practical": {
+      "animateur": "Isabelle GODEAU – 06 60 12 31 42 – ilaboriegodeau@bbox.fr",
+      "lieu": "Salle de la Ferme",
+      "cotisation": "200 € pour 1 cours par semaine, -10 % sur un 2e cours",
+      "horaires": "Lundi 19h-20h : Stretching & Pilates • jeudi 9h-10h : Gym Tonic"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités sportives et de bien-être"
+  },
+  {
+    "slug": "gym-zen-equilibre",
+    "name": "Gym Zen Équilibre",
+    "img": "/media/activities/gymzen.png",
+    "description": "À chaque âge, tout est possible ! Cette activité renforce et assouplit en douceur les principaux muscles de votre corps en prenant conscience de votre respiration, avec des ateliers d’équilibre, de mémoire et différentes techniques douces.",
+    "practical": {
+      "animateur": "Isabelle GODEAU – 06 60 12 31 42 – ilaboriegodeau@bbox.fr",
+      "lieu": "Salle de la Ferme",
+      "cotisation": "200 € pour 1 cours par semaine, -10 % sur un 2e cours",
+      "horaires": "Mardi 9h30-10h30"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités sportives et de bien-être"
+  },
+  {
+    "slug": "pilates",
+    "name": "Pilates",
+    "img": "/media/activities/pilates.png",
+    "description": "La méthode Pilates développe et entretient harmonieusement votre corps au fil des séances. Grâce à une respiration lente et régulière, les exercices s’enchaînent en pleine conscience et avec fluidité. Les muscles profonds, stabilisateurs du bassin, des épaules et de la colonne vertébrale retrouvent leur véritable fonction. Les douleurs dorsales finissent par disparaître, la silhouette se transforme. Très vite, on ressent détente, bien-être et union entre le corps et l’esprit. Isabelle, professeur agréé FPMP, vous coachera au sein d’un petit groupe (max 8 pers.).",
+    "practical": {
+      "animateur": "Isabelle GODEAU – 06 60 12 31 42 – ilaboriegodeau@bbox.fr",
+      "lieu": "Salle de la Ferme",
+      "cotisation": "345 €. Stages ponctuels : le samedi 10h-11h30, 20 € le cours",
+      "horaires": "Lundi 10h-11h / 11h-12h / 17h15-18h15 • mardi 19h-20h / 20h15-21h15 • mercredi 9h-10h / 18h-19h (avancé) • vendredi 10h-11h / 11h-12h"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités sportives et de bien-être"
+  },
+  {
+    "slug": "billard-francais",
+    "name": "Billard Français",
+    "img": "/media/activities/billard.png",
+    "description": "Se retrouver, trouver des partenaires, chercher des solutions pour remporter la partie… Moment de détente et de concentration à la fois, le billard français, appelé aussi « billard carambole », vous ouvre ses portes tous les jours en accès libre. Avis aux amateurs, débutants ou expérimentés !",
+    "practical": {
+      "public": "Adultes et plus de 14 ans",
+      "contact": "Hubert CALU – 06 71 34 06 63 – hubert.calu@orange.fr",
+      "lieu": "Ancien presbytère",
+      "cotisation": "35 €",
+      "horaires": "Accès libre tous les jours"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités ludiques"
+  },
+  {
+    "slug": "bridge",
+    "name": "Bridge",
+    "img": "/media/activities/bridge.png",
+    "description": "Assurez vos enchères et fixez votre contrat ! Prenez garde, la défense est vigilante ! Débutants ou joueurs confirmés, venez découvrir et pratiquer les subtilités de ce jeu passionnant, dans une ambiance toujours conviviale.",
+    "practical": {
+      "animateur": "Martine MERELLE – 06 81 38 18 85 – martine.merelle@gmail.com",
+      "lieu": "Salle de la Ferme",
+      "cotisation": "20 €",
+      "horaires": "Lundi 14h-17h"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités ludiques"
+  },
+  {
+    "slug": "jardin-potager",
+    "name": "Jardin potager « Les petites pousses »",
+    "img": "/media/activities/garden.png",
+    "description": "Ouvert à tous, petits et grands, le Jardin de l’Union vous invite à biner, planter, désherber, arroser, surveiller, bichonner, patienter… récolter et déguster toutes les merveilles que vous aurez cultivées. Et jardiner à plusieurs, c’est plus sympa !",
+    "practical": {
+      "public": "Adultes, enfants > 7 ans",
+      "contact": "Michelle VINCENT – 06 20 88 85 92 – mickylaboulette@gmail.com • Anny POURSINOFF – 06 81 65 08 22 – anny.poursinoff@orange.fr",
+      "lieu": "Jardin de l’Union",
+      "cotisation": "15 €",
+      "horaires": "Samedi matin 11h-12h"
+    },
+    "events": [],
+    "journal": [],
+    "categorie": "Activités ludiques"
+  }
+]

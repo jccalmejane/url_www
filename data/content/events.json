@@ -1,0 +1,26 @@
+[
+  {
+    "date": "5 SEPT",
+    "title": "Forum de l’Union",
+    "desc": "Rencontrez les responsables d'activités et les animateurs, et inscrivez-vous. De 10h à 16h30.",
+    "place": "Salle de la Ferme – Longvilliers"
+  },
+  {
+    "date": "13 SEPT",
+    "title": "Goûter au Jardin",
+    "desc": "Un moment convivial au Jardin de l'Union, de 15h à 17h.",
+    "place": "Jardin de l’Union – Rochefort"
+  },
+  {
+    "date": "26-27 SEPT",
+    "title": "Exposition Point de Croix",
+    "desc": "Exposition des ouvrages de l'atelier Point de croix.",
+    "place": "Salle de la Ferme – Longvilliers"
+  },
+  {
+    "date": "21 NOV",
+    "title": "Assemblée Générale",
+    "desc": "Assemblée générale de l'association, à 10h.",
+    "place": "Salle de la Ferme – Longvilliers"
+  }
+]
