@@ -4,9 +4,10 @@ import { createHash, randomBytes } from "node:crypto"
 import { NextResponse } from "next/server"
 
 export async function GET() {
-  const tenant = process.env.MS_TENANT_ID
-  const clientId = process.env.MS_CLIENT_ID
-  const appUrl = process.env.APP_URL ?? "http://localhost:3010"
+  const tenant = process.env.MS_TENANT_ID?.trim()
+  const clientId = process.env.MS_CLIENT_ID?.trim()
+  // trim + retrait du / final : tolère les espaces glissés dans la config
+  const appUrl = (process.env.APP_URL ?? "http://localhost:3010").trim().replace(/\/$/, "")
   if (!tenant || !clientId) {
     return NextResponse.json(
       { erreur: "Connexion Microsoft non configurée (MS_TENANT_ID / MS_CLIENT_ID)" },

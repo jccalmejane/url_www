@@ -11,10 +11,10 @@ function versConnexion(appUrl: string, erreur: string) {
 }
 
 export async function GET(request: NextRequest) {
-  const appUrl = process.env.APP_URL ?? "http://localhost:3010"
-  const tenant = process.env.MS_TENANT_ID
-  const clientId = process.env.MS_CLIENT_ID
-  const clientSecret = process.env.MS_CLIENT_SECRET
+  const appUrl = (process.env.APP_URL ?? "http://localhost:3010").trim().replace(/\/$/, "")
+  const tenant = process.env.MS_TENANT_ID?.trim()
+  const clientId = process.env.MS_CLIENT_ID?.trim()
+  const clientSecret = process.env.MS_CLIENT_SECRET?.trim()
   if (!tenant || !clientId) return versConnexion(appUrl, "config")
 
   const code = request.nextUrl.searchParams.get("code")
