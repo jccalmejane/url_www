@@ -2,19 +2,19 @@
 
 ## Une seule fois
 
-1. **GitHub** : créer un dépôt vide `url_www` (privé) sur le compte perso de JC,
+1. **GitHub** : créer un dépôt vide `UnionRL-www` (privé) sur le compte perso de JC,
    sans README ni .gitignore. Donner l'URL à Claude, qui pousse le code.
 2. **Vercel** : sur vercel.com → « Sign up » → « Continue with GitHub » (compte
-   perso) → « Add New → Project » → importer `url_www` → AVANT de cliquer
+   perso) → « Add New → Project » → importer `UnionRL-www` → AVANT de cliquer
    Deploy, ouvrir « Environment Variables » et recopier une à une les lignes
    du fichier `.env.local` du projet (nom = valeur) :
    - `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`
    - `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `ADMIN_ALLOWED_EMAILS`
    - `OPENAI_API_KEY`, `OPENAI_MODEL`
-   - `APP_URL` : mettre provisoirement `https://url-www.vercel.app` (à corriger
+   - `APP_URL` : mettre provisoirement `https://unionrl-www.vercel.app` (à corriger
      à l'étape 3 si Vercel attribue un autre nom)
 3. **Après le premier déploiement** : noter l'adresse réelle attribuée
-   (ex. `https://url-www-xyz.vercel.app`) puis :
+   (ex. `https://unionrl-www-xyz.vercel.app`) puis :
    - corriger `APP_URL` dans Vercel (Settings → Environment Variables) et
      redéployer (Deployments → ⋯ → Redeploy) ;
    - dans Azure (app UnionRL-Events-API → Authentification), ajouter l'URI de
