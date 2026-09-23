@@ -56,9 +56,8 @@ export default function AdhesionDon() {
               <p className="text-xs text-muted-foreground">
                 Paiement en ligne sécurisé (3D Secure), gratuit pour
                 l’adhérent. Paiement en 3 fois possible, à 3 mois d’intervalle
-                (septembre, décembre, mars). Inscriptions en ligne à partir du
-                1er septembre — ou rendez-vous au Forum de l’Union, samedi
-                5 septembre 2026, salle de la Ferme à Longvilliers, 10h-16h30.
+                (septembre, décembre, mars). Les inscriptions pour la saison
+                2026-2027 sont ouvertes.
               </p>
             </CardContent>
           </Card>

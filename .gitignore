@@ -44,3 +44,6 @@ next-env.d.ts
 # qui ne doivent JAMAIS être poussés sur GitHub.
 /union-rl-vite-tailwind/
 /unionrl-events-api/
+
+# Dossier de travail hors projet
+/Claude outputs/

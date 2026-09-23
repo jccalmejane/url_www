@@ -86,7 +86,7 @@ export default function Header() {
         </div>
 
         {/* Barre de recherche IA, sous les rubriques */}
-        <div className="pb-3">
+        <div className="-mt-2 pb-3 md:-mt-8">
           <AiSearch />
         </div>
       </Container>

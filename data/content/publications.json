@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "la-lettre-de-jacqueline",
+    "titre": "La lettre de jacqueline",
+    "date": "",
+    "publiee": false,
+    "blocs": [
+      {
+        "type": "titre",
+        "texte": "La lettre de jacqueline "
+      },
+      {
+        "type": "texte",
+        "texte": "Votre texte…Je suis content"
+      },
+      {
+        "type": "image",
+        "src": "/media/publications/1790182257520-calmejane.jpg",
+        "legende": ""
+      },
+      {
+        "type": "espaceur"
+      },
+      {
+        "type": "galerie",
+        "photos": [],
+        "colonnes": 3,
+        "legende": ""
+      }
+    ]
+  }
+]

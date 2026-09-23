@@ -10,14 +10,7 @@
       "cotisation": "15 €",
       "horaires": "Mardi 14h-17h30"
     },
-    "events": [
-      {
-        "date": "26-27 SEPT",
-        "title": "Exposition des ouvrages de l’atelier",
-        "desc": "Exposition des ouvrages de l’atelier Point de croix.",
-        "place": "Salle de la Ferme – Longvilliers"
-      }
-    ],
+    "events": [],
     "journal": [],
     "categorie": "Activités artistiques et manuelles"
   },

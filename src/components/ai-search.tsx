@@ -82,7 +82,12 @@ export default function AiSearch() {
             aria-label="Poser une question sur l'association"
           />
         </div>
-        <Button type="submit" size="sm" className="rounded-2xl" disabled={enCours}>
+        <Button
+          type="submit"
+          size="sm"
+          className="rounded-2xl bg-accent text-accent-foreground hover:bg-accent/85"
+          disabled={enCours}
+        >
           {enCours ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (

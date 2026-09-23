@@ -1,10 +1,12 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, Camera, Globe, MapPin, MessageCircle } from "lucide-react"
+import { ArrowLeft, Camera, Globe, MapPin, MessageCircle, UserRound } from "lucide-react"
 import { activities, activityBySlug } from "@/content/activities"
 import { journalLettres } from "@/content/journal-lettres"
 import { events as actualites } from "@/content/events"
+import { comptesRendus } from "@/content/comptes-rendus"
+import ComptesRendus from "@/components/comptes-rendus"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import { Container, SectionTitle } from "@/components/primitives"
@@ -255,6 +257,22 @@ export default async function ActivityPage({
               </p>
             </div>
           )}
+
+          {/* Comptes rendus de visites (activités qui en publient) */}
+          {comptesRendus[activity.slug] && (
+            <ComptesRendus data={comptesRendus[activity.slug]} />
+          )}
+
+          {/* Accès à l'espace du responsable d'activité */}
+          <p className="mt-8 text-center">
+            <Link
+              href="/responsable"
+              className="inline-flex items-center gap-2 rounded-2xl border border-border bg-white px-4 py-2 text-sm font-medium text-primary shadow-sm hover:bg-muted"
+            >
+              <UserRound className="h-4 w-4" /> Espace responsable — publier sur
+              cette page
+            </Link>
+          </p>
         </Container>
       </section>
 

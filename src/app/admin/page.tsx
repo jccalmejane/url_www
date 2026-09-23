@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { CalendarDays, Mail, Palette, Home } from "lucide-react"
+import { CalendarDays, FilePlus2, Mail, Palette, Home } from "lucide-react"
 import { exigerAdmin } from "@/lib/admin-auth"
 import { Card, CardContent } from "@/components/ui/card"
 import { DeconnexionBouton } from "./deconnexion-bouton"
@@ -11,6 +11,13 @@ export const metadata: Metadata = {
 }
 
 const MENUS = [
+  {
+    href: "/admin/publications",
+    icon: FilePlus2,
+    titre: "Composer une publication",
+    detail:
+      "Rédiger une lettre d'information ou un communiqué avec des blocs (titres, textes, images, boutons) et le publier sur le site.",
+  },
   {
     href: "/admin/actualites",
     icon: CalendarDays,

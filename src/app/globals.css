@@ -144,10 +144,15 @@
   isolation: isolate;
 }
 
+/* `absolute` (et non `fixed`) : le filigrane reste ancré en haut de la page
+   et défile avec elle, au lieu de suivre l'écran. */
 .splash-bg::before {
   content: "";
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
   z-index: -40;
   pointer-events: none;
   background: url("/media/logocarre.png") no-repeat right -6% top +24% /

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { ExternalLink, FileText, Mail } from "lucide-react"
+import { Download, ExternalLink, FileText, Mail } from "lucide-react"
 import { newsletters } from "@/content/newsletters"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
@@ -44,6 +44,13 @@ export default function NewslettersPage() {
                     className="inline-flex items-center gap-1 rounded-lg border border-border bg-white px-3 py-1.5 font-medium text-primary shadow-sm hover:bg-muted"
                   >
                     <FileText className="h-4 w-4" /> Ouvrir le PDF
+                  </a>
+                  <a
+                    href={latest.pdf}
+                    download={`Lettre-Union-${latest.slug}.pdf`}
+                    className="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 font-medium text-white shadow-sm hover:bg-primary/90"
+                  >
+                    <Download className="h-4 w-4" /> Télécharger
                   </a>
                   {latest.url && (
                     <a
@@ -130,6 +137,15 @@ export default function NewslettersPage() {
                               </a>
                             ) : (
                               <span>Archive en ligne indisponible</span>
+                            )}
+                            {n.pdf && (
+                              <a
+                                href={n.pdf}
+                                download={`Lettre-Union-${n.slug}.pdf`}
+                                className="relative z-10 inline-flex items-center gap-1 rounded-lg border border-border px-2 py-0.5 text-xs font-medium text-primary hover:bg-muted"
+                              >
+                                <Download className="h-3.5 w-3.5" /> Télécharger
+                              </a>
                             )}
                             {n.pdf && n.url && (
                               <a

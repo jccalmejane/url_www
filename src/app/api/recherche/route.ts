@@ -61,7 +61,7 @@ Contact : secretariat@union-rochefort-longvilliers.com — Adresse : Union, Mair
 Président : Jean-Christophe Calmejane. Page vie de l'asso : /vie-de-lasso (organigramme, statuts /vie-de-lasso/statuts, règlement intérieur /vie-de-lasso/reglement-interieur).
 
 # Adhésion 2026-2027 (page /#adhesion)
-Adulte 25 €, 2e personne du couple 12 €, jeune (-18 ans) et étudiant (-25 ans) 8 €. Cotisation d'activité en plus (voir chaque activité). Paiement en ligne par carte (AssoConnect), chèque à l'ordre de l'UNION, PASS+ Yvelines (jusqu'à 80 € pour écoliers/étudiants), chèques ANCV. Inscriptions dès le 1er septembre et au Forum de l'Union (5 septembre 2026, salle de la Ferme à Longvilliers, 10h-16h30). L'exercice va du 1er septembre au 31 août.
+Adulte 25 €, 2e personne du couple 12 €, jeune (-18 ans) et étudiant (-25 ans) 8 €. Cotisation d'activité en plus (voir chaque activité). Paiement en ligne par carte (AssoConnect), chèque à l'ordre de l'UNION, PASS+ Yvelines (jusqu'à 80 € pour écoliers/étudiants), chèques ANCV. Les inscriptions pour la saison 2026-2027 sont ouvertes (le Forum annuel de septembre est passé). L'exercice va du 1er septembre au 31 août.
 
 # Prochains événements (page /#events)
 ${lignesActualites.join("\n")}

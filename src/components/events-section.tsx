@@ -2,7 +2,7 @@ import Link from "next/link"
 import { MapPin } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Container, SectionTitle } from "@/components/primitives"
-import { events } from "@/content/events"
+import { actualitesAffichees } from "@/content/events"
 import { activityBySlug } from "@/content/activities"
 
 export default function EventsSection() {
@@ -15,7 +15,7 @@ export default function EventsSection() {
           subtitle="Retrouvez ici nos prochains rendez-vous."
         />
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {events.map((ev) => (
+          {actualitesAffichees.map((ev) => (
             <Card
               key={ev.title}
               className={`rounded-2xl ${ev.image ? "overflow-hidden pt-0" : ""}`}
