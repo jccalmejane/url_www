@@ -2,6 +2,25 @@ import { Users, Target, Map } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Container, SectionTitle } from "@/components/primitives"
 
+// Collectivités qui soutiennent l'Union : logo, nom affiché et site officiel.
+const PARTENAIRES = [
+  {
+    nom: "Rochefort-en-Yvelines",
+    logo: "/media/armes-rochefort.jpg",
+    site: "https://www.rey78.fr/",
+  },
+  {
+    nom: "Longvilliers",
+    logo: "/media/armes-longvilliers.png",
+    site: "https://www.longvilliers.fr/",
+  },
+  {
+    nom: "Rambouillet Territoires",
+    logo: "/media/armes-parc-chevreuse.png",
+    site: "https://www.rt78.fr/",
+  },
+]
+
 export default function UnionSection() {
   const features = [
     {
@@ -74,26 +93,27 @@ export default function UnionSection() {
           ))}
         </div>
 
-        {/* Blasons */}
-        <div className="mt-10 grid grid-cols-3 items-center justify-items-center gap-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/media/armes-rochefort.jpg"
-            alt="Blason Rochefort-en-Yvelines"
-            className="h-24 w-auto md:h-28 object-contain drop-shadow"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/media/armes-longvilliers.png"
-            alt="Blason Longvilliers"
-            className="h-24 w-auto md:h-28 object-contain drop-shadow"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/media/armes-parc-chevreuse.png"
-            alt="Parc naturel régional de la Haute Vallée de Chevreuse"
-            className="h-24 w-auto md:h-28 object-contain drop-shadow"
-          />
+        {/* Blasons de nos partenaires — cliquables vers leur site */}
+        <div className="mt-10 grid grid-cols-3 items-start justify-items-center gap-6">
+          {PARTENAIRES.map((p) => (
+            <a
+              key={p.nom}
+              href={p.site}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col items-center gap-2 text-center"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={p.logo}
+                alt={p.nom}
+                className="h-24 w-auto object-contain drop-shadow transition-transform duration-300 group-hover:scale-105 md:h-28"
+              />
+              <span className="text-sm font-semibold text-white drop-shadow group-hover:underline">
+                {p.nom}
+              </span>
+            </a>
+          ))}
         </div>
       </Container>
     </section>
