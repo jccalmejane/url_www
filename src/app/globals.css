@@ -199,3 +199,33 @@
   background-color: var(--primary) !important;
   color: #fff !important;
 }
+
+/* Lettres d'information (publications) : le contenu est du HTML « e-mail »
+   à styles en ligne ; on rétablit ce que la remise à zéro de Tailwind efface. */
+.lettre ul {
+  list-style: disc;
+  padding-left: 1.5em;
+}
+.lettre ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+.lettre p {
+  margin: 0 0 0.5em;
+}
+.lettre b,
+.lettre strong {
+  font-weight: bold;
+}
+.lettre a {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .lettre-colonnes {
+    grid-template-columns: 1fr !important;
+  }
+  .lettre-bloc {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}

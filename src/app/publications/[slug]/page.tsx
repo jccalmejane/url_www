@@ -51,7 +51,7 @@ export default async function PublicationPage({
               )}
               <h1 className="text-3xl font-bold sm:text-4xl">{publication.titre}</h1>
             </header>
-            <PublicationRendu blocs={publication.blocs} />
+            <PublicationRendu blocs={publication.blocs} theme={publication.theme} />
           </article>
         </Container>
       </section>

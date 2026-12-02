@@ -1,94 +1,84 @@
-import Link from "next/link"
-import type { Bloc } from "@/content/publications"
+import type { Bloc, BlocColonnes, Theme } from "@/content/publications"
+import {
+  ECART,
+  MARGE,
+  PROPORTIONS,
+  blocHtml,
+  largeursColonnes,
+  themeComplet,
+  type OptionsRendu,
+  type ThemeComplet,
+} from "@/lib/newsletter-rendu"
 
-// Rendu d'un bloc — utilisé à l'identique dans l'éditeur (aperçu) et sur
-// la page publique, pour que l'administrateur voie exactement le résultat.
-export function BlocRendu({ bloc }: { bloc: Bloc }) {
-  switch (bloc.type) {
-    case "titre":
-      return (
-        <h2 className="rounded-xl bg-primary px-4 py-2 text-xl font-bold text-white">
-          {bloc.texte}
-        </h2>
-      )
-    case "texte":
-      return (
-        <p className="whitespace-pre-line leading-relaxed text-muted-foreground">
-          {bloc.texte}
-        </p>
-      )
-    case "image":
-      return (
-        <figure>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={bloc.src}
-            alt={bloc.legende ?? ""}
-            className="w-full rounded-2xl border border-border"
-          />
-          {bloc.legende && (
-            <figcaption className="mt-2 text-center text-sm italic text-muted-foreground">
-              {bloc.legende}
-            </figcaption>
-          )}
-        </figure>
-      )
-    case "galerie": {
-      const cols = bloc.colonnes === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"
-      if (bloc.photos.length === 0) return null
-      return (
-        <figure>
-          <div className={`grid grid-cols-2 gap-3 ${cols}`}>
-            {bloc.photos.map((src) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={src}
-                src={src}
-                alt=""
-                loading="lazy"
-                className="h-40 w-full rounded-xl border border-border object-cover"
-              />
-            ))}
-          </div>
-          {bloc.legende && (
-            <figcaption className="mt-2 text-center text-sm italic text-muted-foreground">
-              {bloc.legende}
-            </figcaption>
-          )}
-        </figure>
-      )
-    }
-    case "bouton": {
-      const interne = bloc.lien.startsWith("/")
-      const classe =
-        "inline-flex items-center rounded-2xl bg-accent px-5 py-2.5 font-semibold text-accent-foreground shadow-sm hover:bg-accent/85"
-      return (
-        <p className="text-center">
-          {interne ? (
-            <Link href={bloc.lien} className={classe}>
-              {bloc.texte}
-            </Link>
+// Rendu d'une publication sur le site. Chaque bloc est produit par le même
+// moteur que l'éditeur et l'export e-mail (src/lib/newsletter-rendu.ts),
+// pour que l'administrateur voie exactement le résultat.
+
+export function SectionColonnes({
+  bloc,
+  t,
+  o,
+  rendreColonne,
+}: {
+  bloc: BlocColonnes
+  t: ThemeComplet
+  o: OptionsRendu
+  // Permet à l'éditeur de remplacer le contenu d'une colonne
+  rendreColonne?: (col: number, largeur: number) => React.ReactNode
+}) {
+  const fond = bloc.fond || undefined
+  const pad = fond ? 12 : 0
+  const largeurs = largeursColonnes(bloc.disposition, o.largeur - 2 * pad)
+  const align =
+    bloc.alignVertical === "middle" ? "center" : bloc.alignVertical === "bottom" ? "end" : "start"
+  return (
+    <div
+      className="lettre-colonnes"
+      style={{
+        display: "grid",
+        gridTemplateColumns: PROPORTIONS[bloc.disposition].map((p) => `${p}fr`).join(" "),
+        gap: ECART,
+        alignItems: align,
+        backgroundColor: fond,
+        padding: pad,
+      }}
+    >
+      {largeurs.map((w, i) => (
+        <div key={i} className="min-w-0">
+          {rendreColonne ? (
+            rendreColonne(i, w)
           ) : (
-            <a href={bloc.lien} target="_blank" rel="noopener noreferrer" className={classe}>
-              {bloc.texte}
-            </a>
+            <div style={{ display: "flex", flexDirection: "column", gap: ECART }}>
+              {(bloc.colonnes[i] ?? []).map((b, j) => (
+                <div key={j} dangerouslySetInnerHTML={{ __html: blocHtml(b, t, { ...o, largeur: w }) }} />
+              ))}
+            </div>
           )}
-        </p>
-      )
-    }
-    case "separateur":
-      return <hr className="border-t-2 border-border" />
-    case "espaceur":
-      return <div className="h-8" />
-  }
+        </div>
+      ))}
+    </div>
+  )
 }
 
-export default function PublicationRendu({ blocs }: { blocs: Bloc[] }) {
+export default function PublicationRendu({ blocs, theme }: { blocs: Bloc[]; theme?: Theme }) {
+  const t = themeComplet(theme)
+  const o: OptionsRendu = { origine: "", largeur: t.largeur - 2 * MARGE }
   return (
-    <div className="space-y-5">
-      {blocs.map((b, i) => (
-        <BlocRendu key={i} bloc={b} />
-      ))}
+    <div className="rounded-2xl p-2 sm:p-4" style={{ backgroundColor: t.fondPage }}>
+      <div
+        className="lettre mx-auto py-4"
+        style={{ maxWidth: t.largeur, backgroundColor: t.fondContenu, color: t.couleurTexte }}
+      >
+        {blocs.map((b, i) => (
+          <div key={i} className="lettre-bloc" style={{ padding: `8px ${MARGE}px` }}>
+            {b.type === "colonnes" ? (
+              <SectionColonnes bloc={b} t={t} o={o} />
+            ) : (
+              <div dangerouslySetInnerHTML={{ __html: blocHtml(b, t, o) }} />
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

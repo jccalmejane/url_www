@@ -2,11 +2,11 @@
 import { NextResponse } from "next/server"
 import { estAdmin } from "@/lib/admin-auth"
 import { lireJson, ecrireJson, slugifier } from "@/lib/content-store"
-import type { Bloc, Publication } from "@/content/publications"
+import type { Bloc, Publication, Theme } from "@/content/publications"
 
 const FICHIER = "publications.json"
 
-const TYPES_BLOCS = new Set([
+const TYPES_SIMPLES = new Set([
   "titre",
   "texte",
   "image",
@@ -14,19 +14,42 @@ const TYPES_BLOCS = new Set([
   "bouton",
   "separateur",
   "espaceur",
+  "agenda",
+  "video",
+  "reseaux",
+  "qrcode",
 ])
 
+function estObjet(x: unknown): x is Record<string, unknown> {
+  return Boolean(x) && typeof x === "object" && !Array.isArray(x)
+}
+
+// Blocs de premier niveau : blocs simples ou sections en colonnes (qui ne
+// contiennent elles-mêmes que des blocs simples).
 function blocsValides(blocs: unknown): blocs is Bloc[] {
   return (
     Array.isArray(blocs) &&
-    blocs.every((b) => b && typeof b === "object" && TYPES_BLOCS.has((b as Bloc).type))
+    blocs.every((b) => {
+      if (!estObjet(b)) return false
+      if (b.type === "colonnes") {
+        return (
+          Array.isArray(b.colonnes) &&
+          b.colonnes.every(
+            (col) =>
+              Array.isArray(col) &&
+              col.every((x) => estObjet(x) && TYPES_SIMPLES.has(String(x.type)))
+          )
+        )
+      }
+      return TYPES_SIMPLES.has(String(b.type))
+    })
   )
 }
 
 export async function POST(request: Request) {
   if (!(await estAdmin())) return NextResponse.json({ ok: false }, { status: 401 })
   const corps = await request.json().catch(() => null)
-  const { slug, titre, date, publiee, blocs } = corps ?? {}
+  const { slug, titre, date, publiee, blocs, theme, resume } = corps ?? {}
 
   if (typeof titre !== "string" || !titre.trim()) {
     return NextResponse.json({ ok: false, erreur: "Le titre est obligatoire" }, { status: 400 })
@@ -36,9 +59,15 @@ export async function POST(request: Request) {
   }
 
   const publications = await lireJson<Publication[]>(FICHIER)
-  const cible = typeof slug === "string" && slug ? slug : slugifier(titre)
+  let cible = typeof slug === "string" && slug ? slug : slugifier(titre)
   if (!cible) {
     return NextResponse.json({ ok: false, erreur: "Titre invalide" }, { status: 400 })
+  }
+  // Nouvelle publication dont le titre existe déjà : on n'écrase pas
+  // l'ancienne, on numérote l'adresse (ex. lettre-juin-2026-2).
+  if (!slug) {
+    const base = cible
+    for (let n = 2; publications.some((p) => p.slug === cible); n++) cible = `${base}-${n}`
   }
 
   const entree: Publication = {
@@ -47,6 +76,8 @@ export async function POST(request: Request) {
     date: String(date ?? "").trim(),
     publiee: Boolean(publiee),
     blocs: blocs as Bloc[],
+    ...(estObjet(theme) ? { theme: theme as Theme } : {}),
+    ...(typeof resume === "string" && resume.trim() ? { resume: resume.trim() } : {}),
   }
 
   const index = publications.findIndex((p) => p.slug === cible)
