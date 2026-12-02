@@ -91,7 +91,8 @@
     },
     "events": [],
     "journal": [],
-    "categorie": "Activités artistiques et manuelles"
+    "categorie": "Activités artistiques et manuelles",
+    "suspendue": true
   },
   {
     "slug": "patine-peinture-decorative",
@@ -301,7 +302,8 @@
     },
     "events": [],
     "journal": [],
-    "categorie": "Activités musicales"
+    "categorie": "Activités musicales",
+    "suspendue": true
   },
   {
     "slug": "guitare-et-guitare-basse",
@@ -318,7 +320,8 @@
     },
     "events": [],
     "journal": [],
-    "categorie": "Activités musicales"
+    "categorie": "Activités musicales",
+    "suspendue": true
   },
   {
     "slug": "batterie",
@@ -335,7 +338,8 @@
     },
     "events": [],
     "journal": [],
-    "categorie": "Activités musicales"
+    "categorie": "Activités musicales",
+    "suspendue": true
   },
   {
     "slug": "atelier-blues",
@@ -368,7 +372,8 @@
         ]
       }
     ],
-    "categorie": "Activités musicales"
+    "categorie": "Activités musicales",
+    "suspendue": true
   },
   {
     "slug": "eveil-musical",
@@ -385,7 +390,8 @@
     },
     "events": [],
     "journal": [],
-    "categorie": "Activités musicales"
+    "categorie": "Activités musicales",
+    "suspendue": true
   },
   {
     "slug": "jeux-musicaux",
@@ -403,7 +409,8 @@
     },
     "events": [],
     "journal": [],
-    "categorie": "Activités musicales"
+    "categorie": "Activités musicales",
+    "suspendue": true
   },
   {
     "slug": "sophrologie",

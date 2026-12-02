@@ -155,6 +155,21 @@ export async function PUT(request: Request) {
   return NextResponse.json({ ok: true })
 }
 
+// Suspendre ou réactiver une activité : { slug, suspendue: boolean }
+export async function PATCH(request: Request) {
+  if (!(await estAdmin())) return NextResponse.json({ ok: false }, { status: 401 })
+  const { slug, suspendue } = await request.json().catch(() => ({}))
+  const activites = await lireJson<ActivityInfo[]>(FICHIER)
+  const activite = activites.find((a) => a.slug === slug)
+  if (!activite) {
+    return NextResponse.json({ ok: false, erreur: "Activité introuvable" }, { status: 400 })
+  }
+  if (suspendue) activite.suspendue = true
+  else delete activite.suspendue
+  await ecrireJson(FICHIER, activites)
+  return NextResponse.json({ ok: true })
+}
+
 export async function DELETE(request: Request) {
   if (!(await estAdmin())) return NextResponse.json({ ok: false }, { status: 401 })
   const { slug } = await request.json().catch(() => ({}))

@@ -46,6 +46,7 @@ export const actualitesAffichees: UnionEvent[] = [
   ...events,
   ...ACTIVITES_DANS_ACTUS.flatMap((slug) => {
     const a = activityBySlug.get(slug)
+    if (a?.suspendue) return []
     return (a?.events ?? []).map((ev) => ({
       date: ev.date,
       title: ev.title,

@@ -48,6 +48,9 @@ async function construireContexte(): Promise<string> {
     ]
       .filter(Boolean)
       .join(" ; ")
+    if (a.suspendue) {
+      return `- ${a.name} (${a.categorie}) — SUSPENDUE cette saison : ne pas la proposer, indiquer qu'elle n'a pas lieu actuellement`
+    }
     return `- ${a.name} (${a.categorie}) — page /activites/${a.slug}\n  ${a.description}\n  ${infos}`
   })
 

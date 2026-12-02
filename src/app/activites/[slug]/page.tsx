@@ -79,6 +79,12 @@ export default async function ActivityPage({
               <h1 className="text-3xl font-bold leading-tight sm:text-4xl">
                 {activity.name}
               </h1>
+              {activity.suspendue && (
+                <p className="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900">
+                  Cette activité est suspendue cette saison. Pour tout renseignement,
+                  contactez le secrétariat de l’Union.
+                </p>
+              )}
               <p className="mt-4 whitespace-pre-line text-lg text-muted-foreground">
                 {activity.description}
               </p>

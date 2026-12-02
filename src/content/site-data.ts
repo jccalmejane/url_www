@@ -10,7 +10,7 @@ import {
   Music,
   type LucideIcon,
 } from "lucide-react"
-import { activities, type ActivityInfo } from "./activities"
+import { activitesActives, type ActivityInfo } from "./activities"
 
 // Les liens commencent par "/" pour fonctionner aussi depuis
 // les pages d'activités (/activites/…), pas seulement depuis l'accueil.
@@ -44,7 +44,7 @@ export const CATEGORIES: { name: string; icon: LucideIcon }[] = [
 
 export const themes: ActivityTheme[] = CATEGORIES.map((c) => ({
   ...c,
-  items: activities.filter((a) => a.categorie === c.name),
+  items: activitesActives.filter((a) => a.categorie === c.name),
 })).filter((t) => t.items.length > 0)
 
 // La galerie photos vit désormais dans ./gallery.ts (généré depuis les

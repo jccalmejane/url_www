@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ArrowLeft, Pencil, Plus, Trash2, X } from "lucide-react"
+import { ArrowLeft, CirclePause, Pencil, CirclePlay, Plus, Trash2, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -63,6 +63,26 @@ export function AdminActivites({ initiales }: { initiales: ActivityInfo[] }) {
       ;(e.target as HTMLFormElement).reset()
       router.refresh()
     } else {
+      setMessage(`❌ ${data.erreur ?? "Erreur inattendue"}`)
+    }
+  }
+
+  async function basculerSuspension(a: ActivityInfo) {
+    const suspendre = !a.suspendue
+    const res = await fetch("/api/admin/activites", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug: a.slug, suspendue: suspendre }),
+    })
+    if (res.ok) {
+      setMessage(
+        suspendre
+          ? `✅ « ${a.name} » suspendue : elle n'apparaît plus sur le site (sa page reste accessible avec un bandeau).`
+          : `✅ « ${a.name} » réactivée.`
+      )
+      router.refresh()
+    } else {
+      const data = await res.json().catch(() => ({}))
       setMessage(`❌ ${data.erreur ?? "Erreur inattendue"}`)
     }
   }
@@ -233,7 +253,7 @@ export function AdminActivites({ initiales }: { initiales: ActivityInfo[] }) {
               <h2 className="mb-3 text-lg font-semibold">{cat}</h2>
               <div className="space-y-2">
                 {dansCat.map((a) => (
-                  <Card key={a.slug} className="rounded-2xl">
+                  <Card key={a.slug} className={`rounded-2xl ${a.suspendue ? "opacity-70" : ""}`}>
                     <CardContent className="flex items-center justify-between gap-4 py-3">
                       <div className="flex items-center gap-3">
                         {a.img ? (
@@ -246,9 +266,34 @@ export function AdminActivites({ initiales }: { initiales: ActivityInfo[] }) {
                         ) : (
                           <div className="h-10 w-16 rounded-lg border border-dashed border-border" />
                         )}
-                        <div className="font-medium">{a.name}</div>
+                        <div className="font-medium">
+                          {a.name}
+                          {a.suspendue && (
+                            <span className="ml-2 rounded-lg bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">
+                              suspendue
+                            </span>
+                          )}
+                        </div>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="rounded-xl"
+                          onClick={() => basculerSuspension(a)}
+                          title={
+                            a.suspendue
+                              ? "Réafficher l'activité sur le site"
+                              : "Masquer l'activité du site sans la supprimer"
+                          }
+                        >
+                          {a.suspendue ? (
+                            <CirclePlay className="mr-1 h-4 w-4" />
+                          ) : (
+                            <CirclePause className="mr-1 h-4 w-4" />
+                          )}
+                          {a.suspendue ? "Réactiver" : "Suspendre"}
+                        </Button>
                         <Button
                           variant="outline"
                           size="sm"

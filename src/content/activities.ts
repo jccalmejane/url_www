@@ -40,8 +40,14 @@ export type ActivityInfo = {
   website?: string // site propre de la section
   events: ActivityEvent[]
   journal: JournalEntry[]
+  // Activité suspendue (ex. faute d'inscrits) : masquée de l'accueil, des
+  // actualités et de la recherche ; sa page reste accessible avec un bandeau.
+  // Réactivable depuis /admin/activites.
+  suspendue?: boolean
 }
 
 export const activities: ActivityInfo[] = data as ActivityInfo[]
 
 export const activityBySlug = new Map(activities.map((a) => [a.slug, a]))
+
+export const activitesActives: ActivityInfo[] = activities.filter((a) => !a.suspendue)
