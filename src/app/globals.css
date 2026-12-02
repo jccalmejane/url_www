@@ -157,8 +157,16 @@
   pointer-events: none;
   background: url("/media/logocarre.png") no-repeat right -6% top +24% /
     min(95vmin, 900px);
+  /* Voile blanc par défaut : sur les pages de contenu, le filigrane reste une
+     simple texture et ne gêne pas la lecture. */
+  opacity: 0.05;
+}
+
+/* Seule la page d'accueil garde le filigrane bien marqué. */
+.splash-bg--accueil::before {
   opacity: 0.8;
 }
+
 @media (max-width: 768px) {
   .splash-bg::before {
     background-position: right -20% top -10%;

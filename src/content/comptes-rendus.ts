@@ -16,8 +16,36 @@ export type SaisonComptesRendus = {
 }
 
 export type ComptesRendusActivite = {
+  // Adresse du dossier SharePoint (ou autre hébergeur) qui contient les PDF.
+  // Renseignée → tous les liens pointent vers cet hébergeur ; vide → les
+  // fichiers sont servis par le site (public/documents/culture-decouvertes).
+  base?: string
   calendrier?: string // PDF « calendrier historique » global (facultatif)
   saisons: SaisonComptesRendus[] // de la plus récente à la plus ancienne
 }
 
-export const comptesRendus: Record<string, ComptesRendusActivite> = data
+const PREFIXE_LOCAL = "/documents/culture-decouvertes/"
+
+// Applique l'hébergeur externe aux chemins des documents, le cas échéant.
+function resoudre(activite: ComptesRendusActivite): ComptesRendusActivite {
+  const base = activite.base?.replace(/\/+$/, "")
+  if (!base) return activite
+  const lien = (f: string) =>
+    f.startsWith(PREFIXE_LOCAL) ? `${base}/${f.slice(PREFIXE_LOCAL.length)}` : f
+  return {
+    ...activite,
+    calendrier: activite.calendrier ? lien(activite.calendrier) : undefined,
+    saisons: activite.saisons.map((s) => ({
+      ...s,
+      documents: s.documents.map((d) => ({ ...d, fichier: lien(d.fichier) })),
+    })),
+  }
+}
+
+export const comptesRendus: Record<string, ComptesRendusActivite> =
+  Object.fromEntries(
+    Object.entries(data as Record<string, ComptesRendusActivite>).map(([k, v]) => [
+      k,
+      resoudre(v),
+    ])
+  )

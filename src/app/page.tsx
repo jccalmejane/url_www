@@ -11,7 +11,7 @@ import Footer from "@/components/footer"
 
 export default function Home() {
   return (
-    <div id="top" className="min-h-screen text-foreground splash-bg">
+    <div id="top" className="min-h-screen text-foreground splash-bg splash-bg--accueil">
       <Header />
       <EventsTicker />
       <Hero />

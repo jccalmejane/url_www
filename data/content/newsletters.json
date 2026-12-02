@@ -1,5 +1,13 @@
 [
   {
+    "slug": "2026-09",
+    "titre": "Lettre d’information",
+    "date": "Septembre 2026",
+    "annee": 2026,
+    "image": "/media/newsletters/2026-09.jpg",
+    "pdf": "/documents/lettres/lettre-2026-09.pdf"
+  },
+  {
     "slug": "2026-06",
     "titre": "Lettre d’information",
     "date": "Juin 2026",
