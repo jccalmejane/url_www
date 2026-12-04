@@ -1,15 +1,15 @@
-// Événements (sorties, agenda) de la page de l'activité du responsable.
+// Événements (sorties, agenda) de la page d'une activité, par son responsable
+// ou un administrateur (droits vérifiés à chaque requête).
 import { NextResponse } from "next/server"
-import { activiteDeSession } from "@/lib/responsable-auth"
+import { peutGerer } from "@/lib/responsable-auth"
 import { lireJson, ecrireJson } from "@/lib/content-store"
 import type { ActivityInfo } from "@/content/activities"
 
 const FICHIER = "activities.json"
 
 export async function POST(request: Request) {
-  const slug = await activiteDeSession()
-  if (!slug) return NextResponse.json({ ok: false }, { status: 401 })
-  const { date, title, desc, place } = await request.json().catch(() => ({}))
+  const { activite: slug, date, title, desc, place } = await request.json().catch(() => ({}))
+  if (!(await peutGerer(slug))) return NextResponse.json({ ok: false }, { status: 401 })
   if (!date || !title) {
     return NextResponse.json({ ok: false, erreur: "Date et titre obligatoires" }, { status: 400 })
   }
@@ -29,9 +29,8 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  const slug = await activiteDeSession()
-  if (!slug) return NextResponse.json({ ok: false }, { status: 401 })
-  const { index } = await request.json().catch(() => ({}))
+  const { activite: slug, index } = await request.json().catch(() => ({}))
+  if (!(await peutGerer(slug))) return NextResponse.json({ ok: false }, { status: 401 })
   const activites = await lireJson<ActivityInfo[]>(FICHIER)
   const activite = activites.find((a) => a.slug === slug)
   if (!activite || typeof index !== "number" || index < 0 || index >= activite.events.length) {

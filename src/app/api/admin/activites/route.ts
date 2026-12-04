@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { estAdmin } from "@/lib/admin-auth"
+import { estAdmin, estSuperAdmin } from "@/lib/admin-auth"
 import {
   lireJson,
   ecrireJson,
@@ -170,8 +170,15 @@ export async function PATCH(request: Request) {
   return NextResponse.json({ ok: true })
 }
 
+// Suppression : réservée aux super-administrateurs (les administrateurs de
+// contenu peuvent suspendre une activité, pas la supprimer).
 export async function DELETE(request: Request) {
-  if (!(await estAdmin())) return NextResponse.json({ ok: false }, { status: 401 })
+  if (!(await estSuperAdmin())) {
+    return NextResponse.json(
+      { ok: false, erreur: "Seul un super-administrateur peut supprimer une activité" },
+      { status: 403 }
+    )
+  }
   const { slug } = await request.json().catch(() => ({}))
   const activites = await lireJson<ActivityInfo[]>(FICHIER)
   const index = activites.findIndex((a) => a.slug === slug)

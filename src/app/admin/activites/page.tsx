@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { exigerAdmin } from "@/lib/admin-auth"
+import { aLeRole, exigerRole } from "@/lib/acces"
 import { lireJson } from "@/lib/content-store"
 import type { ActivityInfo } from "@/content/activities"
 import { AdminActivites } from "./activites-client"
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic"
 
 export default async function AdminActivitesPage() {
-  await exigerAdmin()
+  const session = await exigerRole("contenu")
   const activites = await lireJson<ActivityInfo[]>("activities.json")
-  return <AdminActivites initiales={activites} />
+  return <AdminActivites initiales={activites} peutSupprimer={aLeRole(session, "super")} />
 }

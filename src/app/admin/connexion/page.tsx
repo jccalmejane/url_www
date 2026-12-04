@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
 const ERREURS_MS: Record<string, string> = {
   nonautorise:
-    "Ce compte Microsoft n'est pas dans la liste des administrateurs du site.",
+    "Ce compte Microsoft n'a pas d'accès au site : demandez-le à un super-administrateur.",
   jeton:
     "Microsoft a refusé la connexion (le secret de l'application a peut-être expiré).",
   etat: "La connexion a expiré, réessayez.",
@@ -21,6 +21,7 @@ function Formulaire() {
   const router = useRouter()
   const params = useSearchParams()
   const erreurMs = params.get("erreur")
+  const [login, setLogin] = React.useState("")
   const [password, setPassword] = React.useState("")
   const [erreur, setErreur] = React.useState(false)
   const [enCours, setEnCours] = React.useState(false)
@@ -32,11 +33,12 @@ function Formulaire() {
     const res = await fetch("/api/admin/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password }),
+      body: JSON.stringify({ login, password }),
     })
     setEnCours(false)
     if (res.ok) {
-      router.push("/admin")
+      const data = await res.json().catch(() => ({}))
+      router.push(data.destination ?? "/admin")
       router.refresh()
     } else {
       setErreur(true)
@@ -47,7 +49,7 @@ function Formulaire() {
     <Card className="w-full max-w-sm rounded-2xl">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Lock className="h-5 w-5 text-primary" /> Administration du site
+          <Lock className="h-5 w-5 text-primary" /> Espace administrateurs
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -69,22 +71,29 @@ function Formulaire() {
           </p>
         )}
 
-        <details>
+        <details open>
           <summary className="cursor-pointer text-sm text-muted-foreground">
             <KeyRound className="mr-1 inline h-3.5 w-3.5" />
-            Connexion par mot de passe
+            Connexion par identifiant et mot de passe
           </summary>
           <form onSubmit={seConnecter} className="mt-3 space-y-3">
             <Input
+              placeholder="Identifiant"
+              autoComplete="username"
+              value={login}
+              onChange={(e) => setLogin(e.target.value)}
+            />
+            <Input
               type="password"
               placeholder="Mot de passe"
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
             />
             {erreur && (
               <p className="text-sm text-destructive">
-                Mot de passe incorrect, réessayez.
+                Identifiant ou mot de passe incorrect, réessayez.
               </p>
             )}
             <Button
@@ -95,6 +104,10 @@ function Formulaire() {
             >
               {enCours ? "Connexion…" : "Se connecter"}
             </Button>
+            <p className="text-xs text-muted-foreground">
+              Responsables d’activité : utilisez l’identifiant qui vous a été
+              remis. Mot de passe commun de secours : laissez l’identifiant vide.
+            </p>
           </form>
         </details>
       </CardContent>

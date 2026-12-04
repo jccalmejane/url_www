@@ -1,0 +1,13 @@
+[
+  {
+    "id": "culture",
+    "nom": "Culture et découvertes",
+    "role": "responsable",
+    "login": "culture",
+    "sel": "1bc4f5e48b32463eaecc4684e9958bbb",
+    "hash": "d99ad2642aa894360bd1bdbca0a56f08f92d3eb79c422cf519b9590240f4fc22818d8da5e185c8a3ee70733486ec1f55bae1d1aef93488648a51b01583a35f13",
+    "activites": [
+      "culture-et-decouvertes"
+    ]
+  }
+]

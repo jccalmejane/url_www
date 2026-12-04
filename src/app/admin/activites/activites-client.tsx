@@ -28,7 +28,13 @@ const INFOS_PRATIQUES: { champ: keyof NonNullable<ActivityInfo["practical"]>; la
   { champ: "note", label: "À noter (facultatif)" },
 ]
 
-export function AdminActivites({ initiales }: { initiales: ActivityInfo[] }) {
+export function AdminActivites({
+  initiales,
+  peutSupprimer,
+}: {
+  initiales: ActivityInfo[]
+  peutSupprimer: boolean
+}) {
   const router = useRouter()
   const [message, setMessage] = React.useState("")
   const [enCours, setEnCours] = React.useState(false)
@@ -302,14 +308,16 @@ export function AdminActivites({ initiales }: { initiales: ActivityInfo[] }) {
                         >
                           <Pencil className="mr-1 h-4 w-4" /> Modifier
                         </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="rounded-xl text-destructive hover:bg-destructive/10"
-                          onClick={() => supprimer(a)}
-                        >
-                          <Trash2 className="mr-1 h-4 w-4" /> Supprimer
-                        </Button>
+                        {peutSupprimer && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="rounded-xl text-destructive hover:bg-destructive/10"
+                            onClick={() => supprimer(a)}
+                          >
+                            <Trash2 className="mr-1 h-4 w-4" /> Supprimer
+                          </Button>
+                        )}
                       </div>
                     </CardContent>
                   </Card>

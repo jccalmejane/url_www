@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { CalendarDays, Camera, ExternalLink, LogOut, Plus, Trash2 } from "lucide-react"
+import { ArrowLeft, CalendarDays, Camera, ExternalLink, LogOut, Plus, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -15,7 +15,15 @@ const MOIS = [
   "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre",
 ]
 
-export function EspaceResponsable({ activite }: { activite: ActivityInfo }) {
+export function EspaceResponsable({
+  activite,
+  choix,
+  admin,
+}: {
+  activite: ActivityInfo
+  choix: { slug: string; name: string }[]
+  admin: boolean
+}) {
   const router = useRouter()
   const [message, setMessage] = React.useState("")
   const [enCours, setEnCours] = React.useState(false)
@@ -26,9 +34,11 @@ export function EspaceResponsable({ activite }: { activite: ActivityInfo }) {
     e.preventDefault()
     setEnCours(true)
     setMessage("")
+    const form = new FormData(e.currentTarget)
+    form.set("activite", activite.slug)
     const res = await fetch("/api/responsable/journal", {
       method: "POST",
-      body: new FormData(e.currentTarget),
+      body: form,
     })
     setEnCours(false)
     const data = await res.json()
@@ -46,7 +56,7 @@ export function EspaceResponsable({ activite }: { activite: ActivityInfo }) {
     const res = await fetch("/api/responsable/journal", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ index }),
+      body: JSON.stringify({ activite: activite.slug, index }),
     })
     const data = await res.json()
     setMessage(res.ok ? `✅ « ${titre} » supprimée.` : `❌ ${data.erreur}`)
@@ -62,6 +72,7 @@ export function EspaceResponsable({ activite }: { activite: ActivityInfo }) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        activite: activite.slug,
         date: form.get("date"),
         title: form.get("title"),
         desc: form.get("desc"),
@@ -84,7 +95,7 @@ export function EspaceResponsable({ activite }: { activite: ActivityInfo }) {
     const res = await fetch("/api/responsable/evenements", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ index }),
+      body: JSON.stringify({ activite: activite.slug, index }),
     })
     const data = await res.json()
     setMessage(res.ok ? `✅ « ${titre} » supprimé.` : `❌ ${data.erreur}`)
@@ -94,6 +105,33 @@ export function EspaceResponsable({ activite }: { activite: ActivityInfo }) {
   return (
     <div className="min-h-svh bg-muted/30 p-4 md:p-8">
       <div className="mx-auto max-w-3xl">
+        {admin && (
+          <Link
+            href="/admin"
+            className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+          >
+            <ArrowLeft className="h-4 w-4" /> Administration
+          </Link>
+        )}
+        {choix.length > 1 && (
+          <label className="mb-4 block text-sm font-medium">
+            Activité
+            <select
+              value={activite.slug}
+              onChange={(e) => {
+                setMessage("")
+                router.push(`/responsable?activite=${encodeURIComponent(e.target.value)}`)
+              }}
+              className="mt-1 block w-full rounded-lg border border-border bg-white px-3 py-2 sm:w-80"
+            >
+              {choix.map((c) => (
+                <option key={c.slug} value={c.slug}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-bold">
             <span className="text-primary">{activite.name}</span> — espace
@@ -104,15 +142,15 @@ export function EspaceResponsable({ activite }: { activite: ActivityInfo }) {
               href={`/activites/${activite.slug}`}
               className="inline-flex items-center gap-1 rounded-xl border border-border bg-white px-3 py-1.5 text-sm font-medium hover:bg-muted"
             >
-              <ExternalLink className="h-4 w-4" /> Voir ma page
+              <ExternalLink className="h-4 w-4" /> Voir la page
             </Link>
             <Button
               variant="outline"
               size="sm"
               className="rounded-xl"
               onClick={async () => {
-                await fetch("/api/responsable/logout", { method: "POST" })
-                router.push("/responsable/connexion")
+                await fetch("/api/admin/logout", { method: "POST" })
+                router.push("/admin/connexion")
                 router.refresh()
               }}
             >

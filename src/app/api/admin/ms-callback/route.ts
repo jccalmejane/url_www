@@ -1,8 +1,14 @@
 // Retour de la connexion Microsoft : échange le code contre un jeton,
-// identifie l'utilisateur via Microsoft Graph, vérifie qu'il fait partie
-// des administrateurs autorisés, puis ouvre la session.
+// identifie l'utilisateur via Microsoft Graph, vérifie qu'il a un compte
+// (ou figure dans ADMIN_ALLOWED_EMAILS), puis ouvre la session.
 import { NextRequest, NextResponse } from "next/server"
-import { ADMIN_COOKIE, creerJetonSession, emailAutorise } from "@/lib/admin-auth"
+import {
+  ANCIENS_COOKIES,
+  SESSION_COOKIE,
+  accueilDe,
+  connexionMicrosoft,
+  optionsCookie,
+} from "@/lib/acces"
 
 function versConnexion(appUrl: string, erreur: string) {
   const res = NextResponse.redirect(`${appUrl}/admin/connexion?erreur=${erreur}`)
@@ -56,19 +62,15 @@ export async function GET(request: NextRequest) {
   const moi = await moiRes.json()
   const email: string | undefined = moi.mail || moi.userPrincipalName
 
-  if (!emailAutorise(email)) {
+  const resultat = await connexionMicrosoft(email)
+  if (!resultat) {
     console.warn("ms-callback: connexion refusée pour", email)
     return versConnexion(appUrl, "nonautorise")
   }
 
-  const res = NextResponse.redirect(`${appUrl}/admin`)
+  const res = NextResponse.redirect(`${appUrl}${accueilDe(resultat.session)}`)
   res.cookies.set("url_admin_oauth", "", { path: "/", maxAge: 0 })
-  res.cookies.set(ADMIN_COOKIE, creerJetonSession(), {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: 7 * 24 * 60 * 60,
-  })
+  res.cookies.set(SESSION_COOKIE, resultat.jeton, optionsCookie())
+  for (const c of ANCIENS_COOKIES) res.cookies.set(c, "", { path: "/", maxAge: 0 })
   return res
 }

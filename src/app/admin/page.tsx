@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { CalendarDays, FilePlus2, Mail, Palette, Home } from "lucide-react"
-import { exigerAdmin } from "@/lib/admin-auth"
+import { CalendarDays, FilePlus2, Mail, Palette, Home, ShieldCheck, Users } from "lucide-react"
+import { ROLES, aLeRole, exigerRole, type Role } from "@/lib/acces"
 import { Card, CardContent } from "@/components/ui/card"
 import { DeconnexionBouton } from "./deconnexion-bouton"
 
@@ -10,41 +10,70 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-const MENUS = [
+const MENUS: {
+  href: string
+  icon: typeof Home
+  titre: string
+  detail: string
+  role: Role
+}[] = [
   {
     href: "/admin/publications",
     icon: FilePlus2,
     titre: "Composer une publication",
     detail:
       "Rédiger une lettre d'information ou un communiqué avec des blocs (titres, textes, images, boutons) et le publier sur le site.",
+    role: "contenu",
   },
   {
     href: "/admin/actualites",
     icon: CalendarDays,
     titre: "Actualités",
     detail: "Ajouter ou supprimer un événement de l'agenda et du bandeau défilant.",
+    role: "contenu",
   },
   {
     href: "/admin/lettres",
     icon: Mail,
     titre: "Lettres d'information",
     detail: "Publier une nouvelle lettre (PDF et vignette) ou en retirer une.",
+    role: "contenu",
   },
   {
     href: "/admin/activites",
     icon: Palette,
     titre: "Activités",
-    detail: "Ajouter une nouvelle activité (photo, descriptif, infos pratiques) ou en supprimer.",
+    detail: "Ajouter, modifier ou suspendre une activité (photo, descriptif, infos pratiques).",
+    role: "contenu",
+  },
+  {
+    href: "/responsable",
+    icon: Users,
+    titre: "Espaces des activités",
+    detail: "Publier photos, actualités et événements sur la page de n'importe quelle activité.",
+    role: "contenu",
+  },
+  {
+    href: "/admin/comptes",
+    icon: ShieldCheck,
+    titre: "Comptes et droits d'accès",
+    detail: "Ajouter des administrateurs et des responsables d'activité, choisir leur niveau d'accès.",
+    role: "super",
   },
 ]
 
 export default async function AdminPage() {
-  await exigerAdmin()
+  const session = await exigerRole("contenu")
   return (
     <div className="min-h-svh bg-muted/30 p-4 md:p-8">
       <div className="mx-auto max-w-3xl">
         <div className="mb-8 flex items-center justify-between">
-          <h1 className="text-2xl font-bold">Administration du site</h1>
+          <div>
+            <h1 className="text-2xl font-bold">Administration du site</h1>
+            <p className="text-sm text-muted-foreground">
+              Connecté : {session.nom} — {ROLES[session.role].label}
+            </p>
+          </div>
           <div className="flex items-center gap-2">
             <Link
               href="/"
@@ -56,7 +85,7 @@ export default async function AdminPage() {
           </div>
         </div>
         <div className="grid grid-cols-1 gap-4">
-          {MENUS.map((m) => (
+          {MENUS.filter((m) => aLeRole(session, m.role)).map((m) => (
             <Link key={m.href} href={m.href}>
               <Card className="rounded-2xl transition-shadow hover:shadow-md">
                 <CardContent className="flex items-center gap-4 py-5">

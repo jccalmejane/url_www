@@ -1,7 +1,7 @@
 // Publications du responsable d'activité : section « Photos & actualités »
-// de SA page d'activité uniquement (portée garantie par la session).
+// des activités que la personne connectée peut gérer (vérifié à chaque requête).
 import { NextResponse } from "next/server"
-import { activiteDeSession } from "@/lib/responsable-auth"
+import { peutGerer } from "@/lib/responsable-auth"
 import {
   lireJson,
   ecrireJson,
@@ -15,10 +15,9 @@ const MAX_IMAGE = 8 * 1024 * 1024 // 8 Mo
 const MAX_PHOTOS = 4
 
 export async function POST(request: Request) {
-  const slug = await activiteDeSession()
-  if (!slug) return NextResponse.json({ ok: false }, { status: 401 })
-
   const form = await request.formData()
+  const slug = String(form.get("activite") ?? "")
+  if (!(await peutGerer(slug))) return NextResponse.json({ ok: false }, { status: 401 })
   const date = String(form.get("date") ?? "").trim()
   const title = String(form.get("title") ?? "").trim()
   const text = String(form.get("text") ?? "").trim()
@@ -62,9 +61,8 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  const slug = await activiteDeSession()
-  if (!slug) return NextResponse.json({ ok: false }, { status: 401 })
-  const { index } = await request.json().catch(() => ({}))
+  const { activite: slug, index } = await request.json().catch(() => ({}))
+  if (!(await peutGerer(slug))) return NextResponse.json({ ok: false }, { status: 401 })
   const activites = await lireJson<ActivityInfo[]>(FICHIER)
   const activite = activites.find((a) => a.slug === slug)
   if (!activite || typeof index !== "number" || index < 0 || index >= activite.journal.length) {
