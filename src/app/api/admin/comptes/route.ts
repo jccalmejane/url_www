@@ -20,6 +20,21 @@ function erreur(message: string, status = 400) {
   return NextResponse.json({ ok: false, erreur: message }, { status })
 }
 
+// Sur Vercel, le disque est en lecture seule tant que le stockage en ligne
+// n'est pas branché : on le dit clairement au lieu d'une erreur muette.
+async function sauver(comptes: Compte[]): Promise<NextResponse | null> {
+  try {
+    await ecrireComptes(comptes)
+    return null
+  } catch (e) {
+    console.error("comptes: écriture impossible", e)
+    return erreur(
+      "Enregistrement impossible sur le site en ligne : l'hébergement actuel ne permet pas encore d'enregistrer. Faites la modification sur la version locale.",
+      503
+    )
+  }
+}
+
 type Saisie = {
   id?: string
   nom?: string
@@ -103,7 +118,8 @@ export async function POST(request: Request) {
   const probleme = await appliquer(compte, d, comptes)
   if (probleme) return erreur(probleme)
   comptes.push(compte)
-  await ecrireComptes(comptes)
+  const echec = await sauver(comptes)
+  if (echec) return echec
   return NextResponse.json({ ok: true, id })
 }
 
@@ -125,7 +141,8 @@ export async function PUT(request: Request) {
   )
   if (probleme) return erreur(probleme)
   comptes[comptes.indexOf(compte)] = copie
-  await ecrireComptes(comptes)
+  const echec = await sauver(comptes)
+  if (echec) return echec
   return NextResponse.json({ ok: true })
 }
 
@@ -140,6 +157,7 @@ export async function DELETE(request: Request) {
     return erreur("Vous ne pouvez pas supprimer votre propre compte")
   }
   comptes.splice(index, 1)
-  await ecrireComptes(comptes)
+  const echec = await sauver(comptes)
+  if (echec) return echec
   return NextResponse.json({ ok: true })
 }

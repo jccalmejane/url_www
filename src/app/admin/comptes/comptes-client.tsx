@@ -106,8 +106,12 @@ export function AdminComptes({
       method: b.id ? "PUT" : "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(b),
-    })
+    }).catch(() => null)
     setEnCours(false)
+    if (!res) {
+      setMessage("❌ Le serveur ne répond pas, réessayez dans un instant.")
+      return
+    }
     const data = await res.json().catch(() => ({}))
     if (res.ok) {
       const transmettre =
@@ -128,7 +132,11 @@ export function AdminComptes({
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: c.id }),
-    })
+    }).catch(() => null)
+    if (!res) {
+      setMessage("❌ Le serveur ne répond pas, réessayez dans un instant.")
+      return
+    }
     const data = await res.json().catch(() => ({}))
     setMessage(res.ok ? `✅ Compte « ${c.nom} » supprimé.` : `❌ ${data.erreur ?? "Erreur inattendue"}`)
     if (res.ok) {

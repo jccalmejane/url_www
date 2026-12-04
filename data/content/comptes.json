@@ -9,5 +9,11 @@
     "activites": [
       "culture-et-decouvertes"
     ]
+  },
+  {
+    "id": "manuel-dupont",
+    "nom": "Manuel Dupont",
+    "role": "super",
+    "email": "m.dupont@unionrl.onmicrosoft.com"
   }
 ]
