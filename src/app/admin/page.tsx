@@ -3,6 +3,7 @@ import Link from "next/link"
 import { CalendarDays, FilePlus2, Mail, Palette, Home, ShieldCheck, Users } from "lucide-react"
 import { ROLES, aLeRole, exigerRole, type Role } from "@/lib/acces"
 import { Card, CardContent } from "@/components/ui/card"
+import { AssistantBarre } from "@/components/admin/assistant-barre"
 import { DeconnexionBouton } from "./deconnexion-bouton"
 
 export const metadata: Metadata = {
@@ -84,6 +85,8 @@ export default async function AdminPage() {
             <DeconnexionBouton />
           </div>
         </div>
+        <AssistantBarre />
+
         <div className="grid grid-cols-1 gap-4">
           {MENUS.filter((m) => aLeRole(session, m.role)).map((m) => (
             <Link key={m.href} href={m.href}>
