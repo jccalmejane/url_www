@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { FileText } from "lucide-react"
-import { publicationsPubliees } from "@/content/publications"
+import { lirePublicationsPubliees } from "@/content/publications"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import { Container, SectionTitle } from "@/components/primitives"
@@ -12,7 +12,11 @@ export const metadata: Metadata = {
   description: "Les publications de l’Union de Rochefort et Longvilliers.",
 }
 
-export default function PublicationsPage() {
+export const revalidate = 60
+
+export default async function PublicationsPage() {
+  const publicationsPubliees = await lirePublicationsPubliees()
+
   return (
     <div id="top" className="min-h-screen text-foreground splash-bg">
       <Header />

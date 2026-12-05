@@ -4,18 +4,22 @@ import * as React from "react"
 import Link from "next/link"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { Container, SectionTitle } from "@/components/primitives"
-import { themes } from "@/content/site-data"
+import type { ThemeActivites } from "@/content/themes"
 
 const AUTO_ROTATE_MS = 3_000 // passage automatique au thème suivant
 const PAUSE_AFTER_CLICK_MS = 30_000 // pause du défilement après un clic
 
-export default function Activities() {
-  const [active, setActive] = React.useState(themes[0].name)
+// Les thèmes sont lus côté serveur (cf. src/content/themes.ts) et transmis
+// ici : c'est ce qui permet à une modification faite dans l'administration
+// d'apparaître sans redéploiement.
+export default function Activities({ themes }: { themes: ThemeActivites[] }) {
+  const [active, setActive] = React.useState(themes[0]?.name ?? "")
   // Horodatage jusqu'auquel le défilement automatique est suspendu.
   // Ref (et non state) : sa mise à jour ne doit pas re-rendre le composant.
   const pausedUntil = React.useRef(0)
 
   React.useEffect(() => {
+    if (themes.length < 2) return
     const id = setInterval(() => {
       if (Date.now() < pausedUntil.current) return
       setActive((current) => {
@@ -24,13 +28,15 @@ export default function Activities() {
       })
     }, AUTO_ROTATE_MS)
     return () => clearInterval(id)
-  }, [])
+  }, [themes])
 
   // Appelé uniquement quand l'utilisateur change d'onglet lui-même.
   const handleUserChange = (value: string) => {
     pausedUntil.current = Date.now() + PAUSE_AFTER_CLICK_MS
     setActive(value)
   }
+
+  if (themes.length === 0) return null
 
   return (
     <section id="activites" className="border-y border-border bg-muted/30 py-16 md:py-24">

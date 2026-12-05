@@ -8,6 +8,26 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 Site vitrine de l'Union de Rochefort Longvilliers, association loi 1901 des villages de Rochefort-en-Yvelines et Longvilliers. Contenu en français.
 
+## ⚠️ Règle première — SPECIFICATIONS.md fait autorité
+
+**`SPECIFICATIONS.md` est la référence du projet. Rien ne se fait en dehors.**
+
+1. **Avant toute évolution** : lire `SPECIFICATIONS.md`. Il dit ce qui existe,
+   pourquoi, et ce qui reste ouvert (§ 12). Ne pas redécouvrir le projet en
+   lisant le code alors que le document est là.
+2. **Si une demande contredit les spécifications** : le dire à JC *avant* de
+   coder. Soit la demande se reformule, soit la spécification évolue — mais
+   jamais deux versions de la vérité en silence.
+3. **Après toute évolution** : mettre à jour la section concernée du document,
+   dans le même mouvement que le code. Le travail n'est pas fini quand le code
+   marche ; il est fini quand les spécifications le décrivent. Mettre aussi à
+   jour `§ 12 Points ouverts` et, si un choix structurant a été fait,
+   `§ 13 Journal des décisions` — **avec sa raison**, qui vaut plus que la
+   décision elle-même.
+4. **Une spécification périmée est plus nuisible qu'absente**, parce qu'on lui
+   fait confiance. En cas de doute, vérifier dans le code et corriger le
+   document.
+
 ## Stack (calquée sur versaia_www)
 
 - Next.js 16 (App Router, Turbopack) + React 19 + TypeScript strict
@@ -18,30 +38,50 @@ Site vitrine de l'Union de Rochefort Longvilliers, association loi 1901 des vill
 
 ## Administration (/admin)
 
-- Contenus modifiables (activités, actualités, lettres) dans `data/content/*.json`,
-  lus par les chargeurs de `src/content/` et écrits par les API `/api/admin/*`.
-- Authentification : mot de passe unique (`ADMIN_PASSWORD` dans .env.local),
-  session cookie signée HMAC (`ADMIN_SESSION_SECRET`), helpers dans
-  `src/lib/admin-auth.ts`.
-- ⚠️ `src/lib/content-store.ts` écrit sur le disque local : fonctionne en dev
-  et sur serveur classique, PAS sur Vercel (FS lecture seule). À la mise en
-  ligne, brancher un backend « commit GitHub » dans content-store.
+Détail complet dans `SPECIFICATIONS.md` (§ 4 à § 8). L'essentiel :
+
+- Contenus modifiables dans `data/content/*.json` (8 fichiers), lus par les
+  chargeurs de `src/content/` et écrits par les API `/api/admin/*`.
+- **Droits à 3 niveaux** (`src/lib/acces.ts`, `src/lib/roles.ts`) :
+  `super` > `contenu` > `responsable`. Comptes dans `comptes.json`, connexion
+  par Microsoft (Entra ID) ou identifiant + mot de passe (scrypt).
+  **Le rôle est relu à chaque requête**, il n'est jamais porté par le jeton.
+  `ADMIN_PASSWORD` et `ADMIN_ALLOWED_EMAILS` ne sont plus que des accès de
+  secours super-administrateur.
+- **Stockage à deux magasins** (`src/lib/content-store.ts`) : SharePoint via
+  Microsoft Graph (`src/lib/graph.ts`) si `SP_SITE` est défini — le mode de
+  production, le disque de Vercel étant en lecture seule — sinon disque local.
+  Diagnostic : `node scripts/verifier-sharepoint.mjs`.
+- ⚠️ **Verrou connu** : les 5 modules de `src/content/` lisent le JSON par un
+  `import` figé à la compilation. Une modification faite dans l'administration
+  n'apparaît donc pas sur le site public sans redéploiement. Voir
+  `SPECIFICATIONS.md` § 8.2 — c'est le point ouvert n° 1.
 
 ## Structure
 
 - `src/app` — routes App Router (racine en français, pas de segment [lang])
 - `src/components` — composants du site ; `src/components/ui` réservé à shadcn
 - `src/lib/site.ts` — nom, description, URL du site (source unique)
-- `src/content` — contenus éditoriaux (à alimenter depuis le prototype)
+- `src/content` — chargeurs et types des contenus éditoriaux
+- `src/lib` — accès et rôles, stockage, nettoyage HTML, rendu des lettres
+- `data/content` — contenus modifiables (JSON)
+- `scripts` — outils hors application
 - `assets` — sources graphiques du prototype ; `public` — fichiers servis tels quels
+- `union-rl-vite-tailwind/` et `unionrl-events-api/` — **hors périmètre**,
+  exclus par .gitignore, contiennent des identifiants Azure à ne jamais pousser
 
 ## Commandes
 
 - `npm run dev` — serveur de dev sur http://localhost:3010
 - `npm run build` / `npm run start` — build et serveur de prod (port 3010)
-- `npm run lint`
+- `npm run lint` ; `npx tsc --noEmit` — vérification des types
+- `node scripts/verifier-sharepoint.mjs` — diagnostic du stockage SharePoint
 
 ## Règles de travail
 
-- Travailler en local ; commit + push uniquement sur demande explicite de JC.
-- Jamais de suppression de fichiers sans validation explicite de JC.
+- **Partir de `SPECIFICATIONS.md` et le mettre à jour** (voir la règle première).
+- Travailler en local ; commit + push uniquement sur demande explicite de JC,
+  et « commit » veut dire commit **et** push.
+- Jamais de suppression de fichiers sans validation explicite de JC ;
+  préférer les solutions réversibles.
+- Écrire à JC en français, y compris sur les sujets techniques.

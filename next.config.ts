@@ -24,6 +24,26 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["./data/content/**/*"],
   },
+  // Bascule automatique vers la route-relais quand le contenu est hébergé
+  // dans SharePoint. Next consulte le dossier public AVANT d'appliquer les
+  // réécritures (`afterFiles`) : un fichier livré avec le site est servi
+  // directement, et seules les demandes qu'il ne satisfait pas — les médias
+  // ajoutés depuis l'administration — arrivent au relais.
+  // Sans SP_SITE (développement), aucune réécriture : rien ne change.
+  async rewrites() {
+    if (!process.env.SP_SITE?.trim()) return []
+    return {
+      beforeFiles: [],
+      afterFiles: [
+        { source: "/media/:chemin*", destination: "/api/media/media/:chemin*" },
+        {
+          source: "/documents/:chemin*",
+          destination: "/api/media/documents/:chemin*",
+        },
+      ],
+      fallback: [],
+    }
+  },
   turbopack: {
     rules: {
       "*.svg": {

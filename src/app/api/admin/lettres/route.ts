@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { estAdmin } from "@/lib/admin-auth"
 import { lireJson, ecrireJson, enregistrerFichierPublic } from "@/lib/content-store"
+import { rafraichir } from "@/lib/rafraichir"
 import type { Newsletter } from "@/content/newsletters"
 
 const FICHIER = "newsletters.json"
@@ -95,6 +96,7 @@ export async function POST(request: Request) {
   // En tête de liste : la lettre la plus récente est affichée in extenso
   lettres.unshift(entree)
   await ecrireJson(FICHIER, lettres)
+  rafraichir(FICHIER)
   return NextResponse.json({ ok: true })
 }
 
@@ -110,6 +112,7 @@ export async function DELETE(request: Request) {
   // sur le serveur par précaution.
   lettres.splice(index, 1)
   await ecrireJson(FICHIER, lettres)
+  rafraichir(FICHIER)
 
   // Retire aussi la lettre de l'index de l'assistant de recherche
   try {

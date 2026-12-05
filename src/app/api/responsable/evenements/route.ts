@@ -3,6 +3,7 @@
 import { NextResponse } from "next/server"
 import { peutGerer } from "@/lib/responsable-auth"
 import { lireJson, ecrireJson } from "@/lib/content-store"
+import { rafraichir } from "@/lib/rafraichir"
 import type { ActivityInfo } from "@/content/activities"
 
 const FICHIER = "activities.json"
@@ -25,6 +26,7 @@ export async function POST(request: Request) {
     ...(String(place ?? "").trim() ? { place: String(place).trim() } : {}),
   })
   await ecrireJson(FICHIER, activites)
+  rafraichir(FICHIER)
   return NextResponse.json({ ok: true })
 }
 
@@ -38,5 +40,6 @@ export async function DELETE(request: Request) {
   }
   activite.events.splice(index, 1)
   await ecrireJson(FICHIER, activites)
+  rafraichir(FICHIER)
   return NextResponse.json({ ok: true })
 }

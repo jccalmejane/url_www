@@ -1,7 +1,9 @@
 // Comptes rendus de visites par activité, récupérés de l'ancien site.
 // Données dans data/content/comptes-rendus.json ; fichiers PDF dans
 // public/documents/<activité>/<saison>/.
-import data from "../../data/content/comptes-rendus.json"
+// Lecture à l'exécution (voir activities.ts pour le pourquoi).
+import { cache } from "react"
+import { lireJson } from "@/lib/content-store"
 
 export type CompteRendu = {
   date: string // ex. "25 Sept" (date de la sortie, telle que sur l'ancien site)
@@ -42,10 +44,13 @@ function resoudre(activite: ComptesRendusActivite): ComptesRendusActivite {
   }
 }
 
-export const comptesRendus: Record<string, ComptesRendusActivite> =
-  Object.fromEntries(
-    Object.entries(data as Record<string, ComptesRendusActivite>).map(([k, v]) => [
-      k,
-      resoudre(v),
-    ])
-  )
+export const lireComptesRendus = cache(
+  async (): Promise<Record<string, ComptesRendusActivite>> => {
+    const data = await lireJson<Record<string, ComptesRendusActivite>>(
+      "comptes-rendus.json"
+    )
+    return Object.fromEntries(
+      Object.entries(data).map(([k, v]) => [k, resoudre(v)])
+    )
+  }
+)

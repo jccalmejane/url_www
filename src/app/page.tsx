@@ -8,15 +8,23 @@ import Gallery from "@/components/gallery"
 import AdhesionDon from "@/components/adhesion-don"
 import Contact from "@/components/contact"
 import Footer from "@/components/footer"
+import { lireThemes } from "@/content/themes"
 
-export default function Home() {
+// Le contenu est relu à chaque requête (au plus une fois par minute) : une
+// modification faite dans l'administration apparaît ici sans redéploiement.
+export const revalidate = 60
+
+export default async function Home() {
+  const themes = await lireThemes()
+
+
   return (
     <div id="top" className="min-h-screen text-foreground splash-bg splash-bg--accueil">
       <Header />
       <EventsTicker />
       <Hero />
       <UnionSection />
-      <Activities />
+      <Activities themes={themes} />
       <EventsSection />
       <Gallery />
       <AdhesionDon />

@@ -2,7 +2,14 @@
 // Les données vivent dans data/content/activities.json, modifiable via
 // l'interface d'administration (/admin) ou à la main.
 // Le champ `categorie` détermine la pastille de l'accueil (cf. site-data.ts).
-import data from "../../data/content/activities.json"
+//
+// Lecture à l'exécution, et non à la compilation : c'est ce qui permet à une
+// modification faite dans l'administration d'apparaître sur le site sans
+// redéploiement. `cache` mémorise le résultat pour la durée d'un seul rendu,
+// de sorte que dix composants qui demandent les activités ne provoquent
+// qu'une lecture.
+import { cache } from "react"
+import { lireJson } from "@/lib/content-store"
 
 export type ActivityEvent = {
   date: string // affichage court, ex. "14 DÉC"
@@ -46,8 +53,15 @@ export type ActivityInfo = {
   suspendue?: boolean
 }
 
-export const activities: ActivityInfo[] = data as ActivityInfo[]
+export const lireActivites = cache(
+  async (): Promise<ActivityInfo[]> => lireJson<ActivityInfo[]>("activities.json")
+)
 
-export const activityBySlug = new Map(activities.map((a) => [a.slug, a]))
+export const lireActiviteParSlug = cache(async (): Promise<Map<string, ActivityInfo>> => {
+  const activites = await lireActivites()
+  return new Map(activites.map((a) => [a.slug, a]))
+})
 
-export const activitesActives: ActivityInfo[] = activities.filter((a) => !a.suspendue)
+export const lireActivitesActives = cache(async (): Promise<ActivityInfo[]> =>
+  (await lireActivites()).filter((a) => !a.suspendue)
+)

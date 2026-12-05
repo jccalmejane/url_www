@@ -2,10 +2,15 @@ import Link from "next/link"
 import { MapPin } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Container, SectionTitle } from "@/components/primitives"
-import { actualitesAffichees } from "@/content/events"
-import { activityBySlug } from "@/content/activities"
+import { lireActualitesAffichees } from "@/content/events"
+import { lireActiviteParSlug } from "@/content/activities"
 
-export default function EventsSection() {
+export default async function EventsSection() {
+  const [actualitesAffichees, activiteParSlug] = await Promise.all([
+    lireActualitesAffichees(),
+    lireActiviteParSlug(),
+  ])
+
   return (
     <section id="events" className="py-16 md:py-24">
       <Container>
@@ -43,13 +48,13 @@ export default function EventsSection() {
                     <MapPin className="h-4 w-4" /> {ev.place}
                   </p>
                 )}
-                {ev.activite && activityBySlug.has(ev.activite) && (
+                {ev.activite && activiteParSlug.has(ev.activite) && (
                   <p>
                     <Link
                       href={`/activites/${ev.activite}`}
                       className="inline-flex items-center rounded-lg bg-primary/10 px-2 py-1 text-xs font-semibold text-primary hover:bg-primary/20"
                     >
-                      {activityBySlug.get(ev.activite)!.name}
+                      {activiteParSlug.get(ev.activite)!.name}
                     </Link>
                   </p>
                 )}

@@ -2,6 +2,10 @@
 // reprises du prototype union-rl-vite-tailwind.
 // Les fiches détaillées des activités vivent dans ./activities.ts ;
 // ici on ne fait que les regrouper par thème.
+//
+// Ce module reste volontairement SANS lecture de contenu : il est importé par
+// des composants client (le menu). Le regroupement des activités par thème,
+// qui demande une lecture, vit dans ./themes.ts.
 import {
   Palette,
   Dumbbell,
@@ -10,7 +14,6 @@ import {
   Music,
   type LucideIcon,
 } from "lucide-react"
-import { activitesActives, type ActivityInfo } from "./activities"
 
 // Les liens commencent par "/" pour fonctionner aussi depuis
 // les pages d'activités (/activites/…), pas seulement depuis l'accueil.
@@ -25,12 +28,6 @@ export const nav = [
   { label: "Contact", href: "/#contact" },
 ]
 
-export type ActivityTheme = {
-  name: string
-  icon: LucideIcon
-  items: ActivityInfo[]
-}
-
 // Les 5 catégories du bulletin « Le Trait d'Union ». Chaque activité
 // (data/content/activities.json) porte un champ `categorie` qui la range
 // dans l'une d'elles — l'interface d'administration propose cette liste.
@@ -41,11 +38,6 @@ export const CATEGORIES: { name: string; icon: LucideIcon }[] = [
   { name: "Activités sportives et de bien-être", icon: Dumbbell },
   { name: "Activités musicales", icon: Music },
 ]
-
-export const themes: ActivityTheme[] = CATEGORIES.map((c) => ({
-  ...c,
-  items: activitesActives.filter((a) => a.categorie === c.name),
-})).filter((t) => t.items.length > 0)
 
 // La galerie photos vit désormais dans ./gallery.ts (généré depuis les
 // lettres d'information, sélection validée par JC).

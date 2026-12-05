@@ -1,7 +1,9 @@
 // Publications composées par les administrateurs avec l'éditeur par blocs
 // (/admin/publications) : lettres d'information, communiqués, comptes rendus…
 // Données dans data/content/publications.json.
-import data from "../../data/content/publications.json"
+// Lecture à l'exécution (voir activities.ts pour le pourquoi).
+import { cache } from "react"
+import { lireJson } from "@/lib/content-store"
 
 // Mise en forme d'un bloc de texte (panneau de propriétés de l'éditeur)
 export type BlocStyle = {
@@ -104,8 +106,15 @@ export type Publication = {
   resume?: string // texte d'aperçu affiché par les messageries sous l'objet
 }
 
-export const publications: Publication[] = data as Publication[]
+export const lirePublications = cache(
+  async (): Promise<Publication[]> => lireJson<Publication[]>("publications.json")
+)
 
-export const publicationBySlug = new Map(publications.map((p) => [p.slug, p]))
+export const lirePublicationParSlug = cache(
+  async (): Promise<Map<string, Publication>> =>
+    new Map((await lirePublications()).map((p) => [p.slug, p]))
+)
 
-export const publicationsPubliees = publications.filter((p) => p.publiee)
+export const lirePublicationsPubliees = cache(async (): Promise<Publication[]> =>
+  (await lirePublications()).filter((p) => p.publiee)
+)

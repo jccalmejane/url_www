@@ -2,7 +2,9 @@
 // Les données vivent dans data/content/newsletters.json, modifiable via
 // l'interface d'administration (/admin) ou à la main.
 // La première entrée du tableau est affichée in extenso sur la page.
-import data from "../../data/content/newsletters.json"
+// Lecture à l'exécution (voir activities.ts pour le pourquoi).
+import { cache } from "react"
+import { lireJson } from "@/lib/content-store"
 
 export type Newsletter = {
   slug: string // ex. "2026-04" — nom de la vignette dans /media/newsletters/
@@ -14,6 +16,10 @@ export type Newsletter = {
   pdf?: string // archive PDF hébergée sur le site (public/documents/lettres/)
 }
 
-export const newsletters: Newsletter[] = data
+export const lireNewsletters = cache(
+  async (): Promise<Newsletter[]> => lireJson<Newsletter[]>("newsletters.json")
+)
 
-export const anneesNewsletters = [...new Set(newsletters.map((n) => n.annee))]
+export const lireAnneesNewsletters = cache(async (): Promise<number[]> => [
+  ...new Set((await lireNewsletters()).map((n) => n.annee)),
+])

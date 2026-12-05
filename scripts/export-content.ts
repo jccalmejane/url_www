@@ -1,6 +1,13 @@
-// Migration ponctuelle : exporte les contenus définis en TypeScript vers
-// data/content/*.json, pour que l'interface d'administration puisse les
-// modifier. À lancer une seule fois : npx tsx scripts/export-content.ts
+// OBSOLÈTE — conservé pour mémoire, ne compile plus et ne doit plus être lancé.
+//
+// Migration ponctuelle, faite une fois pour toutes : ce script exportait les
+// contenus alors définis en TypeScript vers data/content/*.json. Depuis, les
+// modules de src/content/ ne contiennent plus de données, seulement la lecture
+// des JSON (eux-mêmes servis par SharePoint) : les constantes importées
+// ci-dessous n'existent plus. Le fichier est exclu du contrôle de types dans
+// tsconfig.json ; il peut être supprimé.
+//
+// Usage d'origine : npx tsx scripts/export-content.ts
 import fs from "node:fs"
 import path from "node:path"
 import { activities } from "../src/content/activities"

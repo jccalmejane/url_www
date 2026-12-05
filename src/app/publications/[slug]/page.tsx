@@ -2,14 +2,19 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
-import { publicationsPubliees, publicationBySlug } from "@/content/publications"
+import { lirePublicationsPubliees, lirePublicationParSlug } from "@/content/publications"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import { Container } from "@/components/primitives"
 import PublicationRendu from "@/components/publication-render"
 
-export function generateStaticParams() {
-  return publicationsPubliees.map((p) => ({ slug: p.slug }))
+// Le contenu est relu à l'exécution ; une publication ajoutée après le
+// déploiement n'est pas dans cette liste et sera rendue à la demande
+// (dynamicParams vaut true par défaut).
+export const revalidate = 60
+
+export async function generateStaticParams() {
+  return (await lirePublicationsPubliees()).map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({
@@ -18,7 +23,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const p = publicationBySlug.get(slug)
+  const p = (await lirePublicationParSlug()).get(slug)
   return p ? { title: p.titre } : {}
 }
 
@@ -28,7 +33,7 @@ export default async function PublicationPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const publication = publicationBySlug.get(slug)
+  const publication = (await lirePublicationParSlug()).get(slug)
   if (!publication || !publication.publiee) notFound()
 
   return (

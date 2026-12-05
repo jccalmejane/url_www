@@ -1,11 +1,11 @@
 import Link from "next/link"
 import { CalendarDays } from "lucide-react"
-import { actualitesAffichees } from "@/content/events"
+import { lireActualitesAffichees } from "@/content/events"
 
 // Bandeau défilant : synthèse des 3 prochains événements de l'agenda
 // (actualités générales + événements de Culture et Découvertes).
-export default function EventsTicker() {
-  const prochains = actualitesAffichees.slice(0, 3)
+export default async function EventsTicker() {
+  const prochains = (await lireActualitesAffichees()).slice(0, 3)
   if (prochains.length === 0) return null
 
   // Le contenu est dupliqué (2 moitiés identiques) pour un défilement

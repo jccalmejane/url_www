@@ -6,6 +6,7 @@ import {
   enregistrerFichierPublic,
   slugifier,
 } from "@/lib/content-store"
+import { rafraichir } from "@/lib/rafraichir"
 import type { ActivityInfo } from "@/content/activities"
 import { CATEGORIES } from "@/content/site-data"
 
@@ -80,6 +81,7 @@ export async function POST(request: Request) {
 
   activites.push(entree)
   await ecrireJson(FICHIER, activites)
+  rafraichir(FICHIER)
   return NextResponse.json({ ok: true, slug })
 }
 
@@ -152,6 +154,7 @@ export async function PUT(request: Request) {
   }
 
   await ecrireJson(FICHIER, activites)
+  rafraichir(FICHIER)
   return NextResponse.json({ ok: true })
 }
 
@@ -167,6 +170,7 @@ export async function PATCH(request: Request) {
   if (suspendue) activite.suspendue = true
   else delete activite.suspendue
   await ecrireJson(FICHIER, activites)
+  rafraichir(FICHIER)
   return NextResponse.json({ ok: true })
 }
 
@@ -189,5 +193,6 @@ export async function DELETE(request: Request) {
   // restent sur le serveur par précaution.
   activites.splice(index, 1)
   await ecrireJson(FICHIER, activites)
+  rafraichir(FICHIER)
   return NextResponse.json({ ok: true })
 }

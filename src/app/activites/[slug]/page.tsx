@@ -2,10 +2,10 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, Camera, Globe, MapPin, MessageCircle, UserRound } from "lucide-react"
-import { activities, activityBySlug } from "@/content/activities"
+import { lireActivites, lireActiviteParSlug } from "@/content/activities"
 import { journalLettres } from "@/content/journal-lettres"
-import { events as actualites } from "@/content/events"
-import { comptesRendus } from "@/content/comptes-rendus"
+import { lireEvenements } from "@/content/events"
+import { lireComptesRendus } from "@/content/comptes-rendus"
 import ComptesRendus from "@/components/comptes-rendus"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
@@ -13,8 +13,12 @@ import { Container, SectionTitle } from "@/components/primitives"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 
-export function generateStaticParams() {
-  return activities.map((a) => ({ slug: a.slug }))
+// Le contenu est relu à l'exécution ; une activité ajoutée après le
+// déploiement sera rendue à la demande (dynamicParams vaut true par défaut).
+export const revalidate = 60
+
+export async function generateStaticParams() {
+  return (await lireActivites()).map((a) => ({ slug: a.slug }))
 }
 
 export async function generateMetadata({
@@ -23,7 +27,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const activity = activityBySlug.get(slug)
+  const activity = (await lireActiviteParSlug()).get(slug)
   if (!activity) return {}
   return { title: activity.name, description: activity.description }
 }
@@ -34,7 +38,12 @@ export default async function ActivityPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const activity = activityBySlug.get(slug)
+  const [parSlug, actualites, comptesRendus] = await Promise.all([
+    lireActiviteParSlug(),
+    lireEvenements(),
+    lireComptesRendus(),
+  ])
+  const activity = parSlug.get(slug)
   if (!activity) notFound()
 
   // Journal = entrées manuelles + historique extrait des lettres d'information

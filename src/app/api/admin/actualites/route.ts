@@ -6,6 +6,7 @@ import {
   enregistrerFichierPublic,
   slugifier,
 } from "@/lib/content-store"
+import { rafraichir } from "@/lib/rafraichir"
 import type { UnionEvent } from "@/content/events"
 import type { ActivityInfo } from "@/content/activities"
 
@@ -56,6 +57,7 @@ export async function POST(request: Request) {
     ...(image ? { image } : {}),
   })
   await ecrireJson(FICHIER, events)
+  rafraichir(FICHIER)
   return NextResponse.json({ ok: true })
 }
 
@@ -68,5 +70,6 @@ export async function DELETE(request: Request) {
   }
   events.splice(index, 1)
   await ecrireJson(FICHIER, events)
+  rafraichir(FICHIER)
   return NextResponse.json({ ok: true })
 }

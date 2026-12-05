@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { Download, ExternalLink, FileText, Mail } from "lucide-react"
-import { newsletters } from "@/content/newsletters"
+import { lireNewsletters } from "@/content/newsletters"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import { Container, SectionTitle } from "@/components/primitives"
@@ -12,7 +12,10 @@ export const metadata: Metadata = {
     "Toutes les lettres d'information de l'Union de Rochefort et Longvilliers.",
 }
 
-export default function NewslettersPage() {
+export const revalidate = 60
+
+export default async function NewslettersPage() {
+  const newsletters = await lireNewsletters()
   const latest = newsletters[0]
   const rest = newsletters.slice(1)
   const annees = [...new Set(rest.map((n) => n.annee))]

@@ -2,6 +2,7 @@
 import { NextResponse } from "next/server"
 import { estAdmin } from "@/lib/admin-auth"
 import { lireJson, ecrireJson, slugifier } from "@/lib/content-store"
+import { rafraichir } from "@/lib/rafraichir"
 import type { Bloc, Publication, Theme } from "@/content/publications"
 
 const FICHIER = "publications.json"
@@ -85,6 +86,7 @@ export async function POST(request: Request) {
   else publications[index] = entree
 
   await ecrireJson(FICHIER, publications)
+  rafraichir(FICHIER)
   return NextResponse.json({ ok: true, slug: cible })
 }
 
@@ -98,5 +100,6 @@ export async function DELETE(request: Request) {
   }
   publications.splice(index, 1)
   await ecrireJson(FICHIER, publications)
+  rafraichir(FICHIER)
   return NextResponse.json({ ok: true })
 }

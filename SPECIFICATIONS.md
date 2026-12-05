@@ -1,0 +1,643 @@
+# Spécifications — site de l'Union de Rochefort et Longvilliers
+
+**Ce document fait autorité.** Il décrit ce que le site doit faire et comment il
+est construit. Toute évolution part de lui et s'y termine : voir
+[Règle de travail](#0-règle-de-travail) ci-dessous.
+
+- Dépôt : `jccalmejane/url_www` — travail local dans `C:\Users\jccal\UnionRL-www`
+- Déploiement actuel : <https://url-www.vercel.app>
+- Domaine visé : `union-rochefort-longvilliers.fr` (encore sur l'ancien site AssoConnect)
+- Dernière mise à jour : 4 décembre 2026
+
+## Sommaire
+
+0. [Règle de travail](#0-règle-de-travail)
+1. [L'association et les objectifs du site](#1-lassociation-et-les-objectifs-du-site)
+2. [Périmètre fonctionnel — site public](#2-périmètre-fonctionnel--site-public)
+3. [Assistant de recherche](#3-assistant-de-recherche)
+4. [Espaces privés](#4-espaces-privés)
+5. [Rôles et droits](#5-rôles-et-droits)
+6. [Modèle de données](#6-modèle-de-données)
+7. [Architecture technique](#7-architecture-technique)
+8. [Stockage et propagation du contenu](#8-stockage-et-propagation-du-contenu)
+9. [Sécurité](#9-sécurité)
+10. [Charte graphique](#10-charte-graphique)
+11. [Configuration](#11-configuration)
+12. [Points ouverts](#12-points-ouverts)
+13. [Journal des décisions](#13-journal-des-décisions)
+
+---
+
+## 0. Règle de travail
+
+**Avant toute évolution**, lire ce document — il dit ce qui existe et pourquoi.
+**Après toute évolution**, le mettre à jour dans le même mouvement : la
+modification du code et celle des spécifications font partie du même travail et
+ne se livrent pas séparément.
+
+Concrètement :
+
+1. **Partir d'ici.** Si une demande contredit ces spécifications, le dire avant
+   de coder : soit la demande se reformule, soit la spécification évolue, mais
+   jamais les deux versions ne coexistent en silence.
+2. **Mettre à jour la section concernée**, pas seulement le journal du § 13.
+   Une spécification qui décrit un état périmé est plus nuisible qu'absente,
+   parce qu'on lui fait confiance.
+3. **Consigner la décision** au § 13 quand un choix structurant est fait, avec
+   sa raison. La raison vaut plus que la décision : c'est elle qui permet de
+   revenir dessus plus tard en connaissance de cause.
+4. **Signaler ce qui reste en suspens** au § 12 plutôt que de le laisser dans
+   une tête ou dans un fil de conversation.
+
+Cette règle est rappelée dans `CLAUDE.md`, qui est chargé automatiquement à
+chaque session de travail assistée.
+
+---
+
+## 1. L'association et les objectifs du site
+
+L'Union de Rochefort et Longvilliers est une association loi 1901 **fondée le
+15 décembre 1925** (centenaire fêté en 2025). Elle développe les activités
+artistiques, culturelles et sportives des communes de Rochefort-en-Yvelines et
+de Longvilliers.
+
+- Président : Jean-Christophe Calmejane
+- Contact : `secretariat@union-rochefort-longvilliers.com`
+- Adresse : Union, Mairie de Rochefort, Place des Halles, 78730 Rochefort-en-Yvelines
+- Exercice : du 1er septembre au 31 août
+- Environ **260 adhérents** (262 inscrits fin septembre 2026)
+
+Le site poursuit trois objectifs, dans cet ordre :
+
+1. **Faire connaître les activités** et permettre de s'y inscrire.
+2. **Donner des nouvelles** de la vie de l'association (actualités, lettres
+   d'information, journal photo des activités).
+3. **Être tenu par des bénévoles**, sans compétence informatique, sans
+   prestataire et sans coût récurrent. Cette contrainte prime sur l'élégance
+   technique : chaque fonction doit rester administrable par une personne qui
+   n'utilise l'outil que quelques fois par an.
+
+Trois sections sont **autonomes** (comptabilité et assemblée générale propres) :
+Golf (Les Golfeurs de la Remarde), Tir à l'arc (Les Archers de Gui le Rouge) et
+Marche.
+
+---
+
+## 2. Périmètre fonctionnel — site public
+
+### 2.1 Page d'accueil (`/`)
+
+Page unique à ancres, composée de sections dans cet ordre :
+
+| Ancre | Composant | Contenu |
+|---|---|---|
+| `#top` | `header.tsx` | Navigation, logo, lien vers l'administration |
+| — | `events-ticker.tsx` | Bandeau d'actualités défilant (28 s, pause au survol) |
+| — | `hero.tsx` | Accroche « Partager, créer, bouger » |
+| `#union` | `union-section.tsx` | Présentation de l'association |
+| `#activites` | `activities.tsx` | Activités groupées par catégorie |
+| `#events` | `events-section.tsx` | Agenda |
+| `#galerie` | `gallery.tsx` | Photos sélectionnées |
+| `#adhesion` | `adhesion-don.tsx` | Tarifs, moyens de paiement, don |
+| `#contact` | `contact.tsx` | Coordonnées et formulaire |
+| — | `footer.tsx` | Pied de page, mentions légales |
+
+La navigation (`src/content/site-data.ts`) utilise des liens absolus (`/#union`)
+afin de fonctionner aussi depuis les pages d'activités.
+
+**Tarifs d'adhésion 2026-2027** : adulte 25 €, 2ᵉ personne du couple 12 €, jeune
+(−18 ans) et étudiant (−25 ans) 8 €, plus la cotisation propre à chaque
+activité. Paiement par carte (AssoConnect), chèque à l'ordre de l'UNION,
+PASS+ Yvelines (jusqu'à 80 € pour écoliers et étudiants), chèques ANCV.
+
+### 2.2 Fiche d'activité (`/activites/[slug]`)
+
+Une page par activité : description, informations pratiques (public, animateur,
+contact, lieu, cotisation, horaires), événements à venir, journal photo, lien
+WhatsApp et site propre de la section le cas échéant, et comptes rendus pour
+les activités qui en ont (Culture et Découvertes).
+
+Une activité **suspendue** (faute d'inscrits) est masquée de l'accueil, des
+actualités et de l'assistant de recherche ; **sa page reste accessible** avec un
+bandeau l'indiquant. L'état est réversible depuis `/admin/activites`.
+
+### 2.3 Vie de l'association
+
+- `/vie-de-lasso` — organigramme et liens
+- `/vie-de-lasso/statuts` — statuts (quorum de l'assemblée générale : **25 %**, article 14)
+- `/vie-de-lasso/reglement-interieur` — règlement intérieur
+
+### 2.4 Lettres d'information (`/lettres-dinformation`)
+
+Archives par année. **La plus récente est affichée in extenso** sur la page ;
+les autres sont accessibles en PDF avec une vignette. 19 lettres archivées, la
+plus récente étant celle de septembre 2026.
+
+### 2.5 Publications (`/publications`, `/publications/[slug]`)
+
+Pages composées dans l'éditeur par blocs de l'administration. Une publication
+reste un brouillon invisible tant que `publiee` est faux.
+
+### 2.6 Divers
+
+- `/mentions-legales`
+- `src/app/robots.ts` — **le site est actuellement masqué des moteurs de
+  recherche** ; à ouvrir au lancement officiel.
+
+---
+
+## 3. Assistant de recherche
+
+`POST /api/recherche` — accessible au public, interface dans `ai-search.tsx`.
+
+Un modèle de langage répond aux questions des visiteurs **uniquement à partir du
+contenu du site**, rassemblé à chaque requête : activités (avec informations
+pratiques), actualités, lettres et leurs extraits de texte, informations
+d'adhésion.
+
+Règles de réponse imposées au modèle :
+
+- français, trois phrases au maximum sauf nécessité ;
+- rien en dehors des informations fournies — en cas d'absence, renvoyer vers le
+  secrétariat ;
+- terminer par le chemin de la page utile quand c'est pertinent ;
+- ne jamais répondre à une demande sans rapport avec l'association ;
+- ne jamais proposer une activité suspendue.
+
+**Garde-fous** : question de 3 à 300 caractères, **10 questions par heure et par
+adresse IP** (compteur en mémoire). Fournisseur : OpenAI (`OPENAI_API_KEY`,
+modèle `OPENAI_MODEL`, par défaut `gpt-5-mini`).
+
+Le texte des lettres est indexé dans `lettres-texte.json`, **1 600 caractères par
+lettre**, extraits du PDF à la publication.
+
+---
+
+## 4. Espaces privés
+
+### 4.1 Administration (`/admin`)
+
+L'accueil affiche l'identité et le rôle de la personne connectée, puis les
+fonctions sous forme de cartes. **Chaque carte porte le rôle minimal qu'elle
+exige et n'est affichée qu'aux personnes qui l'ont** — une carte menant à une
+redirection serait pire que pas de carte.
+
+| Page | Fonction | Rôle |
+|---|---|---|
+| `/admin/publications` | Éditeur par blocs : composer et publier une publication | contenu |
+| `/admin/actualites` | Ajouter ou retirer un événement de l'agenda et du bandeau | contenu |
+| `/admin/lettres` | Publier une lettre (PDF + vignette) ou la retirer | contenu |
+| `/admin/activites` | Créer, modifier, suspendre une activité | contenu |
+| `/responsable` | Espaces des activités : photos, actualités, événements de n'importe quelle activité | contenu |
+| `/admin/comptes` | Comptes et droits d'accès | **super** |
+| `/admin/connexion` | Connexion par mot de passe ou par Microsoft | — |
+
+### 4.2 Espace responsable (`/responsable`)
+
+Destiné aux responsables d'activité : journal photo et événements, **pour leurs
+seules activités**. Un administrateur de contenu ou un super-administrateur y
+accède pour toutes les activités.
+
+### 4.3 Interfaces de programmation
+
+| Route | Méthodes | Contrôle d'accès |
+|---|---|---|
+| `/api/admin/login`, `/logout` | POST | — (ouvre la session) |
+| `/api/admin/ms-login`, `/ms-callback` | GET | — (flux OAuth) |
+| `/api/admin/actualites` | POST, DELETE | contenu |
+| `/api/admin/lettres` | POST, DELETE | contenu |
+| `/api/admin/publications` | POST, DELETE | contenu |
+| `/api/admin/publications/image` | POST | contenu |
+| `/api/admin/activites` | POST, PUT, PATCH | contenu |
+| `/api/admin/activites` | DELETE | **super** |
+| `/api/admin/comptes` | POST, PUT, DELETE | **super** |
+| `/api/responsable/journal` | POST, DELETE | responsable, **sur ses activités** |
+| `/api/responsable/evenements` | POST, DELETE | responsable, **sur ses activités** |
+| `/api/recherche` | POST | public, quota 10/h/IP |
+| `/api/qrcode` | GET | public |
+
+---
+
+## 5. Rôles et droits
+
+Trois niveaux hiérarchiques (`src/lib/roles.ts`, rangs 3 / 2 / 1) :
+
+| Rôle | Portée |
+|---|---|
+| **super** — Super-administrateur | Tout, y compris les comptes, les droits d'accès et la suppression d'activités |
+| **contenu** — Administrateur de contenu | Lettres, actualités, fiches d'activités, espaces de toutes les activités. Peut suspendre une activité, pas la supprimer |
+| **responsable** — Responsable d'activité | Uniquement l'espace de ses activités : journal photo et événements |
+
+**Principe directeur** : le jeton de session désigne *qui* est connecté, jamais
+*ce qu'il a le droit de faire*. Le rôle est **relu à chaque requête** dans
+`comptes.json` — changer un rôle ou désactiver un compte prend donc effet
+immédiatement, sans attendre l'expiration d'une session.
+
+**Deux modes de connexion** :
+
+- **Microsoft (Entra ID)** — flux OAuth 2.0 avec PKCE et `state` anti-CSRF,
+  identité relevée via Microsoft Graph (`/me`), rapprochée du champ `email`.
+- **Identifiant et mot de passe** — haché en scrypt avec sel par compte,
+  comparaison à temps constant. Le mot de passe est systématiquement recalculé
+  même quand le compte est introuvable, afin que le temps de réponse ne révèle
+  pas l'existence d'un identifiant.
+
+**Deux accès de secours**, hors fichier de comptes, toujours super-administrateur :
+
+- les adresses listées dans `ADMIN_ALLOWED_EMAILS` (connexion Microsoft) —
+  elles **priment** sur le rôle du compte correspondant ;
+- le mot de passe commun `ADMIN_PASSWORD`, avec un identifiant laissé vide.
+
+Ces accès existent pour ne jamais se retrouver enfermé dehors. Ils sont à
+restreindre dès que les comptes nominatifs sont en place.
+
+---
+
+## 6. Modèle de données
+
+Huit fichiers dans `data/content/`, lus par les chargeurs de `src/content/` et
+écrits par les routes d'administration via `src/lib/content-store.ts`.
+
+| Fichier | Contenu | Type |
+|---|---|---|
+| `activities.json` | Fiches d'activités | `ActivityInfo[]` |
+| `events.json` | Actualités de l'agenda | `UnionEvent[]` |
+| `newsletters.json` | Lettres d'information | `Newsletter[]` |
+| `lettres-texte.json` | Extraits indexés pour l'assistant | `{slug, date, texte}[]` |
+| `publications.json` | Publications composées par blocs | `Publication[]` |
+| `comptes-rendus.json` | Comptes rendus par activité et saison | `Record<string, ComptesRendusActivite>` |
+| `comptes.json` | Comptes et droits d'accès | `Compte[]` |
+| `responsables.json` | Responsables d'activité | — |
+
+### 6.1 Activité
+
+`slug`, `name`, `categorie`, `img`, `description`, `practical` (public,
+animateur, contact, lieu, cotisation, horaires, note), `whatsapp`, `website`,
+`events[]`, `journal[]`, `suspendue`.
+
+**Cinq catégories**, celles du bulletin *Le Trait d'Union*, chacune avec son
+icône : Activités culturelles, artistiques et manuelles, ludiques, sportives et
+de bien-être, musicales. Une catégorie sans activité active n'est pas affichée.
+
+### 6.2 Actualité
+
+`date` (affichage libre, ex. « 12 OCT »), `title`, `desc`, `place`, `activite`
+(slug associé), `image`.
+
+Le tri repose sur une **lecture approximative de la date écrite en clair** :
+jour et mois reconnus par motif, année déduite quand elle est absente en
+supposant la prochaine occurrence à venir. Une date non reconnue est renvoyée en
+fin de liste plutôt que de faire échouer l'affichage.
+
+**Règle métier** : les événements de l'activité `culture-et-decouvertes` sont
+automatiquement reversés dans les actualités de l'accueil et le bandeau
+défilant. La liste des activités concernées est dans `events.ts`
+(`ACTIVITES_DANS_ACTUS`).
+
+### 6.3 Publication
+
+Document composé de **blocs** : titre, texte (HTML mis en forme), image,
+galerie, bouton, séparateur, espaceur, agenda, vidéo, réseaux sociaux, QR code,
+et `colonnes` permettant d'imbriquer des blocs selon cinq dispositions
+(`1-1`, `1-2`, `2-1`, `1-1-1`, `1-1-1-1`). Un thème règle l'apparence générale
+(fond, largeur — 600 px par défaut, police, couleurs).
+
+Le HTML saisi est **toujours nettoyé** à l'enregistrement (voir § 9).
+
+### 6.4 Comptes rendus
+
+Organisés par activité puis par saison, de la plus récente à la plus ancienne.
+
+Le champ **`base`** permet de déplacer les PDF chez un hébergeur externe sans
+toucher aux données : renseigné, tous les chemins commençant par
+`/documents/culture-decouvertes/` sont réécrits vers cette adresse ; vide, les
+fichiers sont servis par le site.
+
+---
+
+## 7. Architecture technique
+
+### 7.1 Pile logicielle
+
+- **Next.js 16** (App Router, Turbopack), **React 19**, **TypeScript strict**
+- **Tailwind CSS 4** — toute la configuration dans `src/app/globals.css`, pas de
+  `tailwind.config`
+- **shadcn/ui**, style `radix-nova` (`components.json`), composants dans
+  `src/components/ui`
+- Icônes **lucide-react** ; SVG importés comme composants React via SVGR
+- Alias `@/*` → `./src/*`
+- `pdf-parse` (extraction du texte des lettres), `qrcode`, `framer-motion`,
+  `embla-carousel-react`
+
+> **Attention** : cette version de Next.js s'écarte des conventions antérieures.
+> Consulter `node_modules/next/dist/docs/` avant d'écrire du code qui touche au
+> routage, au rendu ou au cache.
+
+### 7.2 Organisation
+
+| Dossier | Rôle |
+|---|---|
+| `src/app` | Routes App Router — racine en français, pas de segment `[lang]` |
+| `src/components` | Composants du site ; `src/components/ui` réservé à shadcn |
+| `src/content` | Chargeurs et types des contenus éditoriaux |
+| `src/lib` | Accès, stockage, nettoyage HTML, rendu des lettres |
+| `data/content` | Copie de référence des contenus modifiables (JSON) — source vivante : SharePoint ; sert de repli au démarrage (§ 8.3) |
+| `public` | Fichiers servis tels quels (médias, PDF) |
+| `assets` | Sources graphiques |
+| `scripts` | Outils hors application (mise en service et diagnostic SharePoint — inventaire dans `SHAREPOINT.md`) |
+
+### 7.3 Commandes
+
+```
+npm run dev     # développement, http://localhost:3010
+npm run build   # compilation
+npm run start   # production locale, port 3010
+npm run lint
+npx tsc --noEmit                        # vérification des types
+node scripts/verifier-sharepoint.mjs    # diagnostic du stockage SharePoint
+```
+
+### 7.4 Modules hors périmètre
+
+Deux dossiers subsistent dans le dépôt de travail mais **ne font pas partie du
+site** et sont exclus par `.gitignore` :
+
+- `union-rl-vite-tailwind/` — prototype Vite d'origine, source de la charte
+- `unionrl-events-api/` — prototype Azure
+
+Ils contiennent des identifiants Azure qui **ne doivent jamais être poussés**.
+
+---
+
+## 8. Stockage et propagation du contenu
+
+C'est le point le plus délicat de l'architecture, et il se compose de **deux
+problèmes distincts** qu'il faut traiter ensemble.
+
+### 8.1 Persistance — où les écritures atterrissent
+
+`src/lib/content-store.ts` expose une interface unique (`lireJson`, `ecrireJson`,
+`enregistrerFichierPublic`, `lireFichierPublic`) avec **deux magasins choisis
+par la seule configuration** :
+
+| Condition | Magasin |
+|---|---|
+| `SP_SITE` défini | **SharePoint**, via Microsoft Graph (`src/lib/graph.ts`) |
+| `SP_SITE` absent | **Disque local** — développement, ou serveur classique |
+
+Le disque de Vercel étant en lecture seule, **SharePoint est le mode de
+production**. L'arborescence distante reproduit celle du dépôt
+(`data/content/…`, `public/…`) pour qu'un humain qui ouvre la bibliothèque s'y
+retrouve.
+
+L'adaptateur Graph s'authentifie en **jeton applicatif** (*client credentials*),
+avec l'inscription d'application Entra ID qui sert déjà à la connexion. Il met
+le jeton en cache jusqu'à une minute avant son expiration, résout une fois
+l'identifiant de la bibliothèque, écrit par `PUT` simple jusqu'à 4 Mo et par
+session de téléversement en tranches de 1,6 Mo au-delà.
+
+**Bénéfice déterminant** : SharePoint versionne automatiquement chaque écriture.
+Une modification malheureuse redevient récupérable, ce que les fichiers JSON sur
+disque ne permettaient pas.
+
+Permission requise : **`Sites.Selected`**, accordée site par site — et non
+`Sites.ReadWrite.All`, qui ouvrirait tout le SharePoint de l'association.
+
+Site retenu : **backoffice site Union**
+(<https://unionrl.sharepoint.com/sites/backofficesiteUnion>), bibliothèque
+« Documents ». `SP_RACINE` est **laissée vide** : `data/content/` et `public/`
+sont directement à la racine de la bibliothèque, ce qui est le plus lisible pour
+un humain qui l'ouvre.
+
+**Procédure de mise en service : [`SHAREPOINT.md`](SHAREPOINT.md)** — à suivre
+une seule fois, chaque étape vérifiable par
+`node scripts/verifier-sharepoint.mjs`.
+
+### 8.2 Propagation — quand la modification devient visible
+
+Les cinq modules de `src/content/` **lisent le contenu à l'exécution**, et non
+plus par un `import` figé à la compilation. Chacun expose des accesseurs
+asynchrones enveloppés dans `cache()` de React, qui mémorise le résultat pour la
+durée d'un seul rendu : dix composants qui demandent les activités ne provoquent
+qu'une lecture.
+
+| Module | Accesseurs |
+|---|---|
+| `activities.ts` | `lireActivites`, `lireActiviteParSlug`, `lireActivitesActives` |
+| `events.ts` | `lireEvenements`, `lireActualitesAffichees` |
+| `newsletters.ts` | `lireNewsletters`, `lireAnneesNewsletters` |
+| `publications.ts` | `lirePublications`, `lirePublicationParSlug`, `lirePublicationsPubliees` |
+| `comptes-rendus.ts` | `lireComptesRendus` |
+
+Trois conséquences de structure :
+
+1. **`site-data.ts` ne lit plus rien.** Il est importé par le menu, qui est un
+   composant client : y laisser une lecture aurait entraîné `node:fs` dans le
+   paquet envoyé au navigateur. Le regroupement des activités par thème vit
+   donc dans `src/content/themes.ts` (`lireThemes`), côté serveur.
+2. **`components/activities.tsx` reçoit les thèmes en propriété.** Il retrouve
+   lui-même l'icône de chaque thème dans `CATEGORIES` : une icône est un
+   composant React, elle ne peut pas traverser la frontière serveur → client.
+3. Les pages à paramètre (`/activites/[slug]`, `/publications/[slug]`) gardent
+   `generateStaticParams`, devenu asynchrone. Une activité ou une publication
+   ajoutée après le déploiement n'y figure pas et est rendue **à la demande**
+   (`dynamicParams` vaut `true` par défaut).
+
+**Revalidation.** Les pages publiques concernées portent `export const
+revalidate = 60` : au plus une minute avant qu'une modification apparaisse
+d'elle-même. Pour que l'administrateur ne doute pas de son enregistrement, les
+routes d'écriture appellent `rafraichir(fichier)` (`src/lib/rafraichir.ts`), qui
+invalide immédiatement les pages dépendant du fichier modifié.
+
+**Médias.** Un fichier téléversé depuis l'administration vit dans SharePoint,
+pas dans `public/`. La route-relais `/api/media/[...chemin]` le sert, et
+`next.config.ts` y réécrit `/media/…` et `/documents/…` — **uniquement quand
+`SP_SITE` est défini**. Next consulte le dossier `public/` *avant* d'appliquer
+les réécritures (`afterFiles`) : les fichiers livrés avec le site continuent
+donc d'être servis directement, à pleine vitesse, et seuls les ajouts récents
+passent par le relais.
+
+### 8.3 Fiabilité des lectures SharePoint
+
+Point de friction réel, documenté ici parce qu'il n'est pas devinable.
+
+L'hôte de téléchargement de SharePoint **coupe la connexion (`ECONNRESET`) à
+son ouverture**, souvent. Une connexion déjà établie, elle, ne pose aucun
+problème. Mesures faites avec `scripts/sonder-telechargement.mjs` :
+
+| Façon de télécharger | Échecs |
+|---|---|
+| `fetch`, redirection suivie par `fetch` | 0 sur 10 |
+| `fetch`, redirection suivie à la main | 1 sur 10 |
+| `node:https` (HTTP/1.1, `agent: false`), avec ou sans *User-Agent* | 9 à 10 sur 10 |
+
+Quatre décisions en découlent :
+
+1. **Un client HTTP dédié** (`requete()` dans `graph.ts`) : un `undici.Agent`
+   propre à l'adaptateur, HTTP/2 autorisé et connexions gardées ouvertes. Le
+   `fetch` global est remplacé par Next, dont le pool de connexions est réglé
+   pour ses propres besoins : la même lecture réussissait 10 fois sur 10 dans un
+   script Node ordinaire et échouait dans l'application. C'est ce point qui a
+   réellement réglé le problème.
+2. **La redirection de Graph est suivie par `fetch`**, pas à la main. La
+   spécification impose de retirer l'en-tête `Authorization` quand une
+   redirection change d'origine — exactement ce que SharePoint exige sur cette
+   adresse.
+3. **Reprise dont les premiers essais sont enchaînés sans attente.**
+   Temporiser laisse la connexion retomber ; une requête lancée aussitôt
+   derrière réutilise la connexion en cours d'ouverture et aboutit.
+4. **Le site ne tombe jamais pour autant.** `content-store.ts` garde les JSON en
+   cache mémoire 30 secondes (vidé à chaque écriture, pour que l'administration
+   ne montre jamais une version périmée). Si un rafraîchissement échoue, la
+   **version précédente** est servie ; au tout premier démarrage, la **copie
+   livrée avec le dépôt**. Dans les deux cas un avertissement `[contenu]` est
+   journalisé.
+
+Deux défauts du téléversement ont été corrigés au passage, tous deux reproduits
+et vérifiés :
+
+- `Content-Length` est un en-tête **interdit** dans `fetch`. Le fixer à la main
+  faisait échouer tous les fichiers de plus de 4 Mo. Node le calcule seul.
+- Une session de téléversement laissée pendante par un envoi interrompu réserve
+  le nom du fichier pendant des heures, et son URL est perdue : Graph répond
+  `409 nameAlreadyExists` et aucune attente n'y change rien. L'envoi se fait
+  alors sous un **nom temporaire**, suivi d'un renommage.
+
+---
+
+## 9. Sécurité
+
+- **Sessions** : cookie `url_session`, `httpOnly`, `sameSite=lax`, `secure` en
+  production, **7 jours**. Charge utile signée en HMAC-SHA256 avec
+  `ADMIN_SESSION_SECRET` et horodatée ; signature comparée à temps constant.
+- **Rôle relu à chaque requête**, jamais porté par le jeton (§ 5).
+- **Mots de passe** : scrypt, sel de 16 octets par compte, comparaison à temps
+  constant, calcul systématique même compte inexistant.
+- **OAuth Microsoft** : PKCE (`S256`) et `state` anti-CSRF, cookie d'état
+  limité à 10 minutes.
+- **Nettoyage du HTML** (`src/lib/html-sain.ts`) — le HTML de l'éditeur est
+  reconstruit à partir d'une **liste blanche**, et non filtré par soustraction :
+  balises de mise en forme uniquement, scripts / styles / iframes / objets
+  supprimés, attributs restreints par balise, propriétés CSS limitées à huit,
+  `href` restreint à `http(s)`, `mailto:`, `/` et `#`, liens externes forcés en
+  `noopener noreferrer`.
+- **Téléversements** : images limitées à 8 Mo, extensions `jpg`/`jpeg`/`png`/`webp`.
+- **Chemins de fichiers** : tout chemin sous `public/` est validé pour ne pas
+  remonter dans l'arborescence, dans les deux magasins.
+- **Secrets** : jamais dans le dépôt. `.env.local` est ignoré par git, de même
+  que les deux dossiers de prototypes qui contiennent des identifiants Azure.
+  Le secret client Entra ID **expire** (24 mois au maximum) : son échéance doit
+  être suivie, sans quoi l'administration s'arrête net.
+
+---
+
+## 10. Charte graphique
+
+Héritée du prototype `union-rl-vite-tailwind`, définie dans
+`src/app/globals.css`.
+
+| Rôle | Valeur |
+|---|---|
+| Primaire (violet) | `#6D3CC1` |
+| Accent (orange) | `#FDA01F` |
+| Fond | `#FFFFFF` |
+| Fond atténué | `#F6F7FB` |
+| Texte | `#1A1A1A` |
+| Texte secondaire | `#6B7280` |
+| Bordure | `#E5E7EB` |
+| Rayon | `0.75rem` |
+| Police | DM Sans, puis `system-ui` |
+
+**Filigrane** (`.splash-bg`) : le logo carré en fond, ancré en haut de page et
+défilant avec elle (`absolute`, non `fixed`).
+
+- Pages de contenu : opacité **0,05** — simple texture, la lecture n'est pas gênée.
+- Page d'accueil seule : opacité **0,8**, via la classe `splash-bg--accueil`.
+- Sous 768 px : opacité 0,08, position et taille adaptées.
+
+L'ordre des règles compte : `--accueil` est déclarée **avant** la requête de
+média, afin que le mobile conserve 0,08 partout.
+
+---
+
+## 11. Configuration
+
+Variables d'environnement (`.env.local` en local, variables de projet sur
+Vercel).
+
+| Variable | Rôle | Requis |
+|---|---|---|
+| `ADMIN_SESSION_SECRET` | Signature des sessions (64 car. hexadécimaux) | **oui** |
+| `APP_URL` | Adresse publique, pour les redirections OAuth | **oui** |
+| `ADMIN_PASSWORD` | Mot de passe commun de secours | recommandé |
+| `ADMIN_ALLOWED_EMAILS` | Adresses toujours super-administrateur (séparées par des virgules) | recommandé |
+| `MS_TENANT_ID` | Locataire Entra ID | connexion Microsoft |
+| `MS_CLIENT_ID` | Inscription d'application | connexion Microsoft |
+| `MS_CLIENT_SECRET` | Secret client | connexion Microsoft + SharePoint |
+| `SP_SITE` | Site SharePoint, ex. `locataire.sharepoint.com:/sites/SiteWeb` | stockage SharePoint |
+| `SP_RACINE` | Sous-dossier de la bibliothèque — **vide en local, non déclarée dans Vercel** (qui refuse une valeur vide ; absente et vide sont équivalentes) | facultatif |
+| `OPENAI_API_KEY` | Assistant de recherche | assistant |
+| `OPENAI_MODEL` | Modèle, défaut `gpt-5-mini` | facultatif |
+
+`.env.example` liste ces onze variables, regroupées par usage et commentées
+(commande de génération du secret de session, avertissement sur l'expiration du
+secret Microsoft). Il est à tenir à jour en même temps que ce tableau.
+
+Déploiement : chaque `git push` sur `main` déclenche un redéploiement Vercel
+(environ deux minutes). Les détails de la mise en ligne sont dans
+`DEPLOIEMENT.md`.
+
+---
+
+## 12. Points ouverts
+
+Par ordre d'importance.
+
+1. **Comptes rendus de Culture et Découvertes** — les 195 liens renvoient une
+   erreur 404. Le mécanisme `base` est en place et attend l'adresse du dossier
+   SharePoint. Les PDF sont conservés dans
+   `C:\Users\jccal\Comptes-rendus-Union-SharePoint`.
+2. **Échéance du secret client Entra ID** — « site Union local », 30 novembre
+   2028, à suivre ou à remplacer par un certificat.
+3. **Référencement** — `robots.ts` masque le site ; à ouvrir au lancement.
+4. **Domaine** — bascule de `union-rochefort-longvilliers.fr` vers Vercel, avec
+   AssoConnect sur une sous-adresse.
+5. **Barre d'assistance IA dans l'administration** — étudiée, non engagée.
+   Principe retenu : l'IA **propose et pré-remplit, mais n'exécute jamais** ;
+   un récapitulatif en français clair est validé par un humain. Les deux
+   préalables (persistance et propagation) sont désormais levés.
+6. **Chevauchement sur l'accueil** — vers 800 px de large, le grand logo
+   recouvre le titre « Partager, créer, bouger ».
+7. **Ménage dans la bibliothèque SharePoint** — un dossier `contenu/` et un
+   dossier `.diagnostic/` subsistent, reliquats des essais de mise en service.
+   Supprimables depuis SharePoint, après validation.
+
+*Réglés le 5 décembre 2026 : accès à `/admin/comptes` depuis l'accueil de
+l'administration (cartes filtrées par rôle), `.env.example` complété,
+**stockage SharePoint opérationnel de bout en bout** (étapes 1 à 5 de
+`SHAREPOINT.md` : site, autorisation par site, 480 fichiers téléversés,
+`SP_SITE` reportée dans Vercel), **propagation du contenu levée** (§ 8.2) —
+une modification faite dans l'administration apparaît sur le site public sans
+redéploiement — et **réduction des droits Entra ID** : `Sites.Read.All`
+retirée, secret client expiré supprimé.*
+
+---
+
+## 13. Journal des décisions
+
+| Décision | Raison |
+|---|---|
+| **SharePoint plutôt que des commits GitHub** pour le stockage | Le locataire Microsoft de l'association existe déjà et la connexion l'utilise ; le versionnement est automatique ; les médias n'alourdissent plus le dépôt ; pas de minutes de compilation consommées. Les commits GitHub, un temps envisagés, auraient fait regrossir le dépôt — le mal dont on venait de se débarrasser en retirant 595 Mo de PDF. |
+| **Permission `Sites.Selected`**, pas `Sites.ReadWrite.All` | Moindre privilège : l'application n'accède qu'au site qui lui est explicitement confié, et non à tout le SharePoint de l'association. |
+| **Magasin choisi par la configuration**, pas par un indicateur de code | On peut développer hors ligne et basculer en production sans toucher au code ; l'interface d'administration ne voit aucune différence. |
+| **Rôle relu à chaque requête**, jamais dans le jeton | Retirer un droit prend effet immédiatement, sans attendre l'expiration d'une session de 7 jours. |
+| **Nettoyage HTML par liste blanche** | Reconstruire à partir du permis est sûr ; filtrer ce qui est interdit laisse toujours passer ce qu'on n'a pas prévu. |
+| **Filigrane atténué à 0,05, accueil excepté** | Le logo en fond gênait la lecture des pages de contenu, tout en faisant l'identité de l'accueil. |
+| **Les 199 PDF de Culture et Découvertes sortent du dépôt** | 595 Mo faisaient échouer le déploiement, et ces fichiers renvoyaient déjà une erreur 404 en ligne : les retirer ne dégradait rien. |
+| **Section « La parole aux sections » à l'assemblée générale** | Golf, Tir à l'arc et Marche sont autonomes : elles présentent leur bilan elles-mêmes. |
+| **Perspectives sorties du rapport moral** | Elles ne sont pas soumises au vote. |
+| **L'IA de l'administration proposera sans exécuter** | Les administrateurs sont peu à l'aise avec l'informatique, les suppressions sont irréversibles, et un récapitulatif à valider leur apprend le système au lieu de le leur cacher. |
+| **Revalidation d'une minute, plutôt que `force-dynamic`** sur les pages publiques | Une page publique ne doit pas dépendre de SharePoint à chaque visite : un visiteur n'attend pas une lecture distante, et une coupure ne doit pas se voir. Une minute est imperceptible pour le public, et l'administration déclenche de toute façon un rafraîchissement immédiat. |
+| **Client HTTP dédié à SharePoint** (`undici.Agent`), et non le `fetch` global | Mesuré : la même lecture passait 10 fois sur 10 dans un script Node et échouait dans l'application, dont le `fetch` est remplacé par Next avec son propre pool de connexions. C'est la seule correction qui ait vraiment réglé les `ECONNRESET` (§ 8.3). |
+| **Repli sur la copie du dépôt quand SharePoint est illisible** | Un site public qui affiche une erreur 500 parce qu'un service Microsoft a coupé une connexion est inacceptable ; servir une version légèrement ancienne ne se voit pas. |
+| **`SP_RACINE` laissée vide** | `data/content/` et `public/` à la racine de la bibliothèque : un administrateur qui ouvre « Documents partagés » reconnaît immédiatement l'arborescence du site, sans niveau intermédiaire sans signification. |

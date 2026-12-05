@@ -1,8 +1,10 @@
 // Actualités / événements de la section « Agenda ».
 // Les données vivent dans data/content/events.json, modifiable via
 // l'interface d'administration (/admin) ou à la main.
-import data from "../../data/content/events.json"
-import { activityBySlug } from "./activities"
+// Lecture à l'exécution (voir activities.ts pour le pourquoi).
+import { cache } from "react"
+import { lireJson } from "@/lib/content-store"
+import { lireActiviteParSlug } from "./activities"
 
 export type UnionEvent = {
   date: string // affichage court, ex. "12 OCT"
@@ -13,7 +15,9 @@ export type UnionEvent = {
   image?: string // photo facultative (public/media/actualites/…)
 }
 
-export const events: UnionEvent[] = data
+export const lireEvenements = cache(
+  async (): Promise<UnionEvent[]> => lireJson<UnionEvent[]>("events.json")
+)
 
 // ——— Règle : les événements de Culture et Découvertes sont automatiquement
 // repris dans les actualités de l'accueil et le bandeau défilant. ———
@@ -42,18 +46,24 @@ function cleDeTri(date: string): number {
 }
 
 // Actualités générales + événements des activités listées, triés par date.
-export const actualitesAffichees: UnionEvent[] = [
-  ...events,
-  ...ACTIVITES_DANS_ACTUS.flatMap((slug) => {
-    const a = activityBySlug.get(slug)
-    if (a?.suspendue) return []
-    return (a?.events ?? []).map((ev) => ({
-      date: ev.date,
-      title: ev.title,
-      desc: ev.desc ?? "",
-      place: ev.place ?? "",
-      activite: slug,
-      ...(ev.image ? { image: ev.image } : {}),
-    }))
-  }),
-].sort((x, y) => cleDeTri(x.date) - cleDeTri(y.date))
+export const lireActualitesAffichees = cache(async (): Promise<UnionEvent[]> => {
+  const [evenements, parSlug] = await Promise.all([
+    lireEvenements(),
+    lireActiviteParSlug(),
+  ])
+  return [
+    ...evenements,
+    ...ACTIVITES_DANS_ACTUS.flatMap((slug) => {
+      const a = parSlug.get(slug)
+      if (a?.suspendue) return []
+      return (a?.events ?? []).map((ev) => ({
+        date: ev.date,
+        title: ev.title,
+        desc: ev.desc ?? "",
+        place: ev.place ?? "",
+        activite: slug,
+        ...(ev.image ? { image: ev.image } : {}),
+      }))
+    }),
+  ].sort((x, y) => cleDeTri(x.date) - cleDeTri(y.date))
+})
