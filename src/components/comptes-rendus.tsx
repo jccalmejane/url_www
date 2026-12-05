@@ -1,8 +1,16 @@
 "use client"
 
 import * as React from "react"
-import { CalendarRange, FileText } from "lucide-react"
+import { CalendarRange, FileText, Images } from "lucide-react"
 import type { ComptesRendusActivite } from "@/content/comptes-rendus"
+
+// Presque tous les comptes rendus sont des PDF, mais deux sont des diaporamas
+// de photos. L'étiquette doit dire ce que le visiteur va vraiment ouvrir.
+function format(fichier: string) {
+  return fichier.toLowerCase().endsWith(".pptx")
+    ? { nom: "Diaporama", Icone: Images }
+    : { nom: "PDF", Icone: FileText }
+}
 
 // Comptes rendus de visites, navigables par saison : pastilles de saisons
 // (défilement horizontal sur mobile), liste des documents de la saison choisie.
@@ -56,7 +64,9 @@ export default function ComptesRendus({ data }: { data: ComptesRendusActivite })
 
       {/* Documents de la saison choisie */}
       <div className="space-y-2">
-        {active?.documents.map((d) => (
+        {active?.documents.map((d) => {
+          const { nom, Icone } = format(d.fichier)
+          return (
           <a
             key={d.fichier}
             href={d.fichier}
@@ -75,7 +85,7 @@ export default function ComptesRendus({ data }: { data: ComptesRendusActivite })
                 />
               ) : (
                 <span className="flex h-16 w-24 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-                  <FileText className="h-6 w-6 text-primary/60" />
+                  <Icone className="h-6 w-6 text-primary/60" />
                 </span>
               )}
               {d.date && (
@@ -86,10 +96,11 @@ export default function ComptesRendus({ data }: { data: ComptesRendusActivite })
               <span className="truncate font-medium">{d.titre}</span>
             </span>
             <span className="inline-flex shrink-0 items-center gap-1 text-sm text-primary">
-              <FileText className="h-4 w-4" /> PDF
+              <Icone className="h-4 w-4" /> {nom}
             </span>
           </a>
-        ))}
+          )
+        })}
       </div>
     </div>
   )

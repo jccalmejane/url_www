@@ -48,6 +48,10 @@ const TYPES_MIME: Record<string, string> = {
   avif: "image/avif",
   ico: "image/x-icon",
   pdf: "application/pdf",
+  // Deux comptes rendus de Culture et Découvertes sont des diaporamas de
+  // photos et non des PDF : sans ce type, le navigateur les téléchargerait
+  // comme un fichier inconnu.
+  pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
   json: "application/json",
   txt: "text/plain; charset=utf-8",
   mp4: "video/mp4",

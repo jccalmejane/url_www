@@ -358,10 +358,29 @@ Le HTML saisi est **toujours nettoyé** à l'enregistrement (voir § 9).
 
 Organisés par activité puis par saison, de la plus récente à la plus ancienne.
 
+**196 documents pour Culture et Découvertes** — 195 comptes rendus répartis sur
+19 saisons (2004-2005 à 2025-2026) et un calendrier historique, soit 595 Mo.
+Ces documents *sont* les archives photographiques de l'association : les plus
+anciens s'appellent littéralement `cr-et-photos.pdf`.
+
+Ils ne vivent pas dans le dépôt — 595 Mo y faisaient échouer le déploiement —
+mais dans la bibliothèque SharePoint, sous `public/documents/culture-decouvertes/`,
+et le relais de médias (§ 8.2) les sert. Le dossier
+`C:\Users\jccal\Comptes-rendus-Union-SharePoint` reste la réserve de référence
+sur le poste du président ; le script de dépôt est relançable et ne remplace
+jamais un fichier de taille identique.
+
+**Deux exceptions** : les comptes rendus de janvier et février 2016 sont des
+diaporamas PowerPoint (38 et 59 photos), et non des PDF. Ils étaient stockés
+sous l'extension `.bin` sur l'ancien site, que les navigateurs ne savent pas
+ouvrir ; ils portent désormais `.pptx`, leur vraie extension, et la liste
+affiche « Diaporama » au lieu de « PDF ». Leur vignette a été extraite de leurs
+propres photos.
+
 Le champ **`base`** permet de déplacer les PDF chez un hébergeur externe sans
 toucher aux données : renseigné, tous les chemins commençant par
-`/documents/culture-decouvertes/` sont réécrits vers cette adresse ; vide, les
-fichiers sont servis par le site.
+`/documents/culture-decouvertes/` sont réécrits vers cette adresse ; vide — le
+cas aujourd'hui — les fichiers passent par le relais.
 
 ---
 
@@ -650,21 +669,17 @@ Déploiement : chaque `git push` sur `main` déclenche un redéploiement Vercel
 
 Par ordre d'importance.
 
-1. **Comptes rendus de Culture et Découvertes** — les 195 liens renvoient une
-   erreur 404. Le mécanisme `base` est en place et attend l'adresse du dossier
-   SharePoint. Les PDF sont conservés dans
-   `C:\Users\jccal\Comptes-rendus-Union-SharePoint`.
-2. **Échéance du secret client Entra ID** — « site Union local », 30 novembre
+1. **Échéance du secret client Entra ID** — « site Union local », 30 novembre
    2028, à suivre ou à remplacer par un certificat.
-3. **Référencement** — `robots.ts` masque le site ; à ouvrir au lancement.
-4. **Domaine** — bascule de `union-rochefort-longvilliers.fr` vers Vercel, avec
+2. **Référencement** — `robots.ts` masque le site ; à ouvrir au lancement.
+3. **Domaine** — bascule de `union-rochefort-longvilliers.fr` vers Vercel, avec
    AssoConnect sur une sous-adresse.
-5. **Catalogue de la barre d'assistance** (§ 4.3) — sept gestes au départ. Les
+4. **Catalogue de la barre d'assistance** (§ 4.3) — sept gestes au départ. Les
    suivants s'ajoutent un par un dans `INTENTIONS`, à mesure que l'usage dira
    lesquels manquent : mieux vaut un catalogue court et sûr qu'un catalogue
    large et approximatif. Candidats pressentis : créer une activité, ajouter un
    événement à une activité.
-6. **Chevauchement sur l'accueil** — vers 800 px de large, le grand logo
+5. **Chevauchement sur l'accueil** — vers 800 px de large, le grand logo
    recouvre le titre « Partager, créer, bouger ».
 
 *Réglés le 5 décembre 2026 : accès à `/admin/comptes` depuis l'accueil de
@@ -677,7 +692,34 @@ vérifiée en production, voir ci-dessous —, **réduction des droits Entra ID*
 bibliothèque** (le dossier `contenu/`, reliquat du premier téléversement, est
 supprimé ; il ne reste que `data/` et `public/`), puis **barre d'assistance de
 l'administration** (§ 4.3) — le dernier des trois chantiers annoncés, et le seul
-qui attendait les deux autres.*
+qui attendait les deux autres — et enfin **les 196 comptes rendus de Culture et
+Découvertes remis en ligne** (§ 6.4) : vingt ans d'archives photographiques qui
+renvoyaient une erreur 404 depuis la sortie des PDF du dépôt.*
+
+**Remise en ligne des comptes rendus, 5 décembre 2026**
+
+| Épreuve | Résultat |
+|---|---|
+| Intégrité de la réserve, avant tout envoi | 197 PDF, tous valides (`%PDF-`, `%%EOF` présent, aucun tronqué) |
+| Documents attendus par le site / trouvés en réserve | 196 / 196 — aucune perte possible |
+| Déposés dans la bibliothèque | 196 fichiers, 595 Mo, chacun relu et comparé à l'octet près |
+| Photos des deux diaporamas, après dépôt | 38 et 59, toutes présentes et identiques (SHA-256) |
+| Liens du site rapprochés de la bibliothèque | 196 liens, 196 servis, 0 sans fichier |
+| Quatre documents demandés au site public | 200, poids exact (0,3 — 5,8 — 2,4 — 1,9 Mo) |
+| Page publique de l'activité, après revalidation | 2 liens `.pptx`, plus aucun `.bin` |
+
+Deux incidents, tous deux réglés : une session d'envoi interrompue a gardé un
+nom réservé côté SharePoint (contourné par un envoi direct, que Graph accepte
+jusqu'à 250 Mo), et SharePoint a ajouté ses propriétés aux deux `.pptx`, ce qui
+changeait leur taille sans toucher à leur contenu.
+
+`comptes-rendus.json` a été déposé dans la bibliothèque — c'est la version de
+SharePoint qui fait foi, pas celle du dépôt — après avoir vérifié que ses
+seules différences avec le dépôt étaient bien les quatre corrections voulues.
+Les deux modifications de code (type MIME `pptx`, étiquette « Diaporama ») ne
+prendront effet qu'au prochain déploiement : d'ici là les deux diaporamas se
+téléchargent sous `application/octet-stream`, ce que Windows ouvre tout de même
+avec PowerPoint puisque l'extension est correcte.
 
 **Recette du 5 décembre 2026, sur `url-www.vercel.app`** (déploiement
 `d76ea77`) :
@@ -726,7 +768,8 @@ ont abouti, et `events.json` est revenu **à l'octet près** à son état de dé
 | **Rôle relu à chaque requête**, jamais dans le jeton | Retirer un droit prend effet immédiatement, sans attendre l'expiration d'une session de 7 jours. |
 | **Nettoyage HTML par liste blanche** | Reconstruire à partir du permis est sûr ; filtrer ce qui est interdit laisse toujours passer ce qu'on n'a pas prévu. |
 | **Filigrane atténué à 0,05, accueil excepté** | Le logo en fond gênait la lecture des pages de contenu, tout en faisant l'identité de l'accueil. |
-| **Les 199 PDF de Culture et Découvertes sortent du dépôt** | 595 Mo faisaient échouer le déploiement, et ces fichiers renvoyaient déjà une erreur 404 en ligne : les retirer ne dégradait rien. |
+| **Les 199 PDF de Culture et Découvertes sortent du dépôt** | 595 Mo faisaient échouer le déploiement, et ces fichiers renvoyaient déjà une erreur 404 en ligne : les retirer ne dégradait rien. Ils sont depuis le 5 décembre 2026 dans la bibliothèque SharePoint, servis par le relais (§ 6.4) : le dépôt reste léger et les liens fonctionnent enfin. |
+| **Les deux diaporamas déposés en `.pptx`, pas convertis en PDF** | Convertir aurait aplati 97 photos en images de page, à une définition choisie une fois pour toutes. Le diaporama d'origine les garde à leur taille réelle. SharePoint ajoute ses propres propriétés aux fichiers Office — leur taille change donc au dépôt : le contrôle d'intégrité compare les empreintes des photos *à l'intérieur* de l'archive, et non la taille du conteneur. |
 | **Section « La parole aux sections » à l'assemblée générale** | Golf, Tir à l'arc et Marche sont autonomes : elles présentent leur bilan elles-mêmes. |
 | **Perspectives sorties du rapport moral** | Elles ne sont pas soumises au vote. |
 | **Revalidation d'une minute, plutôt que `force-dynamic`** sur les pages publiques | Une page publique ne doit pas dépendre de SharePoint à chaque visite : un visiteur n'attend pas une lecture distante, et une coupure ne doit pas se voir. Une minute est imperceptible pour le public, et l'administration déclenche de toute façon un rafraîchissement immédiat. |
