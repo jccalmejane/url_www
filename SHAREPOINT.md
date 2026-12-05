@@ -41,8 +41,9 @@ bibliothèque. **Elle est laissée vide** : `data/content/` et `public/` sont
 directement à la racine de « Documents partagés », ce qui est le plus lisible
 quand on ouvre la bibliothèque dans SharePoint.
 
-> Un dossier `contenu/` subsiste dans la bibliothèque : c'est le reliquat d'un
-> premier essai, il ne sert plus à rien et peut être supprimé depuis SharePoint.
+> La bibliothèque ne contient que `data/` et `public/`. Un dossier `contenu/`,
+> reliquat d'un premier essai (il abritait aussi les témoins `.diagnostic/` du
+> vérificateur), a été supprimé le 5 décembre 2026.
 
 ---
 

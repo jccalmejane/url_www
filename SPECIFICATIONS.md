@@ -608,18 +608,31 @@ Par ordre d'importance.
    préalables (persistance et propagation) sont désormais levés.
 6. **Chevauchement sur l'accueil** — vers 800 px de large, le grand logo
    recouvre le titre « Partager, créer, bouger ».
-7. **Ménage dans la bibliothèque SharePoint** — un dossier `contenu/` et un
-   dossier `.diagnostic/` subsistent, reliquats des essais de mise en service.
-   Supprimables depuis SharePoint, après validation.
 
 *Réglés le 5 décembre 2026 : accès à `/admin/comptes` depuis l'accueil de
 l'administration (cartes filtrées par rôle), `.env.example` complété,
 **stockage SharePoint opérationnel de bout en bout** (étapes 1 à 5 de
 `SHAREPOINT.md` : site, autorisation par site, 480 fichiers téléversés,
 `SP_SITE` reportée dans Vercel), **propagation du contenu levée** (§ 8.2) —
-une modification faite dans l'administration apparaît sur le site public sans
-redéploiement — et **réduction des droits Entra ID** : `Sites.Read.All`
-retirée, secret client expiré supprimé.*
+vérifiée en production, voir ci-dessous —, **réduction des droits Entra ID**
+(`Sites.Read.All` retirée, secret client expiré supprimé) et **ménage de la
+bibliothèque** (le dossier `contenu/`, reliquat du premier téléversement, est
+supprimé ; il ne reste que `data/` et `public/`).*
+
+**Recette du 5 décembre 2026, sur `url-www.vercel.app`** (déploiement
+`d76ea77`) :
+
+| Épreuve | Résultat |
+|---|---|
+| Neuf pages publiques | 200, de 249 à 704 ms |
+| Six médias livrés avec le site | 200, de 142 à 478 ms — servis par `public/`, sans passer par le relais |
+| Média inexistant | 404 (et non 502), après interrogation de SharePoint |
+| Fichier présent **uniquement** dans SharePoint, demandé au site | 200, contenu exact — le relais fonctionne en production |
+| Contenu modifié dans SharePoint, sans redéploiement | visible sur la page publique **après 9 s** |
+| Valeur d'origine rétablie | page publique revenue **après 66 s** (cohérent avec `revalidate = 60`) |
+
+Le chemin complet est donc prouvé en ligne : écrire dans SharePoint suffit à
+changer le site, sans compilation ni redéploiement.
 
 ---
 
