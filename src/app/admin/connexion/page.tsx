@@ -52,8 +52,44 @@ function Formulaire() {
           <Lock className="h-5 w-5 text-primary" /> Espace administrateurs
         </CardTitle>
       </CardHeader>
+      {/* La grande majorité des administrateurs se connecte par identifiant :
+          le formulaire vient donc en premier, ouvert, sans rien à déplier. La
+          connexion Microsoft suit, pour les quelques comptes qui l'utilisent.
+          Aucune mention de l'accès de secours ici : il ne se devine pas. */}
       <CardContent className="space-y-4">
-        <Button asChild className="w-full rounded-2xl">
+        <form onSubmit={seConnecter} className="space-y-3">
+          <Input
+            placeholder="Identifiant"
+            autoComplete="username"
+            value={login}
+            onChange={(e) => setLogin(e.target.value)}
+          />
+          <Input
+            type="password"
+            placeholder="Mot de passe"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          {erreur && (
+            <p className="text-sm text-destructive">
+              Identifiant ou mot de passe incorrect, réessayez.
+            </p>
+          )}
+          <Button type="submit" className="w-full rounded-2xl" disabled={enCours}>
+            <KeyRound className="mr-1 h-4 w-4" />
+            {enCours ? "Connexion…" : "Se connecter"}
+          </Button>
+        </form>
+
+        <div className="flex items-center gap-3">
+          <span className="h-px flex-1 bg-border" />
+          <span className="text-xs text-muted-foreground">ou</span>
+          <span className="h-px flex-1 bg-border" />
+        </div>
+
+        <Button asChild variant="outline" className="w-full rounded-2xl">
           <a href="/api/admin/ms-login" className="inline-flex items-center gap-2">
             {/* Logo Microsoft (4 carrés) */}
             <svg viewBox="0 0 21 21" className="h-4 w-4" aria-hidden="true">
@@ -71,45 +107,10 @@ function Formulaire() {
           </p>
         )}
 
-        <details open>
-          <summary className="cursor-pointer text-sm text-muted-foreground">
-            <KeyRound className="mr-1 inline h-3.5 w-3.5" />
-            Connexion par identifiant et mot de passe
-          </summary>
-          <form onSubmit={seConnecter} className="mt-3 space-y-3">
-            <Input
-              placeholder="Identifiant"
-              autoComplete="username"
-              value={login}
-              onChange={(e) => setLogin(e.target.value)}
-            />
-            <Input
-              type="password"
-              placeholder="Mot de passe"
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-            {erreur && (
-              <p className="text-sm text-destructive">
-                Identifiant ou mot de passe incorrect, réessayez.
-              </p>
-            )}
-            <Button
-              type="submit"
-              variant="outline"
-              className="w-full rounded-2xl"
-              disabled={enCours}
-            >
-              {enCours ? "Connexion…" : "Se connecter"}
-            </Button>
-            <p className="text-xs text-muted-foreground">
-              Responsables d’activité : utilisez l’identifiant qui vous a été
-              remis. Mot de passe commun de secours : laissez l’identifiant vide.
-            </p>
-          </form>
-        </details>
+        <p className="text-xs text-muted-foreground">
+          Identifiant et mot de passe oubliés ? Demandez-les à un
+          super-administrateur, qui vous en remettra de nouveaux.
+        </p>
       </CardContent>
     </Card>
   )

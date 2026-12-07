@@ -301,6 +301,23 @@ immédiatement, sans attendre l'expiration d'une session.
 Ces accès existent pour ne jamais se retrouver enfermé dehors. Ils sont à
 restreindre dès que les comptes nominatifs sont en place.
 
+**Page de connexion** (`/admin/connexion`, commune à tous les niveaux ;
+`/responsable/connexion` y redirige). Le formulaire identifiant et mot de passe
+vient en premier, ouvert : c'est la voie de la plupart des administrateurs.
+La connexion Microsoft suit. La page **ne mentionne pas** l'accès de secours
+par mot de passe commun — il ne doit pas se deviner depuis l'écran de
+connexion.
+
+**Pourquoi le mot de passe plutôt que Microsoft pour la plupart des comptes.**
+Un compte Microsoft impose un deuxième facteur, et sous Entra ID Free avec les
+paramètres de sécurité par défaut, la seule méthode possible est l'application
+Microsoft Authenticator à installer sur le téléphone. Le SMS n'est pas une
+solution de repli : Microsoft retire ses propres SMS et appels vocaux le
+**1er février 2027** (1er juillet 2027 pour les administrateurs généraux).
+Pour des bénévoles peu à l'aise avec l'informatique, l'identifiant et le mot de
+passe restent le chemin le plus court ; le double facteur est réservé aux
+super-administrateurs, qui peuvent tout modifier.
+
 ---
 
 ## 6. Modèle de données
@@ -669,17 +686,23 @@ Déploiement : chaque `git push` sur `main` déclenche un redéploiement Vercel
 
 Par ordre d'importance.
 
-1. **Échéance du secret client Entra ID** — « site Union local », 30 novembre
+1. **Retirer les accès de secours** — une fois les neuf comptes nominatifs
+   créés (2 super-administrateurs, 5 administrateurs de contenu, 2 responsables
+   d'activité), `ADMIN_PASSWORD` et `ADMIN_ALLOWED_EMAILS` n'ont plus de raison
+   d'être : ils donnent un accès super-administrateur sans compte. À vider dans
+   Vercel, en gardant un super-administrateur Microsoft opérationnel pour ne
+   pas s'enfermer dehors.
+2. **Échéance du secret client Entra ID** — « site Union local », 30 novembre
    2028, à suivre ou à remplacer par un certificat.
-2. **Référencement** — `robots.ts` masque le site ; à ouvrir au lancement.
-3. **Domaine** — bascule de `union-rochefort-longvilliers.fr` vers Vercel, avec
+3. **Référencement** — `robots.ts` masque le site ; à ouvrir au lancement.
+4. **Domaine** — bascule de `union-rochefort-longvilliers.fr` vers Vercel, avec
    AssoConnect sur une sous-adresse.
-4. **Catalogue de la barre d'assistance** (§ 4.3) — sept gestes au départ. Les
+5. **Catalogue de la barre d'assistance** (§ 4.3) — sept gestes au départ. Les
    suivants s'ajoutent un par un dans `INTENTIONS`, à mesure que l'usage dira
    lesquels manquent : mieux vaut un catalogue court et sûr qu'un catalogue
    large et approximatif. Candidats pressentis : créer une activité, ajouter un
    événement à une activité.
-5. **Chevauchement sur l'accueil** — vers 800 px de large, le grand logo
+6. **Chevauchement sur l'accueil** — vers 800 px de large, le grand logo
    recouvre le titre « Partager, créer, bouger ».
 
 *Réglés le 5 décembre 2026 : accès à `/admin/comptes` depuis l'accueil de
@@ -766,6 +789,7 @@ ont abouti, et `events.json` est revenu **à l'octet près** à son état de dé
 | **Permission `Sites.Selected`**, pas `Sites.ReadWrite.All` | Moindre privilège : l'application n'accède qu'au site qui lui est explicitement confié, et non à tout le SharePoint de l'association. |
 | **Magasin choisi par la configuration**, pas par un indicateur de code | On peut développer hors ligne et basculer en production sans toucher au code ; l'interface d'administration ne voit aucune différence. |
 | **Rôle relu à chaque requête**, jamais dans le jeton | Retirer un droit prend effet immédiatement, sans attendre l'expiration d'une session de 7 jours. |
+| **Identifiant et mot de passe par défaut, Microsoft pour les super-administrateurs** | Les administrateurs sont des bénévoles peu à l'aise avec l'informatique. Un compte Microsoft impose un deuxième facteur, et le seul disponible sans licence payante est une application à installer sur le téléphone — le SMS, souvent espéré comme solution de repli, est retiré par Microsoft en février 2027. Le mot de passe est donc le chemin le plus court pour les sept comptes qui ne peuvent toucher qu'au contenu ou à une activité ; le double facteur reste là où le pouvoir est total. |
 | **Nettoyage HTML par liste blanche** | Reconstruire à partir du permis est sûr ; filtrer ce qui est interdit laisse toujours passer ce qu'on n'a pas prévu. |
 | **Filigrane atténué à 0,05, accueil excepté** | Le logo en fond gênait la lecture des pages de contenu, tout en faisant l'identité de l'accueil. |
 | **Les 199 PDF de Culture et Découvertes sortent du dépôt** | 595 Mo faisaient échouer le déploiement, et ces fichiers renvoyaient déjà une erreur 404 en ligne : les retirer ne dégradait rien. Ils sont depuis le 5 décembre 2026 dans la bibliothèque SharePoint, servis par le relais (§ 6.4) : le dépôt reste léger et les liens fonctionnent enfin. |
