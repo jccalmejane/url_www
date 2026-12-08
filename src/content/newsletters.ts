@@ -11,7 +11,9 @@ export type Newsletter = {
   titre: string
   date: string // affichage, ex. "Avril 2026"
   annee: number
-  url?: string // version web chez le prestataire d'emailing (si encore en ligne)
+  // Pas de champ « version web » : les liens vers l'ancien prestataire
+  // d'emailing contenaient des adresses de courriel personnelles en clair
+  // dans l'URL. Le PDF hébergé par le site est la seule archive publiée.
   image?: string
   pdf?: string // archive PDF hébergée sur le site (public/documents/lettres/)
 }

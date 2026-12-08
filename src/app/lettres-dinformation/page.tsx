@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Download, ExternalLink, FileText, Mail } from "lucide-react"
+import { Download, FileText, Mail } from "lucide-react"
 import { lireNewsletters } from "@/content/newsletters"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
@@ -55,16 +55,6 @@ export default async function NewslettersPage() {
                   >
                     <Download className="h-4 w-4" /> Télécharger
                   </a>
-                  {latest.url && (
-                    <a
-                      href={latest.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-lg border border-border bg-white px-3 py-1.5 font-medium text-primary shadow-sm hover:bg-muted"
-                    >
-                      <ExternalLink className="h-4 w-4" /> Version web
-                    </a>
-                  )}
                 </div>
               </div>
               <object
@@ -102,7 +92,7 @@ export default async function NewslettersPage() {
                   .map((n) => (
                     <div
                       key={n.slug}
-                      className={`group relative ${n.url || n.pdf ? "" : "opacity-80"}`}
+                      className={`group relative ${n.pdf ? "" : "opacity-80"}`}
                     >
                       <Card className="h-full overflow-hidden rounded-2xl p-0 transition-shadow group-hover:shadow-lg">
                         {n.image ? (
@@ -127,10 +117,10 @@ export default async function NewslettersPage() {
                           <div className="mt-2 flex items-center gap-3 text-sm text-muted-foreground">
                             {/* Lien principal : le PDF hébergé par le site
                                 (indépendant du prestataire d'emailing) */}
-                            {n.pdf || n.url ? (
+                            {n.pdf ? (
                               /* Lien « étiré » : rend toute la carte cliquable */
                               <a
-                                href={n.pdf ?? n.url}
+                                href={n.pdf}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 text-primary after:absolute after:inset-0 hover:underline"
@@ -148,17 +138,6 @@ export default async function NewslettersPage() {
                                 className="relative z-10 inline-flex items-center gap-1 rounded-lg border border-border px-2 py-0.5 text-xs font-medium text-primary hover:bg-muted"
                               >
                                 <Download className="h-3.5 w-3.5" /> Télécharger
-                              </a>
-                            )}
-                            {n.pdf && n.url && (
-                              <a
-                                href={n.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="relative z-10 inline-flex items-center gap-1 rounded-lg border border-border px-2 py-0.5 text-xs font-medium hover:bg-muted"
-                              >
-                                <ExternalLink className="h-3.5 w-3.5" /> Version
-                                web
                               </a>
                             )}
                           </div>

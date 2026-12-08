@@ -144,6 +144,17 @@ dont 19 avec leur PDF** ; les six plus anciennes (n° 2 à 7, de mai 2022 à avr
 indisponible » plutôt qu'un lien mort. La
 plus récente étant celle de septembre 2026.
 
+**Le PDF hébergé par le site est la seule archive publiée** : le champ
+« version web », qui renvoyait vers l'ancien prestataire d'emailing, a été
+retiré du type `Newsletter`, du formulaire d'administration, de l'API et des
+données (08/12/2026). Ces adresses portaient en clair, encodées en ASCII
+décimal dans l'URL, deux adresses de courriel personnelles, lisibles par
+n'importe quel visiteur. Les 18 liens ont été effacés dans SharePoint par
+`scripts/retirer-liens-version-web.mjs` (simulation par défaut, `--ecrire`
+pour appliquer, sauvegarde avant écriture) ; les 18 lettres concernées ont
+toutes leur PDF, aucune archive n'est perdue. Le dépôt d'une lettre **exige
+désormais son PDF**.
+
 ### 2.5 Publications (`/publications`, `/publications/[slug]`)
 
 Pages composées dans l'éditeur par blocs de l'administration. Une publication

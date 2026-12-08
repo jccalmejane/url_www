@@ -106,16 +106,12 @@ export function AdminLettres({ initiales }: { initiales: Newsletter[] }) {
                 />
               </label>
               <label className="text-sm font-medium sm:col-span-2">
-                Fichier PDF de la lettre (recommandé)
-                <Input name="pdf" type="file" accept=".pdf" className="mt-1" />
+                Fichier PDF de la lettre (obligatoire)
+                <Input name="pdf" type="file" accept=".pdf" className="mt-1" required />
               </label>
               <label className="text-sm font-medium sm:col-span-2">
                 Vignette (une photo de la lettre, facultatif)
                 <Input name="vignette" type="file" accept="image/*" className="mt-1" />
-              </label>
-              <label className="text-sm font-medium sm:col-span-2">
-                Lien « version web » chez le prestataire d’emailing (facultatif)
-                <Input name="url" type="url" placeholder="https://…" className="mt-1" />
               </label>
               <Button type="submit" className="rounded-2xl sm:col-span-2" disabled={enCours}>
                 {enCours ? "Publication…" : "Publier la lettre"}
@@ -148,7 +144,7 @@ export function AdminLettres({ initiales }: { initiales: Newsletter[] }) {
                   <div>
                     <div className="font-semibold">{l.date}</div>
                     <div className="text-xs text-muted-foreground">
-                      {l.pdf ? "PDF ✓" : "PDF —"} · {l.url ? "Version web ✓" : "Version web —"}
+                      {l.pdf ? "PDF ✓" : "PDF manquant"}
                     </div>
                   </div>
                 </div>

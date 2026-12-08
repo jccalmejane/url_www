@@ -17,15 +17,11 @@ export async function POST(request: Request) {
   const form = await request.formData()
   const mois = String(form.get("mois") ?? "")
   const annee = Number(form.get("annee") ?? 0)
-  const url = String(form.get("url") ?? "").trim()
   const pdf = form.get("pdf")
   const vignette = form.get("vignette")
 
   if (!MOIS[mois] || annee < 2000 || annee > 2100) {
     return NextResponse.json({ ok: false, erreur: "Mois ou année invalide" }, { status: 400 })
-  }
-  if (url && !/^https?:\/\//.test(url)) {
-    return NextResponse.json({ ok: false, erreur: "Le lien web doit commencer par http(s)://" }, { status: 400 })
   }
   const slug = `${annee}-${MOIS[mois]}`
   const lettres = await lireJson<Newsletter[]>(FICHIER)
@@ -38,7 +34,6 @@ export async function POST(request: Request) {
     titre: "Lettre d’information",
     date: `${mois} ${annee}`,
     annee,
-    ...(url ? { url } : {}),
   }
 
   if (pdf instanceof File && pdf.size > 0) {
@@ -86,9 +81,9 @@ export async function POST(request: Request) {
     entree.image = `/media/newsletters/${slug}.jpg`
   }
 
-  if (!entree.pdf && !entree.url) {
+  if (!entree.pdf) {
     return NextResponse.json(
-      { ok: false, erreur: "Fournissez au moins le PDF de la lettre ou son lien web" },
+      { ok: false, erreur: "Le PDF de la lettre est obligatoire" },
       { status: 400 }
     )
   }

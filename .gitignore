@@ -50,3 +50,6 @@ next-env.d.ts
 
 # Support de cours — sans rapport avec le site
 /formation/
+
+# Sauvegardes ponctuelles des donnees SharePoint (scripts/)
+/newsletters-sharepoint-avant-retrait.json
