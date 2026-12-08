@@ -47,6 +47,31 @@ formation qui décrit un écran disparu fait perdre confiance à des bénévoles
 n'en ont déjà pas beaucoup. `formation/` est hors dépôt (`.gitignore`) ; le site
 en ligne a son propre dépôt.
 
+## 🔴 Règle troisième — SharePoint fait foi, pas `data/content/`
+
+**Modifier un fichier de `data/content/` ne change RIEN pour les visiteurs.**
+En production — et sur le serveur de développement, qui lit la même source —
+le site lit **SharePoint**. La copie du dépôt n'est qu'un repli, servi au
+premier démarrage ou quand SharePoint est injoignable. Les deux divergent
+silencieusement, sans le moindre signe.
+
+Le 8 décembre 2026, neuf comptes d'administrateurs écrits à la main dans
+`data/content/comptes.json` ne sont jamais arrivés en ligne : pendant trois
+jours le site n'a connu que deux comptes, et le président ne pouvait plus s'y
+connecter. Découvert vingt minutes avant la formation. Détail au § 8.1 des
+spécifications.
+
+1. **Ne jamais modifier un JSON de contenu à la main** pour changer le site.
+   Passer par l'administration, qui écrit dans SharePoint.
+2. **Avant de conclure quoi que ce soit** sur le comportement du site, lire la
+   donnée réelle : `node scripts/voir-contenu-sharepoint.mjs <fichier>`.
+3. **Au moindre doute, dix secondes** :
+   `node scripts/comparer-contenu-sharepoint.mjs` — il compare les deux copies
+   fichier par fichier.
+4. Réaligner, si c'est le dépôt qui a raison :
+   `node scripts/pousser-contenu-sharepoint.mjs <fichier> --ecrire`
+   (simulation par défaut, sauvegarde avant écriture).
+
 ## Stack (calquée sur versaia_www)
 
 - Next.js 16 (App Router, Turbopack) + React 19 + TypeScript strict

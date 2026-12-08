@@ -20,8 +20,15 @@ function erreur(message: string, status = 400) {
   return NextResponse.json({ ok: false, erreur: message }, { status })
 }
 
-// Sur Vercel, le disque est en lecture seule tant que le stockage en ligne
-// n'est pas branché : on le dit clairement au lieu d'une erreur muette.
+// L'écriture passe par SharePoint. Si elle échoue, il faut le dire sans
+// ambiguïté et SURTOUT ne pas suggérer de modifier le fichier du dépôt.
+//
+// Ce message disait auparavant « Faites la modification sur la version
+// locale ». C'est précisément ce qui s'est produit le 8 décembre 2026 : neuf
+// comptes d'administrateurs écrits à la main dans data/content/comptes.json,
+// jamais arrivés dans SharePoint, et plus personne capable de se connecter au
+// site en ligne pendant trois jours (§ 13 du journal des décisions). Le dépôt
+// n'est qu'un repli : le modifier ne change rien pour les visiteurs.
 async function sauver(comptes: Compte[]): Promise<NextResponse | null> {
   try {
     await ecrireComptes(comptes)
@@ -29,7 +36,10 @@ async function sauver(comptes: Compte[]): Promise<NextResponse | null> {
   } catch (e) {
     console.error("comptes: écriture impossible", e)
     return erreur(
-      "Enregistrement impossible sur le site en ligne : l'hébergement actuel ne permet pas encore d'enregistrer. Faites la modification sur la version locale.",
+      "Enregistrement impossible : le site n'a pas pu écrire dans SharePoint. " +
+        "Rien n'a été modifié — réessayez dans un instant. Si cela persiste, " +
+        "prévenez l'administrateur du site. Ne modifiez pas les fichiers du " +
+        "dépôt : le site en ligne ne les lit pas.",
       503
     )
   }

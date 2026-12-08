@@ -53,3 +53,4 @@ next-env.d.ts
 
 # Sauvegardes ponctuelles des donnees SharePoint (scripts/)
 /newsletters-sharepoint-avant-retrait.json
+/*-sharepoint-avant.json

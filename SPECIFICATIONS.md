@@ -563,6 +563,11 @@ npm run start   # production locale, port 3010
 npm run lint
 npx tsc --noEmit                        # vérification des types
 node scripts/verifier-sharepoint.mjs    # diagnostic du stockage SharePoint
+
+# ⚠️ Ce que le site en ligne lit vraiment (§ 8.1) — en lecture seule
+node scripts/comparer-contenu-sharepoint.mjs          # dépôt vs SharePoint
+node scripts/voir-contenu-sharepoint.mjs comptes.json # le fichier tel qu'il est en ligne
+node scripts/historique-sharepoint.mjs comptes.json   # quand, par qui, quelle taille
 ```
 
 ### 7.4 Modules hors périmètre
@@ -620,6 +625,42 @@ un humain qui l'ouvre.
 **Procédure de mise en service : [`SHAREPOINT.md`](SHAREPOINT.md)** — à suivre
 une seule fois, chaque étape vérifiable par
 `node scripts/verifier-sharepoint.mjs`.
+
+#### 🔴 SharePoint fait foi — `data/content/` n'est qu'un repli
+
+**Modifier un JSON de `data/content/` ne change RIEN pour les visiteurs.** En
+production, `lireJson` lit SharePoint ; la copie du dépôt ne sert que de filet
+au tout premier démarrage, ou quand SharePoint est injoignable. Les deux
+peuvent donc diverger indéfiniment, **sans aucun signe visible**.
+
+Ce n'est pas une hypothèse. Le 8 décembre 2026, les neuf comptes nominatifs
+d'administrateurs ont été écrits à la main dans `data/content/comptes.json` et
+commités (`cfeb972`), au lieu de passer par l'écran « Comptes ». Ils ne sont
+jamais arrivés dans SharePoint, dont le fichier n'avait **qu'une seule
+version**, datée du 5 décembre. Résultat : pendant trois jours le site en ligne
+n'a connu que deux comptes, et le président ne pouvait plus s'y connecter —
+découvert vingt minutes avant la séance de formation.
+
+Les règles qui en découlent :
+
+1. **Toute modification de contenu passe par l'administration**, qui écrit dans
+   SharePoint. Jamais par une édition du dépôt.
+2. **Avant de conclure quoi que ce soit** sur le comportement du site en ligne,
+   regarder la donnée réelle, pas celle du dépôt.
+3. **Après toute reprise de données en masse**, vérifier que les deux copies
+   concordent.
+
+| Besoin | Commande |
+|---|---|
+| Comparer les deux copies, fichier par fichier | `node scripts/comparer-contenu-sharepoint.mjs` |
+| Voir un fichier tel que le site le lit | `node scripts/voir-contenu-sharepoint.mjs comptes.json` |
+| Savoir quand et par qui il a été écrit | `node scripts/historique-sharepoint.mjs comptes.json` |
+| Réaligner SharePoint sur le dépôt | `node scripts/pousser-contenu-sharepoint.mjs comptes.json --ecrire` |
+
+Les trois premières sont en lecture seule. La quatrième simule par défaut et
+sauvegarde l'état en ligne avant d'écrire. **`comparer-contenu-sharepoint.mjs`
+est le contrôle à passer au moindre doute** : dix secondes, et il aurait levé
+l'alerte trois jours plus tôt.
 
 ### 8.2 Propagation — quand la modification devient visible
 
@@ -988,3 +1029,4 @@ ont abouti, et `events.json` est revenu **à l'octet près** à son état de dé
 | **Le compte rendu de sortie passe par l'éditeur des lettres, pas par un éditeur à part** | Décision du 8 décembre 2026. Ce que les responsables produisent — titre, photos légendées, textes, mise en page en colonnes — est exactement ce que fait l'éditeur par blocs ; écrire un second éditeur, plus pauvre, aurait doublé le code à maintenir et frustré les responsables. Le cloisonnement ne vient donc pas de l'outil mais de la donnée : la publication est obligatoirement rattachée à une activité, et un responsable ne voit que celles de ses activités. |
 | **Une partie de formation par menu, avec un exemple saisi** | Une formation qui s'arrête au tour d'horizon ne sert personne : chacun repart avec la carte qui le concerne. Les six menus ont donc chacun leur marche à suivre et leur exemple complet, saisi pour de vrai à l'écran — c'est l'exemple qui fait retenir, pas la liste des champs. |
 | **`SP_RACINE` laissée vide** | `data/content/` et `public/` à la racine de la bibliothèque : un administrateur qui ouvre « Documents partagés » reconnaît immédiatement l'arborescence du site, sans niveau intermédiaire sans signification. |
+| **Le message d'échec d'enregistrement n'envoie plus personne modifier le dépôt** | Décision du 8 décembre 2026, après panne. L'écran « Comptes » conseillait, en cas d'échec, de « faire la modification sur la version locale » — un geste qui ne change rien en ligne et qui donne l'illusion du contraire. C'est exactement ce qui s'est produit : neuf comptes écrits dans `data/content/comptes.json`, jamais arrivés dans SharePoint, et plus aucun administrateur capable de se connecter pendant trois jours (§ 8.1). Un message d'erreur qui propose une fausse solution est pire qu'un message d'erreur sec. |
