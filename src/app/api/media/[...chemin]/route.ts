@@ -24,6 +24,16 @@ export async function GET(
       headers: {
         "Content-Type": type,
         "Content-Length": String(contenu.length),
+        // Un SVG est un document : ouvert directement par son adresse, le
+        // script qu'il contiendrait s'exécuterait sur le domaine du site. Les
+        // fichiers servis ici viennent de la bibliothèque SharePoint, dont
+        // l'accès est plus large que les deux super-administrateurs — on ne
+        // peut donc pas supposer leur innocuité. `sandbox` sans valeur retire
+        // tout : scripts, formulaires, navigation. Affiché dans une balise
+        // <img>, le SVG reste parfaitement rendu.
+        ...(type === "image/svg+xml"
+          ? { "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox" }
+          : {}),
         // Un média n'est jamais modifié sur place : l'administration
         // enregistre sous un nouveau nom. On laisse donc le cache de
         // l'hébergeur le garder longtemps.

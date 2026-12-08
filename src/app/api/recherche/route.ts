@@ -3,26 +3,24 @@
 // via un petit modèle de langage (clé OPENAI_API_KEY, modèle OPENAI_MODEL).
 import { NextRequest, NextResponse } from "next/server"
 import { lireJson } from "@/lib/content-store"
+import { adresseDemandeur, creerQuota } from "@/lib/quota"
 import type { ActivityInfo } from "@/content/activities"
 import type { UnionEvent } from "@/content/events"
 import type { Newsletter } from "@/content/newsletters"
 
-// Garde-fou simple contre les abus : 10 questions par heure et par adresse.
-// (En mémoire : suffisant en local et sur un petit serveur.)
-const quotas = new Map<string, { compteur: number; depuis: number }>()
-const QUOTA = 10
-const FENETRE_MS = 60 * 60 * 1000
+// Garde-fou contre les abus : 10 questions par heure et par adresse, et
+// 300 par heure et par instance toutes adresses confondues. Lire l'en-tête
+// de src/lib/quota.ts avant de s'y fier : ce compteur vit en mémoire, donc
+// par instance. La limite opposable à la facture est le plafond de dépense
+// du compte OpenAI, pas ce fichier.
+const verifierQuota = creerQuota(10, 300)
 
-function quotaAtteint(ip: string): boolean {
-  const maintenant = Date.now()
-  const q = quotas.get(ip)
-  if (!q || maintenant - q.depuis > FENETRE_MS) {
-    quotas.set(ip, { compteur: 1, depuis: maintenant })
-    return false
-  }
-  q.compteur++
-  return q.compteur > QUOTA
-}
+// Plafond de dépense par appel. Le contexte envoyé au modèle est déjà gros
+// (toutes les activités, les actualités, les extraits de lettres) ; sans
+// borne sur la réponse, une seule question peut coûter plusieurs fois le
+// prix d'une réponse normale. Trois phrases en tiennent très largement dans
+// 2 000 jetons, jetons de raisonnement compris.
+const JETONS_MAX = 2000
 
 type LettreTexte = { slug: string; date: string; texte: string }
 
@@ -85,10 +83,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ erreur: "Recherche non configurée" }, { status: 500 })
   }
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "locale"
-  if (quotaAtteint(ip)) {
+  const verdict = verifierQuota(adresseDemandeur(request.headers))
+  if (verdict !== "ok") {
     return NextResponse.json(
-      { erreur: "Trop de questions d'affilée — réessayez dans une heure." },
+      {
+        erreur:
+          verdict === "demandeur"
+            ? "Trop de questions d'affilée — réessayez dans une heure."
+            : "L'assistant est très sollicité en ce moment — réessayez plus tard.",
+      },
       { status: 429 }
     )
   }
@@ -105,6 +108,7 @@ export async function POST(request: NextRequest) {
     headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       model: process.env.OPENAI_MODEL ?? "gpt-5-mini",
+      max_completion_tokens: JETONS_MAX,
       messages: [
         {
           role: "system",

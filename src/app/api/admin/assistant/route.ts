@@ -10,27 +10,17 @@ import { NextRequest, NextResponse } from "next/server"
 import { autorise } from "@/lib/acces"
 import { lireJson } from "@/lib/content-store"
 import { PAGES, outils, preparer, type Donnees } from "@/lib/assistant-admin"
+import { creerQuota } from "@/lib/quota"
 import { CATEGORIES } from "@/content/site-data"
 import type { ActivityInfo } from "@/content/activities"
 import type { UnionEvent } from "@/content/events"
 
 // Garde-fou contre l'emballement (une boucle d'interface, un appui maintenu) :
-// 30 demandes par heure et par personne. En mémoire, comme pour l'assistant
-// public — suffisant à cette échelle, et remis à zéro à chaque déploiement.
-const quotas = new Map<string, { compteur: number; depuis: number }>()
-const QUOTA = 30
-const FENETRE_MS = 60 * 60 * 1000
-
-function quotaAtteint(qui: string): boolean {
-  const maintenant = Date.now()
-  const q = quotas.get(qui)
-  if (!q || maintenant - q.depuis > FENETRE_MS) {
-    quotas.set(qui, { compteur: 1, depuis: maintenant })
-    return false
-  }
-  q.compteur++
-  return q.compteur > QUOTA
-}
+// 30 demandes par heure et par personne, 200 par heure et par instance. Ici
+// le risque est faible — il faut déjà être connecté — mais le compteur est le
+// même que celui de l'assistant public, pour n'avoir qu'un seul endroit à
+// corriger le jour où il passera dans un magasin partagé (src/lib/quota.ts).
+const verifierQuota = creerQuota(30, 200)
 
 function contexte(d: Donnees): string {
   const activites = d.activites.map((a) => {
@@ -97,7 +87,7 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  if (quotaAtteint(session.compteId ?? session.nom)) {
+  if (verifierQuota(session.compteId ?? session.nom) !== "ok") {
     return NextResponse.json(
       { erreur: "Trop de demandes d'affilée — réessayez dans un moment." },
       { status: 429 }
