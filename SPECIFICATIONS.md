@@ -397,7 +397,7 @@ mettent à jour ensemble (règle n° 5 du § 0) :
 | Forme | Où | Pour quoi |
 |---|---|---|
 | PowerPoint + PDF | `formation/Formation-administrateurs-site-Union-v3.pptx`, régénéré par `formation/generateur/formation.js` (captures dans `generateur/captures/`) | Projeter la séance, imprimer, et les notes de l'intervenant |
-| Site en ligne | `formation/site/` — dépôt et projet Vercel à lui seul, contenu dans `src/contenu/formation.ts` | Relire chez soi, chercher un écran, réimprimer |
+| Site en ligne | **https://formation-union.vercel.app** — `formation/site/`, dépôt et projet Vercel à lui seul, contenu dans `src/contenu/formation.ts` | Relire chez soi, chercher un écran, réimprimer |
 
 **35 diapositives**, captures réelles de l'administration, notes de
 l'intervenant sur chacune. Quatre parties : les objectifs et les trois adresses,
@@ -411,12 +411,15 @@ et enfin les règles d'or. Le support dit explicitement que **le site n'envoie
 rien aux adhérents** : leurs adresses ne sont pas dans la base, publier une
 lettre et l'envoyer restent deux gestes séparés.
 
-Le site en ligne est **fermé par un code d'accès unique** (`CODE_FORMATION`,
-variable d'environnement Vercel) : le support nomme les administrateurs, donne
-leurs adresses Microsoft et le mot de passe de départ. Le `proxy.ts`
-protège tout, captures et téléchargements compris ; sans la variable, le site
-reste fermé ; le cookie ne porte que l'empreinte SHA-256 du code. Pages
-`noindex` et `robots.txt` interdisant tout.
+**Le site en ligne est ouvert, sans code d'accès** (décision de JC du
+8 décembre 2026, qui remplace la porte posée le matin même). Deux éléments du
+support n'y figurent donc pas, parce qu'ils ouvrent des comptes : **les neuf
+adresses nominatives** — la page donne les noms, les niveaux et la seule forme
+de l'adresse — et **le mot de passe de départ** commun aux premières
+connexions. Le générateur produit pour cela une seconde version du PowerPoint,
+`node formation.js --public`, qui est celle proposée au téléchargement sur le
+site. Pages `noindex` et `robots.txt` interdisant tout : non confidentiel ne
+veut pas dire à référencer.
 
 Les adresses du site y figurent en clair : elles seront à reprendre au
 basculement sur le nom de domaine définitif.
