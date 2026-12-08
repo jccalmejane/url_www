@@ -298,33 +298,50 @@ immédiatement, sans attendre l'expiration d'une session.
   elles **priment** sur le rôle du compte correspondant ;
 - le mot de passe commun `ADMIN_PASSWORD`, avec un identifiant laissé vide.
 
-Ces accès existent pour ne jamais se retrouver enfermé dehors. Ils sont à
-restreindre dès que les comptes nominatifs sont en place.
+Ces accès existaient pour ne jamais se retrouver enfermé dehors, le temps que
+les comptes nominatifs se mettent en place. **Les deux variables ont été
+supprimées de Vercel le 8 décembre 2026** : plus aucun accès super-administrateur
+n'existe en dehors de `comptes.json`.
+
+Le mécanisme, lui, reste dans le code — et c'est voulu. Si l'on se retrouvait
+un jour enfermé dehors (adresse Microsoft qui ne correspond plus, locataire
+Entra ID indisponible), il suffit de recréer `ADMIN_ALLOWED_EMAILS` dans Vercel
+avec une adresse et de redéployer pour rouvrir la porte. La serrure est posée,
+la clé n'est simplement plus sous le paillasson.
 
 **Page de connexion** (`/admin/connexion`, commune à tous les niveaux ;
-`/responsable/connexion` y redirige). Le formulaire identifiant et mot de passe
-vient en premier, ouvert : c'est la voie de la plupart des administrateurs.
-La connexion Microsoft suit. La page **ne mentionne pas** l'accès de secours
-par mot de passe commun — il ne doit pas se deviner depuis l'écran de
-connexion.
+`/responsable/connexion` y redirige). Le bouton **« Se connecter avec
+Microsoft » vient en premier**, en bouton plein, sous-titré « Recommandé :
+rien à retenir » : c'est la voie que l'on veut pour tout le monde. Le
+formulaire identifiant et mot de passe suit, après un séparateur « ou », en
+bouton secondaire — il reste là pour les comptes sans adresse Microsoft. La
+page **ne mentionne pas** l'accès de secours par mot de passe commun — il ne
+doit pas se deviner depuis l'écran de connexion.
 
-**Pourquoi le mot de passe plutôt que Microsoft pour la plupart des comptes.**
-Un compte Microsoft impose un deuxième facteur, et sous Entra ID Free avec les
-paramètres de sécurité par défaut, la seule méthode possible est l'application
-Microsoft Authenticator à installer sur le téléphone. Le SMS n'est pas une
-solution de repli : Microsoft retire ses propres SMS et appels vocaux le
-**1er février 2027** (1er juillet 2027 pour les administrateurs généraux).
-Pour des bénévoles peu à l'aise avec l'informatique, l'identifiant et le mot de
-passe restent le chemin le plus court ; le double facteur est réservé aux
-super-administrateurs, qui peuvent tout modifier.
+**Pourquoi Microsoft en premier.** C'est le seul mode de connexion où
+l'administrateur n'a rien à retenir ni à taper : le navigateur et le compte
+Microsoft de l'association font le travail, et un compte retiré du locataire
+perd l'accès au site du même coup. Un mot de passe de plus, pour des bénévoles
+qui en ont déjà trop, est la première cause d'abandon. L'identifiant et le mot
+de passe restent donc un repli, pour ceux qui n'ont pas encore d'adresse
+Microsoft à l'Union.
+
+À savoir sur le deuxième facteur : sous Entra ID Free avec les paramètres de
+sécurité par défaut, la seule méthode est l'application Microsoft
+Authenticator, à installer sur le téléphone. Le SMS n'est pas une solution de
+repli : Microsoft retire ses propres SMS et appels vocaux le **1er février
+2027** (1er juillet 2027 pour les administrateurs généraux). C'est le prix à
+payer de la voie Microsoft, et il se paie une fois.
 
 **Support de formation** — `formation/Formation-administrateurs-site-Union.pptx`
-(18 diapositives, captures réelles de l'administration, notes de l'intervenant
-sur chaque diapositive), accompagné du PDF correspondant. Il suit les trois
-rôles ci-dessus : une partie commune à tout le monde (connexion, écran
-d'accueil, barre d'assistance), puis une partie par niveau. Le générateur est
-un script `pptxgenjs` conservé hors dépôt ; en cas d'évolution de l'interface,
-ce sont les captures qu'il faut refaire.
+(28 diapositives, captures réelles de l'administration, notes de l'intervenant
+sur chaque diapositive), accompagné du PDF correspondant. Trois parties : les
+adresses et la connexion, puis **les six menus un par un** — pour chacun, une
+diapositive « marche à suivre » et une diapositive « exemple complet et pièges
+à éviter » —, puis les règles d'or. Le générateur est un script `pptxgenjs`
+conservé hors dépôt ; en cas d'évolution de l'interface, ce sont les captures
+qu'il faut refaire. Les adresses du site y figurent en clair : elles seront à
+reprendre au basculement sur le nom de domaine définitif.
 
 ---
 
@@ -672,8 +689,8 @@ Vercel).
 |---|---|---|
 | `ADMIN_SESSION_SECRET` | Signature des sessions (64 car. hexadécimaux) | **oui** |
 | `APP_URL` | Adresse publique, pour les redirections OAuth | **oui** |
-| `ADMIN_PASSWORD` | Mot de passe commun de secours | recommandé |
-| `ADMIN_ALLOWED_EMAILS` | Adresses toujours super-administrateur (séparées par des virgules) | recommandé |
+| `ADMIN_PASSWORD` | Mot de passe commun de secours | **supprimée le 8/12/2026** |
+| `ADMIN_ALLOWED_EMAILS` | Adresses toujours super-administrateur (séparées par des virgules) | **supprimée le 8/12/2026** |
 | `MS_TENANT_ID` | Locataire Entra ID | connexion Microsoft |
 | `MS_CLIENT_ID` | Inscription d'application | connexion Microsoft |
 | `MS_CLIENT_SECRET` | Secret client | connexion Microsoft + SharePoint |
@@ -696,30 +713,35 @@ Déploiement : chaque `git push` sur `main` déclenche un redéploiement Vercel
 
 Par ordre d'importance.
 
-1. **Retirer les accès de secours** — les neuf comptes nominatifs existent
-   depuis le 7 décembre 2026 : 2 super-administrateurs (Jean-Christophe
-   Calmejane, Manuel Dupont), 3 administrateurs de contenu (Joël Tisserand,
-   Jacqueline Lecuyer, Catherine Mariau) et 4 responsables d'activité (Michel
-   Mesneau et Francis Poirier pour le golf, Marc Henry pour les deux marches,
-   Françoise et Michel Moulin pour Culture et Découvertes). Le compte partagé
-   « culture » est retiré : plus aucun mot de passe ne circule.
-   `ADMIN_PASSWORD` et `ADMIN_ALLOWED_EMAILS` n'ont donc plus de raison d'être —
-   ils donnent un accès super-administrateur sans compte. À vider dans Vercel,
-   mais **seulement après** s'être connecté par Microsoft avec un compte
-   nominatif super-administrateur et avoir constaté que l'accès fonctionne :
-   l'ordre inverse enferme tout le monde dehors.
-   Le Tir à l'arc n'a volontairement aucun responsable — la section ne
-   participe pas pour l'instant.
-2. **Échéance du secret client Entra ID** — « site Union local », 30 novembre
+1. **Échéance du secret client Entra ID** — « site Union local », 30 novembre
    2028, à suivre ou à remplacer par un certificat.
-3. **Référencement** — `robots.ts` masque le site ; à ouvrir au lancement.
-4. **Domaine** — bascule de `union-rochefort-longvilliers.fr` vers Vercel, avec
+2. **Référencement** — `robots.ts` masque le site ; à ouvrir au lancement.
+3. **Domaine** — bascule de `union-rochefort-longvilliers.fr` vers Vercel, avec
    AssoConnect sur une sous-adresse.
-5. **Catalogue de la barre d'assistance** (§ 4.3) — sept gestes au départ. Les
+4. **Catalogue de la barre d'assistance** (§ 4.3) — sept gestes au départ. Les
    suivants s'ajoutent un par un dans `INTENTIONS`, à mesure que l'usage dira
    lesquels manquent : mieux vaut un catalogue court et sûr qu'un catalogue
    large et approximatif. Candidats pressentis : créer une activité, ajouter un
    événement à une activité.
+
+**Retrait des accès de secours, 8 décembre 2026**
+
+`ADMIN_PASSWORD` et `ADMIN_ALLOWED_EMAILS` sont supprimées du projet Vercel
+(Production et Preview), et le redéploiement `A1KoBeMZx` les a rendues
+effectivement absentes de la production. Plus aucun accès super-administrateur
+n'existe en dehors de `comptes.json` (§ 4.1).
+
+L'ordre a été respecté : Jean-Christophe Calmejane s'est d'abord connecté par
+Microsoft avec son compte nominatif, et la page d'accueil de l'administration a
+affiché **« Connecté : Jean-Christophe Calmejane — Super-administrateur »**,
+c'est-à-dire un **nom** et non une adresse ni « Accès de secours ». C'est la
+preuve que la session était rattachée à une vraie fiche de `comptes.json` et
+non à l'un des deux accès de secours ; les retirer ne pouvait donc enfermer
+personne dehors.
+
+*Cette vérification est à refaire à l'identique si l'on remet un jour un accès
+de secours en place, puis qu'on le retire : la ligne « Connecté : » de `/admin`
+est le seul endroit où les trois cas se distinguent à l'œil.*
 
 *Réglés le 8 décembre 2026 : deux défauts d'affichage sur les fenêtres
 intermédiaires, entre le téléphone et le grand écran.*
@@ -817,7 +839,7 @@ ont abouti, et `events.json` est revenu **à l'octet près** à son état de dé
 | **Permission `Sites.Selected`**, pas `Sites.ReadWrite.All` | Moindre privilège : l'application n'accède qu'au site qui lui est explicitement confié, et non à tout le SharePoint de l'association. |
 | **Magasin choisi par la configuration**, pas par un indicateur de code | On peut développer hors ligne et basculer en production sans toucher au code ; l'interface d'administration ne voit aucune différence. |
 | **Rôle relu à chaque requête**, jamais dans le jeton | Retirer un droit prend effet immédiatement, sans attendre l'expiration d'une session de 7 jours. |
-| **Identifiant et mot de passe par défaut, Microsoft pour les super-administrateurs** | Les administrateurs sont des bénévoles peu à l'aise avec l'informatique. Un compte Microsoft impose un deuxième facteur, et le seul disponible sans licence payante est une application à installer sur le téléphone — le SMS, souvent espéré comme solution de repli, est retiré par Microsoft en février 2027. Le mot de passe est donc le chemin le plus court pour les sept comptes qui ne peuvent toucher qu'au contenu ou à une activité ; le double facteur reste là où le pouvoir est total. |
+| **Microsoft recommandé pour tout le monde, mot de passe en repli** | Décision du 8 décembre 2026, qui remplace le choix inverse pris la veille. Un administrateur qui se connecte avec son compte Microsoft n'a rien à retenir ni à taper, et un départ de l'association lui retire l'accès au site du même coup. Un mot de passe de plus, pour des bénévoles qui en ont déjà trop, est au contraire la première cause d'abandon. Le deuxième facteur — l'application Authenticator, le SMS étant retiré par Microsoft en février 2027 — se paie une fois, à l'installation. L'identifiant et le mot de passe restent disponibles, pour ceux qui n'ont pas encore d'adresse Microsoft à l'Union. |
 | **Nettoyage HTML par liste blanche** | Reconstruire à partir du permis est sûr ; filtrer ce qui est interdit laisse toujours passer ce qu'on n'a pas prévu. |
 | **Filigrane atténué à 0,05, accueil excepté** | Le logo en fond gênait la lecture des pages de contenu, tout en faisant l'identité de l'accueil. |
 | **Les 199 PDF de Culture et Découvertes sortent du dépôt** | 595 Mo faisaient échouer le déploiement, et ces fichiers renvoyaient déjà une erreur 404 en ligne : les retirer ne dégradait rien. Ils sont depuis le 5 décembre 2026 dans la bibliothèque SharePoint, servis par le relais (§ 6.4) : le dépôt reste léger et les liens fonctionnent enfin. |
@@ -833,4 +855,5 @@ ont abouti, et `events.json` est revenu **à l'octet près** à son état de dé
 | **Catalogue fermé de gestes, plutôt qu'un agent libre** | Un agent capable de tout appeler serait plus impressionnant et beaucoup moins sûr. Le modèle choisit *lequel* des sept gestes, jamais *ce qu'est* un geste ; tout le reste — résolution des activités, validité, formulation — est du code ordinaire, lisible et testable. |
 | **Une correspondance ambiguë est refusée, jamais arbitrée** | Se tromper d'activité est exactement l'erreur qu'un administrateur ne verrait pas en relisant, puisque la phrase affichée serait cohérente. Mieux vaut une question de plus qu'une fiche modifiée à l'insu de tous. |
 | **Support de formation en PowerPoint, avec des captures réelles** | Les neuf administrateurs sont bénévoles et peu à l'aise avec l'informatique : ils reconnaissent plus vite un écran qu'ils retrouveront à l'identique qu'un schéma. Le format PowerPoint, plutôt qu'une page du site, permet de projeter, d'imprimer et de corriger sans toucher au site — et les notes de l'intervenant restent attachées à chaque diapositive. |
+| **Une partie de formation par menu, avec un exemple saisi** | Une formation qui s'arrête au tour d'horizon ne sert personne : chacun repart avec la carte qui le concerne. Les six menus ont donc chacun leur marche à suivre et leur exemple complet, saisi pour de vrai à l'écran — c'est l'exemple qui fait retenir, pas la liste des champs. |
 | **`SP_RACINE` laissée vide** | `data/content/` et `public/` à la racine de la bibliothèque : un administrateur qui ouvre « Documents partagés » reconnaît immédiatement l'arborescence du site, sans niveau intermédiaire sans signification. |
