@@ -272,6 +272,16 @@ export async function lireFichier(relatif: string): Promise<Buffer> {
   )
 }
 
+// ⚠️ NE PAS « corriger » en suivant la redirection à la main, ni en passant
+// par @microsoft.graph.downloadUrl. Graph répond ici par une redirection vers
+// l'hôte de téléchargement de SharePoint, et la spécification impose de retirer
+// l'en-tête Authorization quand une redirection change d'origine — ce qui est
+// exactement ce que cette adresse exige. Mesuré (SPECIFICATIONS.md § 8.3) :
+// redirection suivie par `fetch`, 0 échec sur 10 ; suivie à la main, 1 sur 10.
+//
+// Les `ECONNRESET` observés viennent de l'OUVERTURE de connexion vers l'hôte,
+// pas de l'authentification : ils sont traités par le client dédié `requete()`
+// et par la reprise sans attente de `lireFichier`.
 async function lireUneFois(relatif: string): Promise<Buffer> {
   const id = await driveId()
 

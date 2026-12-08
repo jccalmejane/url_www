@@ -1,19 +1,69 @@
 [
   {
-    "id": "culture",
-    "nom": "Culture et découvertes",
-    "role": "responsable",
-    "login": "culture",
-    "sel": "1bc4f5e48b32463eaecc4684e9958bbb",
-    "hash": "d99ad2642aa894360bd1bdbca0a56f08f92d3eb79c422cf519b9590240f4fc22818d8da5e185c8a3ee70733486ec1f55bae1d1aef93488648a51b01583a35f13",
-    "activites": [
-      "culture-et-decouvertes"
-    ]
+    "id": "jean-christophe-calmejane",
+    "nom": "Jean-Christophe Calmejane",
+    "role": "super",
+    "email": "jc.calmejane@unionrl.onmicrosoft.com"
   },
   {
     "id": "manuel-dupont",
     "nom": "Manuel Dupont",
     "role": "super",
     "email": "m.dupont@unionrl.onmicrosoft.com"
+  },
+  {
+    "id": "joel-tisserand",
+    "nom": "Joël Tisserand",
+    "role": "contenu",
+    "email": "j.tisserand@unionrl.onmicrosoft.com"
+  },
+  {
+    "id": "jacqueline-lecuyer",
+    "nom": "Jacqueline Lecuyer",
+    "role": "contenu",
+    "email": "j.lecuyer@unionrl.onmicrosoft.com"
+  },
+  {
+    "id": "catherine-mariau",
+    "nom": "Catherine Mariau",
+    "role": "contenu",
+    "email": "c.mariau@unionrl.onmicrosoft.com"
+  },
+  {
+    "id": "michel-mesneau",
+    "nom": "Michel Mesneau",
+    "role": "responsable",
+    "email": "m.mesneau@unionrl.onmicrosoft.com",
+    "activites": [
+      "golf"
+    ]
+  },
+  {
+    "id": "francis-poirier",
+    "nom": "Francis Poirier",
+    "role": "responsable",
+    "email": "f.poirier@unionrl.onmicrosoft.com",
+    "activites": [
+      "golf"
+    ]
+  },
+  {
+    "id": "marc-henry",
+    "nom": "Marc Henry",
+    "role": "responsable",
+    "email": "m.henry@unionrl.onmicrosoft.com",
+    "activites": [
+      "marche-dynamique",
+      "marche-douce"
+    ]
+  },
+  {
+    "id": "francoise-michel-moulin",
+    "nom": "Françoise et Michel Moulin",
+    "role": "responsable",
+    "email": "fm.moulin@unionrl.onmicrosoft.com",
+    "activites": [
+      "culture-et-decouvertes"
+    ]
   }
 ]

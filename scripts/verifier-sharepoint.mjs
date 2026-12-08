@@ -249,17 +249,38 @@ async function essaiEcriture(jeton, driveId) {
   }
   ok(`fichier écrit : ${relatif}`)
 
-  // Graph redirige vers une adresse de téléchargement déjà authentifiée :
-  // on suit la redirection à la main, SANS en-tête Authorization, sinon
-  // SharePoint ferme la connexion (ECONNRESET).
-  let lecture = await fetch(`${base}:/content`, {
-    headers: { Authorization: `Bearer ${jeton}` },
-    redirect: "manual",
-  })
-  if (lecture.status >= 300 && lecture.status < 400) {
-    const adresse = lecture.headers.get("location")
-    if (!adresse) echec("redirection de téléchargement sans adresse")
-    lecture = await fetch(adresse)
+  // ⚠️ La redirection de Graph est suivie par `fetch` LUI-MÊME. Ne pas la
+  // suivre à la main, ne pas passer par @microsoft.graph.downloadUrl : cette
+  // adresse exige au contraire que l'en-tête Authorization soit retiré, ce que
+  // `fetch` fait de lui-même en changeant d'origine. Mesuré dans
+  // SPECIFICATIONS.md § 8.3 : 0 échec sur 10, contre 1 sur 10 à la main.
+  //
+  // Les coupures viennent de l'OUVERTURE de connexion vers l'hôte de
+  // téléchargement, pas de l'authentification. L'échec est immédiat, et une
+  // requête relancée aussitôt derrière réutilise la connexion en cours
+  // d'ouverture et aboutit — même reprise sans attente que `lireFichier`.
+  let lecture = null
+  let coupures = 0
+  for (let essai = 1; essai <= 4 && !lecture; essai++) {
+    try {
+      lecture = await fetch(`${base}:/content`, {
+        headers: { Authorization: `Bearer ${jeton}` },
+      })
+    } catch (e) {
+      coupures++
+      if (essai === 4) {
+        echec(`relecture interrompue (${e.cause?.code ?? e.message})`, [
+          "La connexion a été coupée 4 fois de suite à son ouverture.",
+          "Vérifiez un proxy ou un antivirus qui inspecterait le trafic TLS,",
+          "ou une coupure réseau si l'erreur touche aussi les étapes précédentes.",
+        ])
+      }
+    }
+  }
+  if (coupures > 0) {
+    console.log(
+      `  ${vert("OK")}   lecture rétablie après ${coupures} connexion(s) coupée(s) à l'ouverture`
+    )
   }
   if (!lecture.ok) echec(`relecture impossible (HTTP ${lecture.status})`)
   const relu = await lecture.text()
@@ -326,11 +347,21 @@ async function verifierContenus(jeton, driveId) {
 
 // ─── Déroulé ────────────────────────────────────────────────────────────
 console.log(gras("\nVérification du stockage SharePoint du site de l'Union"))
-await chargerEnv()
-verifierVariables()
-const jeton = await obtenirJeton()
-const driveId = await resoudreBibliotheque(jeton)
-await essaiEcriture(jeton, driveId)
-await verifierContenus(jeton, driveId)
+// Filet de sécurité : une coupure réseau doit donner un message lisible,
+// et non une trace d'exception Node.
+try {
+  await chargerEnv()
+  verifierVariables()
+  const jeton = await obtenirJeton()
+  const driveId = await resoudreBibliotheque(jeton)
+  await essaiEcriture(jeton, driveId)
+  await verifierContenus(jeton, driveId)
+} catch (e) {
+  const code = e?.cause?.cause?.code ?? e?.cause?.code ?? ""
+  echec(`interruption inattendue — ${e?.message ?? e}${code ? ` (${code})` : ""}`, [
+    "Vérifiez la connexion réseau, puis relancez.",
+    "Si l'erreur persiste au même endroit, elle est structurelle et non passagère.",
+  ])
+}
 
 console.log(`\n${vert(gras("Le stockage SharePoint est opérationnel."))}\n`)

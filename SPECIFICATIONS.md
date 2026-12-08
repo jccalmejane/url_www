@@ -572,6 +572,8 @@ Quatre décisions en découlent :
 3. **Reprise dont les premiers essais sont enchaînés sans attente.**
    Temporiser laisse la connexion retomber ; une requête lancée aussitôt
    derrière réutilise la connexion en cours d'ouverture et aboutit.
+   `scripts/verifier-sharepoint.mjs` applique la même reprise et annonce le
+   nombre de connexions coupées, au lieu de s'interrompre sur la première.
 4. **Le site ne tombe jamais pour autant.** `content-store.ts` garde les JSON en
    cache mémoire 30 secondes (vidé à chaque écriture, pour que l'administration
    ne montre jamais une version périmée). Si un rafraîchissement échoue, la
