@@ -720,13 +720,18 @@ Par ordre d'importance.
    lesquels manquent : mieux vaut un catalogue court et sûr qu'un catalogue
    large et approximatif. Candidats pressentis : créer une activité, ajouter un
    événement à une activité.
-6. **Débordement horizontal de l'en-tête** entre 769 et ~950 px : la navigation
-   complète s'affiche dès `md` (768 px) alors qu'elle ne tient qu'à partir
-   d'environ 950. Le bouton « Adhésion et dons » déborde de 82 px et fait
-   apparaître une barre de défilement horizontale. Correction pressentie :
-   remonter la bascule du menu de `md` à `lg` dans `header.tsx`, pour que le
-   menu replié tienne jusqu'à 1024 px. C'est un changement de comportement sur
-   tablette, d'où l'arbitrage à prendre.
+
+*Réglés le 8 décembre 2026 : deux défauts d'affichage sur les fenêtres
+intermédiaires, entre le téléphone et le grand écran.*
+
+| Défaut | Cause | Correction |
+|---|---|---|
+| Le filigrane recouvrait « Partager, créer, bouger » et la pastille des 100 ans entre 769 et 1100 px | La règle `@media` du téléphone s'arrête à 768 px ; au-delà, le logo reprenait son opacité de 0,8 et sa taille de `95vmin`, soit 760 px de large dans une fenêtre de 800 | Tranche `@media (min-width: 769px) and (max-width: 1100px)` dans `globals.css` : `min(58vmin, 430px)`, position `right -2% top 2%`, opacité 0,32 sur l'accueil. Au-delà de 1100 px, le réglage d'origine reprend |
+| Barre de défilement horizontale entre 769 et ~950 px : le bouton « Adhésion et dons » débordait de 82 px | La navigation complète s'affichait dès `md` (768 px) alors que les huit rubriques, le logo et le bouton ne tiennent sur une ligne qu'à partir d'environ 950 px | Bascule du menu remontée de `md` à `lg` dans `header.tsx` (trois classes) : le menu replié tient jusqu'à 1024 px. Débordement mesuré nul à 640, 800, 1000, 1024 et 1150 px |
+
+*La bascule à `lg` change le comportement sur tablette : entre 768 et 1024 px,
+c'est désormais le menu replié qui s'affiche, et non plus la barre de rubriques.
+Le menu replié reprend les huit rubriques et l'adhésion, donc rien n'est perdu.*
 
 *Réglés le 5 décembre 2026 : accès à `/admin/comptes` depuis l'accueil de
 l'administration (cartes filtrées par rôle), `.env.example` complété,

@@ -49,8 +49,12 @@ export default function Header() {
             />
           </Link>
 
-          {/* Navigation bureau */}
-          <nav className="hidden items-center gap-3 md:flex">
+          {/* Navigation bureau — à partir de `lg` (1024 px) et non `md` (768 px) :
+              les six rubriques plus le logo et le bouton d'adhésion ne tiennent
+              pas sur une ligne avant ~950 px, et le bouton débordait de la
+              fenêtre en faisant apparaître une barre de défilement horizontale.
+              En dessous, c'est le menu replié qui prend le relais. */}
+          <nav className="hidden items-center gap-3 lg:flex">
             {nav.map((n) => (
               <Link
                 key={n.href}
@@ -78,7 +82,7 @@ export default function Header() {
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
               aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border text-primary md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border text-primary lg:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -93,7 +97,7 @@ export default function Header() {
 
       {/* Panneau de navigation mobile */}
       {open && (
-        <nav className="border-t border-border bg-white/95 backdrop-blur md:hidden">
+        <nav className="border-t border-border bg-white/95 backdrop-blur lg:hidden">
           <Container>
             <ul className="flex flex-col py-2">
               {nav.map((n) => (
