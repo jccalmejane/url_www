@@ -407,7 +407,7 @@ mettent à jour ensemble (règle n° 5 du § 0) :
 
 | Forme | Où | Pour quoi |
 |---|---|---|
-| PowerPoint + PDF | `formation/Formation-administrateurs-site-Union-v3.pptx`, régénéré par `formation/generateur/formation.js` (captures dans `generateur/captures/`) | Projeter la séance, imprimer, et les notes de l'intervenant |
+| PowerPoint + PDF | `formation/Formation-administrateurs-site-Union.pptx`, régénéré par `formation/generateur/formation.js` (captures dans `generateur/captures/`) ; les brouillons précédents sont rangés dans `formation/anciennes-versions/` | Projeter la séance, imprimer, et les notes de l'intervenant |
 | Site en ligne | **https://formation-union.vercel.app** — `formation/site/`, dépôt (github.com/jccalmejane/formation-union, privé) et projet Vercel à lui seul, déploiement automatique à chaque push ; contenu dans `src/contenu/formation.ts` | Relire chez soi, chercher un écran, réimprimer |
 
 **35 diapositives**, captures réelles de l'administration, notes de
