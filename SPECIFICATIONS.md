@@ -688,12 +688,20 @@ Déploiement : chaque `git push` sur `main` déclenche un redéploiement Vercel
 
 Par ordre d'importance.
 
-1. **Retirer les accès de secours** — une fois les neuf comptes nominatifs
-   créés (2 super-administrateurs, 5 administrateurs de contenu, 2 responsables
-   d'activité), `ADMIN_PASSWORD` et `ADMIN_ALLOWED_EMAILS` n'ont plus de raison
-   d'être : ils donnent un accès super-administrateur sans compte. À vider dans
-   Vercel, en gardant un super-administrateur Microsoft opérationnel pour ne
-   pas s'enfermer dehors.
+1. **Retirer les accès de secours** — les neuf comptes nominatifs existent
+   depuis le 7 décembre 2026 : 2 super-administrateurs (Jean-Christophe
+   Calmejane, Manuel Dupont), 3 administrateurs de contenu (Joël Tisserand,
+   Jacqueline Lecuyer, Catherine Mariau) et 4 responsables d'activité (Michel
+   Mesneau et Francis Poirier pour le golf, Marc Henry pour les deux marches,
+   Françoise et Michel Moulin pour Culture et Découvertes). Le compte partagé
+   « culture » est retiré : plus aucun mot de passe ne circule.
+   `ADMIN_PASSWORD` et `ADMIN_ALLOWED_EMAILS` n'ont donc plus de raison d'être —
+   ils donnent un accès super-administrateur sans compte. À vider dans Vercel,
+   mais **seulement après** s'être connecté par Microsoft avec un compte
+   nominatif super-administrateur et avoir constaté que l'accès fonctionne :
+   l'ordre inverse enferme tout le monde dehors.
+   Le Tir à l'arc n'a volontairement aucun responsable — la section ne
+   participe pas pour l'instant.
 2. **Échéance du secret client Entra ID** — « site Union local », 30 novembre
    2028, à suivre ou à remplacer par un certificat.
 3. **Référencement** — `robots.ts` masque le site ; à ouvrir au lancement.

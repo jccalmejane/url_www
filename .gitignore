@@ -47,3 +47,6 @@ next-env.d.ts
 
 # Dossier de travail hors projet
 /Claude outputs/
+
+# Support de cours — sans rapport avec le site
+/formation/
