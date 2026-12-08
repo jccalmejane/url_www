@@ -318,6 +318,13 @@ bouton secondaire — il reste là pour les comptes sans adresse Microsoft. La
 page **ne mentionne pas** l'accès de secours par mot de passe commun — il ne
 doit pas se deviner depuis l'écran de connexion.
 
+*L'ordre des deux blocs a été inversé le 7 décembre 2026 (mot de passe en
+premier), puis rétabli le 8 décembre sur décision de Jean-Christophe Calmejane :
+Microsoft en premier, conformément à ce paragraphe. À ce jour **aucun compte de
+`comptes.json` n'a d'identifiant ni de mot de passe** — les neuf se connectent
+par Microsoft. Le formulaire reste en place pour un futur compte sans adresse
+Microsoft, mais il ne sert actuellement à personne.*
+
 **Pourquoi Microsoft en premier.** C'est le seul mode de connexion où
 l'administrateur n'a rien à retenir ni à taper : le navigateur et le compte
 Microsoft de l'association font le travail, et un compte retiré du locataire

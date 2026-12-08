@@ -52,11 +52,38 @@ function Formulaire() {
           <Lock className="h-5 w-5 text-primary" /> Espace administrateurs
         </CardTitle>
       </CardHeader>
-      {/* La grande majorité des administrateurs se connecte par identifiant :
-          le formulaire vient donc en premier, ouvert, sans rien à déplier. La
-          connexion Microsoft suit, pour les quelques comptes qui l'utilisent.
+      {/* La connexion Microsoft vient en premier et en bouton plein : c'est la
+          voie recommandée, celle qui ne demande rien à retenir. L'identifiant
+          et le mot de passe suivent, pour les comptes sans adresse Microsoft.
           Aucune mention de l'accès de secours ici : il ne se devine pas. */}
       <CardContent className="space-y-4">
+        <Button asChild className="h-11 w-full rounded-2xl">
+          <a href="/api/admin/ms-login" className="inline-flex items-center gap-2">
+            {/* Logo Microsoft (4 carrés) */}
+            <svg viewBox="0 0 21 21" className="h-4 w-4" aria-hidden="true">
+              <rect x="1" y="1" width="9" height="9" fill="#f25022" />
+              <rect x="11" y="1" width="9" height="9" fill="#7fba00" />
+              <rect x="1" y="11" width="9" height="9" fill="#00a4ef" />
+              <rect x="11" y="11" width="9" height="9" fill="#ffb900" />
+            </svg>
+            Se connecter avec Microsoft
+          </a>
+        </Button>
+        <p className="text-center text-xs text-muted-foreground">
+          Recommandé : rien à retenir, c&apos;est votre compte Microsoft habituel.
+        </p>
+        {erreurMs && (
+          <p className="text-sm text-destructive">
+            {ERREURS_MS[erreurMs] ?? "La connexion Microsoft a échoué, réessayez."}
+          </p>
+        )}
+
+        <div className="flex items-center gap-3">
+          <span className="h-px flex-1 bg-border" />
+          <span className="text-xs text-muted-foreground">ou</span>
+          <span className="h-px flex-1 bg-border" />
+        </div>
+
         <form onSubmit={seConnecter} className="space-y-3">
           <Input
             placeholder="Identifiant"
@@ -77,35 +104,16 @@ function Formulaire() {
               Identifiant ou mot de passe incorrect, réessayez.
             </p>
           )}
-          <Button type="submit" className="w-full rounded-2xl" disabled={enCours}>
+          <Button
+            type="submit"
+            variant="outline"
+            className="w-full rounded-2xl"
+            disabled={enCours}
+          >
             <KeyRound className="mr-1 h-4 w-4" />
             {enCours ? "Connexion…" : "Se connecter"}
           </Button>
         </form>
-
-        <div className="flex items-center gap-3">
-          <span className="h-px flex-1 bg-border" />
-          <span className="text-xs text-muted-foreground">ou</span>
-          <span className="h-px flex-1 bg-border" />
-        </div>
-
-        <Button asChild variant="outline" className="w-full rounded-2xl">
-          <a href="/api/admin/ms-login" className="inline-flex items-center gap-2">
-            {/* Logo Microsoft (4 carrés) */}
-            <svg viewBox="0 0 21 21" className="h-4 w-4" aria-hidden="true">
-              <rect x="1" y="1" width="9" height="9" fill="#f25022" />
-              <rect x="11" y="1" width="9" height="9" fill="#7fba00" />
-              <rect x="1" y="11" width="9" height="9" fill="#00a4ef" />
-              <rect x="11" y="11" width="9" height="9" fill="#ffb900" />
-            </svg>
-            Se connecter avec Microsoft
-          </a>
-        </Button>
-        {erreurMs && (
-          <p className="text-sm text-destructive">
-            {ERREURS_MS[erreurMs] ?? "La connexion Microsoft a échoué, réessayez."}
-          </p>
-        )}
 
         <p className="text-xs text-muted-foreground">
           Identifiant et mot de passe oubliés ? Demandez-les à un
