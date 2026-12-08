@@ -318,6 +318,14 @@ Pour des bénévoles peu à l'aise avec l'informatique, l'identifiant et le mot 
 passe restent le chemin le plus court ; le double facteur est réservé aux
 super-administrateurs, qui peuvent tout modifier.
 
+**Support de formation** — `formation/Formation-administrateurs-site-Union.pptx`
+(18 diapositives, captures réelles de l'administration, notes de l'intervenant
+sur chaque diapositive), accompagné du PDF correspondant. Il suit les trois
+rôles ci-dessus : une partie commune à tout le monde (connexion, écran
+d'accueil, barre d'assistance), puis une partie par niveau. Le générateur est
+un script `pptxgenjs` conservé hors dépôt ; en cas d'évolution de l'interface,
+ce sont les captures qu'il faut refaire.
+
 ---
 
 ## 6. Modèle de données
@@ -712,8 +720,13 @@ Par ordre d'importance.
    lesquels manquent : mieux vaut un catalogue court et sûr qu'un catalogue
    large et approximatif. Candidats pressentis : créer une activité, ajouter un
    événement à une activité.
-6. **Chevauchement sur l'accueil** — vers 800 px de large, le grand logo
-   recouvre le titre « Partager, créer, bouger ».
+6. **Débordement horizontal de l'en-tête** entre 769 et ~950 px : la navigation
+   complète s'affiche dès `md` (768 px) alors qu'elle ne tient qu'à partir
+   d'environ 950. Le bouton « Adhésion et dons » déborde de 82 px et fait
+   apparaître une barre de défilement horizontale. Correction pressentie :
+   remonter la bascule du menu de `md` à `lg` dans `header.tsx`, pour que le
+   menu replié tienne jusqu'à 1024 px. C'est un changement de comportement sur
+   tablette, d'où l'arbitrage à prendre.
 
 *Réglés le 5 décembre 2026 : accès à `/admin/comptes` depuis l'accueil de
 l'administration (cartes filtrées par rôle), `.env.example` complété,
@@ -814,4 +827,5 @@ ont abouti, et `events.json` est revenu **à l'octet près** à son état de dé
 | **Le récapitulatif est construit par le code, pas par le modèle** | Sinon un modèle pourrait décrire une chose et en faire exécuter une autre, et la validation humaine ne vaudrait plus rien. La phrase affichée est bâtie à partir des valeurs mêmes qui partiront : relire le récapitulatif, c'est relire l'action. |
 | **Catalogue fermé de gestes, plutôt qu'un agent libre** | Un agent capable de tout appeler serait plus impressionnant et beaucoup moins sûr. Le modèle choisit *lequel* des sept gestes, jamais *ce qu'est* un geste ; tout le reste — résolution des activités, validité, formulation — est du code ordinaire, lisible et testable. |
 | **Une correspondance ambiguë est refusée, jamais arbitrée** | Se tromper d'activité est exactement l'erreur qu'un administrateur ne verrait pas en relisant, puisque la phrase affichée serait cohérente. Mieux vaut une question de plus qu'une fiche modifiée à l'insu de tous. |
+| **Support de formation en PowerPoint, avec des captures réelles** | Les neuf administrateurs sont bénévoles et peu à l'aise avec l'informatique : ils reconnaissent plus vite un écran qu'ils retrouveront à l'identique qu'un schéma. Le format PowerPoint, plutôt qu'une page du site, permet de projeter, d'imprimer et de corriger sans toucher au site — et les notes de l'intervenant restent attachées à chaque diapositive. |
 | **`SP_RACINE` laissée vide** | `data/content/` et `public/` à la racine de la bibliothèque : un administrateur qui ouvre « Documents partagés » reconnaît immédiatement l'arborescence du site, sans niveau intermédiaire sans signification. |
