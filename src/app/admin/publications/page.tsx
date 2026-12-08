@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
-import { exigerAdmin } from "@/lib/admin-auth"
+import { aLeRole, exigerRole } from "@/lib/acces"
 import { lireJson } from "@/lib/content-store"
 import { site } from "@/lib/site"
+import type { ActivityInfo } from "@/content/activities"
 import type { Publication } from "@/content/publications"
-import { modeleLettre } from "@/components/admin/newsletter/blocs"
+import { modeleCompteRendu, modeleLettre } from "@/components/admin/newsletter/blocs"
 import { EditeurPublication } from "./editeur-client"
 
 export const metadata: Metadata = {
@@ -17,13 +18,35 @@ export default async function AdminPublicationsPage({
   searchParams,
 }: {
   // slug : modifier une publication ; copie : partir d'une publication
-  // existante ; modele=lettre : partir du modèle de lettre d'information
-  searchParams: Promise<{ slug?: string; copie?: string; modele?: string; nouveau?: string }>
+  // existante ; modele=lettre ou compte-rendu : partir d'un modèle ;
+  // activite : rattacher d'emblée la publication à une activité
+  searchParams: Promise<{
+    slug?: string
+    copie?: string
+    modele?: string
+    nouveau?: string
+    activite?: string
+  }>
 }) {
-  await exigerAdmin()
-  const { slug, copie, modele, nouveau } = await searchParams
-  const publications = await lireJson<Publication[]>("publications.json")
+  // Les responsables d'activité entrent ici pour leurs comptes rendus. Ce
+  // qu'ils voient et ce qu'ils peuvent enregistrer est limité à leurs
+  // activités — ici comme dans la route d'enregistrement.
+  const session = await exigerRole("responsable")
+  const admin = aLeRole(session, "contenu")
+  const { slug, copie, modele, nouveau, activite } = await searchParams
+
+  const toutes = await lireJson<Publication[]>("publications.json")
+  const publications = admin
+    ? toutes
+    : toutes.filter((p) => p.activite && session.activites.includes(p.activite))
+
+  const activites = (await lireJson<ActivityInfo[]>("activities.json"))
+    .filter((a) => admin || session.activites.includes(a.slug))
+    .map((a) => ({ slug: a.slug, name: a.name }))
+
   const initiale = slug ? publications.find((p) => p.slug === slug) : undefined
+  const rattachement =
+    activite && activites.some((a) => a.slug === activite) ? activite : undefined
 
   let depart: Partial<Publication> | undefined
   if (!initiale && copie) {
@@ -31,7 +54,10 @@ export default async function AdminPublicationsPage({
     if (src) depart = { ...structuredClone(src), slug: "", titre: `${src.titre} (copie)`, publiee: false }
   } else if (!initiale && modele === "lettre") {
     depart = modeleLettre()
+  } else if (!initiale && modele === "compte-rendu") {
+    depart = modeleCompteRendu(activites.find((a) => a.slug === rattachement)?.name)
   }
+  if (!initiale && rattachement) depart = { ...(depart ?? {}), activite: rattachement }
 
   // Adresse publique du site : les liens et images de l'e-mail exporté
   // doivent pointer vers le site en ligne.
@@ -45,6 +71,9 @@ export default async function AdminPublicationsPage({
       initiale={initiale}
       depart={depart}
       origine={origine}
+      activites={activites}
+      // Un responsable doit toujours rattacher ce qu'il écrit à une activité.
+      activiteObligatoire={!admin}
     />
   )
 }

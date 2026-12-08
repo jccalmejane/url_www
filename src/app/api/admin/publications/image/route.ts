@@ -1,12 +1,14 @@
 // Téléversement d'une image depuis l'éditeur par blocs.
 import { NextResponse } from "next/server"
-import { estAdmin } from "@/lib/admin-auth"
+import { autorise } from "@/lib/acces"
 import { enregistrerFichierPublic, slugifier } from "@/lib/content-store"
 
 const MAX_IMAGE = 8 * 1024 * 1024 // 8 Mo
 
 export async function POST(request: Request) {
-  if (!(await estAdmin())) return NextResponse.json({ ok: false }, { status: 401 })
+  // Les responsables d'activité composent leurs comptes rendus : ils doivent
+  // pouvoir déposer les photos qui vont avec.
+  if (!(await autorise("responsable"))) return NextResponse.json({ ok: false }, { status: 401 })
   const form = await request.formData()
   const photo = form.get("photo")
   if (!(photo instanceof File) || photo.size === 0) {

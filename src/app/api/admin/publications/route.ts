@@ -1,6 +1,11 @@
 // Enregistrement des publications composées dans l'éditeur par blocs.
+//
+// Deux publics : les administrateurs de contenu, qui composent ce qu'ils
+// veulent, et les responsables d'activité, qui composent les comptes rendus
+// de LEURS activités — et rien d'autre. Le contrôle se fait ici, pas dans
+// l'interface : c'est le serveur qui décide.
 import { NextResponse } from "next/server"
-import { estAdmin } from "@/lib/admin-auth"
+import { aLeRole, autorise, peutGererActivite, type Session } from "@/lib/acces"
 import { lireJson, ecrireJson, slugifier } from "@/lib/content-store"
 import { rafraichir } from "@/lib/rafraichir"
 import type { Bloc, Publication, Theme } from "@/content/publications"
@@ -47,10 +52,17 @@ function blocsValides(blocs: unknown): blocs is Bloc[] {
   )
 }
 
+/** Une publication est la sienne si elle porte une de ses activités. */
+function peutToucher(session: Session, p: Publication | undefined): boolean {
+  if (aLeRole(session, "contenu")) return true
+  return Boolean(p?.activite && peutGererActivite(session, p.activite))
+}
+
 export async function POST(request: Request) {
-  if (!(await estAdmin())) return NextResponse.json({ ok: false }, { status: 401 })
+  const session = await autorise("responsable")
+  if (!session) return NextResponse.json({ ok: false }, { status: 401 })
   const corps = await request.json().catch(() => null)
-  const { slug, titre, date, publiee, blocs, theme, resume } = corps ?? {}
+  const { slug, titre, date, publiee, blocs, theme, resume, activite } = corps ?? {}
 
   if (typeof titre !== "string" || !titre.trim()) {
     return NextResponse.json({ ok: false, erreur: "Le titre est obligatoire" }, { status: 400 })
@@ -59,7 +71,23 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, erreur: "Contenu invalide" }, { status: 400 })
   }
 
+  const rattachee = typeof activite === "string" && activite.trim() ? activite.trim() : undefined
+  // Un responsable ne compose que pour ses activités : l'activité est alors
+  // obligatoire, et doit être l'une des siennes.
+  if (!aLeRole(session, "contenu") && !(rattachee && peutGererActivite(session, rattachee))) {
+    return NextResponse.json(
+      { ok: false, erreur: "Choisissez une de vos activités" },
+      { status: 403 }
+    )
+  }
+
   const publications = await lireJson<Publication[]>(FICHIER)
+  if (typeof slug === "string" && slug) {
+    const existante = publications.find((p) => p.slug === slug)
+    if (existante && !peutToucher(session, existante)) {
+      return NextResponse.json({ ok: false }, { status: 403 })
+    }
+  }
   let cible = typeof slug === "string" && slug ? slug : slugifier(titre)
   if (!cible) {
     return NextResponse.json({ ok: false, erreur: "Titre invalide" }, { status: 400 })
@@ -79,6 +107,7 @@ export async function POST(request: Request) {
     blocs: blocs as Bloc[],
     ...(estObjet(theme) ? { theme: theme as Theme } : {}),
     ...(typeof resume === "string" && resume.trim() ? { resume: resume.trim() } : {}),
+    ...(rattachee ? { activite: rattachee } : {}),
   }
 
   const index = publications.findIndex((p) => p.slug === cible)
@@ -91,12 +120,16 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  if (!(await estAdmin())) return NextResponse.json({ ok: false }, { status: 401 })
+  const session = await autorise("responsable")
+  if (!session) return NextResponse.json({ ok: false }, { status: 401 })
   const { slug } = await request.json().catch(() => ({}))
   const publications = await lireJson<Publication[]>(FICHIER)
   const index = publications.findIndex((p) => p.slug === slug)
   if (index === -1) {
     return NextResponse.json({ ok: false, erreur: "Publication introuvable" }, { status: 400 })
+  }
+  if (!peutToucher(session, publications[index])) {
+    return NextResponse.json({ ok: false }, { status: 403 })
   }
   publications.splice(index, 1)
   await ecrireJson(FICHIER, publications)

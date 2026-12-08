@@ -104,6 +104,10 @@ export type Publication = {
   blocs: Bloc[]
   theme?: Theme
   resume?: string // texte d'aperçu affiché par les messageries sous l'objet
+  // Activité à laquelle la publication se rattache (slug). Renseigné pour un
+  // compte rendu de sortie : la publication s'affiche alors sur la page de
+  // cette activité, et son responsable peut la composer lui-même.
+  activite?: string
 }
 
 export const lirePublications = cache(
@@ -117,4 +121,10 @@ export const lirePublicationParSlug = cache(
 
 export const lirePublicationsPubliees = cache(async (): Promise<Publication[]> =>
   (await lirePublications()).filter((p) => p.publiee)
+)
+
+/** Comptes rendus publiés d'une activité, du plus récent au plus ancien. */
+export const lirePublicationsDActivite = cache(
+  async (slug: string): Promise<Publication[]> =>
+    (await lirePublicationsPubliees()).filter((p) => p.activite === slug)
 )

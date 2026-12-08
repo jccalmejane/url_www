@@ -161,6 +161,63 @@ export function modeleLettre(): Pick<Publication, "titre" | "date" | "blocs" | "
   }
 }
 
+// ——— Modèle « Compte rendu de sortie » ———
+// Calqué sur les comptes rendus que les responsables rédigeaient jusqu'ici
+// dans un traitement de texte : un titre, un texte d'introduction, puis des
+// photos commentées — en pleine largeur ou côte à côte avec leur texte.
+
+export function modeleCompteRendu(
+  nomActivite?: string
+): Pick<Publication, "titre" | "date" | "blocs" | "theme" | "resume"> {
+  const sep: BlocSimple = { type: "separateur" }
+  const intitule = nomActivite ? `${nomActivite} — Sortie` : "Compte rendu de sortie"
+  return {
+    titre: intitule,
+    date: "",
+    resume: nomActivite ? `${nomActivite} : le compte rendu de notre sortie` : "",
+    theme: {},
+    blocs: [
+      {
+        type: "titre",
+        texte: intitule,
+        niveau: 1,
+        fond: "#6d3cc1",
+        align: "center",
+      },
+      {
+        type: "texte",
+        texte: "",
+        html:
+          "Où sommes-nous allés, quand, et avec combien de participants ?<br>" +
+          "Deux ou trois phrases suffisent pour planter le décor.",
+        style: { align: "center" },
+      },
+      sep,
+      { type: "titre", texte: "Le lieu", fond: "#2e8b57" },
+      colonnes("1-1", [
+        [{ type: "image", src: "", legende: "Une photo, et sa légende" }],
+        [
+          {
+            type: "texte",
+            texte: "",
+            html: "Racontez ce que vous avez vu. L'histoire du lieu, une anecdote du guide…",
+          },
+        ],
+      ]),
+      sep,
+      { type: "titre", texte: "En images", fond: "#fda01f" },
+      { type: "galerie", photos: [], colonnes: 2, legende: "Quelques photos de la journée" },
+      sep,
+      {
+        type: "texte",
+        texte: "",
+        html: "<b>Merci à tous les participants.</b><br>Prochaine sortie : à suivre !",
+        style: { align: "center" },
+      },
+    ],
+  }
+}
+
 // ——— Arborescence : positions et opérations ———
 
 // Un conteneur est soit la lettre elle-même (null), soit une colonne d'une

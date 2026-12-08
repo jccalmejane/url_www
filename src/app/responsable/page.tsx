@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { aLeRole, exigerRole } from "@/lib/acces"
 import { lireJson } from "@/lib/content-store"
 import type { ActivityInfo } from "@/content/activities"
+import type { Publication } from "@/content/publications"
 import { EspaceResponsable } from "./responsable-client"
 
 export const metadata: Metadata = {
@@ -31,11 +32,18 @@ export default async function ResponsablePage({
       </div>
     )
   }
+  // Comptes rendus composés dans l'éditeur par blocs, brouillons compris :
+  // on est dans l'espace de travail du responsable, pas sur le site public.
+  const recits = (await lireJson<Publication[]>("publications.json"))
+    .filter((p) => p.activite === activite.slug)
+    .map((p) => ({ slug: p.slug, titre: p.titre, date: p.date, publiee: p.publiee }))
+
   return (
     <EspaceResponsable
       activite={activite}
       choix={gerees.map((a) => ({ slug: a.slug, name: a.name }))}
       admin={admin}
+      recits={recits}
     />
   )
 }

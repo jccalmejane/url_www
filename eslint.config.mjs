@@ -15,6 +15,9 @@ const eslintConfig = defineConfig([
     // Prototypes de référence, non maintenus :
     "union-rl-vite-tailwind/**",
     "unionrl-events-api/**",
+    // Support de formation : hors dépôt, et le site en ligne a son propre
+    // projet Next avec ses propres règles.
+    "formation/**",
   ]),
 ]);
 

@@ -28,6 +28,25 @@ Site vitrine de l'Union de Rochefort Longvilliers, association loi 1901 des vill
    fait confiance. En cas de doute, vérifier dans le code et corriger le
    document.
 
+## ⚠️ Règle seconde — la formation suit l'application
+
+**Toute évolution majeure se répercute sur le support de formation, dans le même
+mouvement que le code et les spécifications.** Est majeure toute évolution qui
+change ce qu'un administrateur voit ou fait : un écran ajouté ou retiré, un
+champ qui apparaît ou disparaît, un bouton déplacé, un droit élargi ou restreint,
+la façon de se connecter, une adresse du site.
+
+Deux supports, une seule vérité :
+
+- le PowerPoint — `formation/generateur/formation.js`, qui le régénère ;
+- le site en ligne — `formation/site/`, contenu dans `src/contenu/formation.ts`.
+
+Concrètement : mettre à jour le texte des deux, **refaire la capture d'écran
+concernée** si l'écran a changé, régénérer le PowerPoint, et le dire à JC. Une
+formation qui décrit un écran disparu fait perdre confiance à des bénévoles qui
+n'en ont déjà pas beaucoup. `formation/` est hors dépôt (`.gitignore`) ; le site
+en ligne a son propre dépôt.
+
 ## Stack (calquée sur versaia_www)
 
 - Next.js 16 (App Router, Turbopack) + React 19 + TypeScript strict

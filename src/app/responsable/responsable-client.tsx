@@ -3,7 +3,16 @@
 import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ArrowLeft, CalendarDays, Camera, ExternalLink, LogOut, Plus, Trash2 } from "lucide-react"
+import {
+  ArrowLeft,
+  CalendarDays,
+  Camera,
+  ExternalLink,
+  FileText,
+  LogOut,
+  Plus,
+  Trash2,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -19,10 +28,12 @@ export function EspaceResponsable({
   activite,
   choix,
   admin,
+  recits,
 }: {
   activite: ActivityInfo
   choix: { slug: string; name: string }[]
   admin: boolean
+  recits: { slug: string; titre: string; date: string; publiee: boolean }[]
 }) {
   const router = useRouter()
   const [message, setMessage] = React.useState("")
@@ -160,6 +171,60 @@ export function EspaceResponsable({
         </div>
 
         {message && <p className="mb-4 text-sm font-medium">{message}</p>}
+
+        {/* Comptes rendus : l'éditeur par blocs, le même que celui des
+            lettres d'information. C'est ici que se fabrique un document
+            illustré — titre, texte, photos commentées, galerie. */}
+        <Card className="mb-6 rounded-2xl">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-lg">
+              <FileText className="h-5 w-5 text-primary" /> Comptes rendus de sorties
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-sm text-muted-foreground">
+              Un document illustré, comme une lettre d’information : titre, texte,
+              photos et légendes. Il s’affiche sur la page de votre activité.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild className="rounded-2xl">
+                <Link
+                  href={`/admin/publications?modele=compte-rendu&activite=${encodeURIComponent(activite.slug)}`}
+                >
+                  <Plus className="mr-1 h-4 w-4" /> Nouveau compte rendu
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="rounded-2xl">
+                <Link
+                  href={`/admin/publications?nouveau=1&activite=${encodeURIComponent(activite.slug)}`}
+                >
+                  Partir d’une page vierge
+                </Link>
+              </Button>
+            </div>
+            {recits.length > 0 && (
+              <ul className="divide-y divide-border rounded-xl border border-border bg-white">
+                {recits.map((r) => (
+                  <li key={r.slug} className="flex items-center justify-between gap-3 px-4 py-3">
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-medium">{r.titre}</span>
+                      <span className="text-xs text-muted-foreground">
+                        {r.date || "sans date"} ·{" "}
+                        {r.publiee ? "en ligne" : "brouillon, pas encore visible"}
+                      </span>
+                    </span>
+                    <Link
+                      href={`/admin/publications?slug=${encodeURIComponent(r.slug)}`}
+                      className="shrink-0 text-sm font-medium text-primary hover:underline"
+                    >
+                      Modifier
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
 
         {/* Publications (Photos & actualités) */}
         <Card className="mb-6 rounded-2xl">

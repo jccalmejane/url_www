@@ -94,17 +94,24 @@ export function EditeurPublication({
   initiale,
   depart,
   origine,
+  activites,
+  activiteObligatoire,
 }: {
   publications: Publication[]
   initiale?: Publication // publication existante à modifier
   depart?: Partial<Publication> // contenu de départ d'une nouvelle (modèle, copie)
   origine: string // adresse publique du site, pour les liens et images de l'e-mail
+  activites: { slug: string; name: string }[] // activités auxquelles rattacher
+  activiteObligatoire: boolean // vrai pour un responsable d'activité
 }) {
   const router = useRouter()
   const source = initiale ?? depart
   const [titre, setTitre] = React.useState(source?.titre ?? "")
   const [date, setDate] = React.useState(source?.date ?? "")
   const [publiee, setPubliee] = React.useState(initiale?.publiee ?? false)
+  const [activite, setActivite] = React.useState(
+    source?.activite ?? (activiteObligatoire && activites.length === 1 ? activites[0].slug : "")
+  )
   const { doc, modifier, annuler, retablir, peutAnnuler, peutRetablir } = useHistorique({
     blocs: source?.blocs ?? [],
     theme: source?.theme ?? {},
@@ -258,6 +265,10 @@ export function EditeurPublication({
       setMessage("❌ Donnez un titre à votre publication.")
       return
     }
+    if (activiteObligatoire && !activite) {
+      setMessage("❌ Choisissez l’activité à laquelle rattacher ce compte rendu.")
+      return
+    }
     setEnCours(true)
     setMessage("")
     const res = await fetch("/api/admin/publications", {
@@ -271,6 +282,7 @@ export function EditeurPublication({
         blocs: doc.blocs,
         theme: doc.theme,
         resume: doc.resume,
+        activite,
       }),
     })
     setEnCours(false)
@@ -335,11 +347,14 @@ export function EditeurPublication({
         {/* Barre d'actions */}
         <div className="sticky top-0 z-30 -mx-3 mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/80 px-3 py-2 backdrop-blur md:-mx-5 md:px-5">
           <div className="flex items-center gap-3">
+            {/* Un responsable d'activité revient à son espace, pas à
+                l'administration générale, où il n'a rien à faire. */}
             <Link
-              href="/admin"
+              href={activiteObligatoire ? "/responsable" : "/admin"}
               className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
             >
-              <ArrowLeft className="h-4 w-4" /> Administration
+              <ArrowLeft className="h-4 w-4" />{" "}
+              {activiteObligatoire ? "Mon espace" : "Administration"}
             </Link>
             <span className="flex gap-1">
               <Button variant="outline" size="sm" className="rounded-xl" onClick={annuler} disabled={!peutAnnuler} title="Annuler (Ctrl+Z)">
@@ -381,7 +396,7 @@ export function EditeurPublication({
 
         {/* En-tête de la publication */}
         <Card className="mb-4 rounded-2xl">
-          <CardContent className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-[1fr_220px_auto] sm:items-center">
+          <CardContent className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-[1fr_200px_auto] sm:items-center">
             <Input
               value={titre}
               onChange={(e) => {
@@ -410,6 +425,34 @@ export function EditeurPublication({
                 className="h-4 w-4"
               />
               Publier sur le site
+            </label>
+            {/* Rattachement : une publication rattachée à une activité
+                s'affiche sur la page de cette activité. Obligatoire pour un
+                responsable, facultatif pour un administrateur de contenu. */}
+            <label className="text-sm font-medium sm:col-span-3">
+              Activité concernée{" "}
+              <span className="font-normal text-muted-foreground">
+                {activiteObligatoire
+                  ? "— votre compte rendu s’affichera sur sa page"
+                  : "— facultatif : pour un compte rendu de sortie"}
+              </span>
+              <select
+                value={activite}
+                onChange={(e) => {
+                  setActivite(e.target.value)
+                  setModifie(true)
+                }}
+                className="mt-1 w-full rounded-xl border border-border bg-white px-3 py-2 text-sm"
+              >
+                <option value="">
+                  {activiteObligatoire ? "Choisir l’activité…" : "Aucune — publication générale"}
+                </option>
+                {activites.map((a) => (
+                  <option key={a.slug} value={a.slug}>
+                    {a.name}
+                  </option>
+                ))}
+              </select>
             </label>
           </CardContent>
         </Card>
@@ -569,10 +612,15 @@ export function EditeurPublication({
             <h2 className="text-lg font-semibold">Mes publications ({publications.length})</h2>
             <span className="flex gap-2">
               <Link
-                href="/admin/publications?modele=lettre"
+                href={
+                  activiteObligatoire
+                    ? `/admin/publications?modele=compte-rendu&activite=${encodeURIComponent(activite || activites[0]?.slug || "")}`
+                    : "/admin/publications?modele=lettre"
+                }
                 className="inline-flex items-center gap-1 rounded-xl border border-border bg-white px-3 py-1.5 text-sm font-medium hover:bg-muted"
               >
-                <LayoutTemplate className="h-4 w-4" /> Nouvelle lettre (modèle)
+                <LayoutTemplate className="h-4 w-4" />{" "}
+                {activiteObligatoire ? "Nouveau compte rendu" : "Nouvelle lettre (modèle)"}
               </Link>
               <Link
                 href="/admin/publications?nouveau=1"

@@ -7,7 +7,7 @@ est construit. Toute évolution part de lui et s'y termine : voir
 - Dépôt : `jccalmejane/url_www` — travail local dans `C:\Users\jccal\UnionRL-www`
 - Déploiement actuel : <https://url-www.vercel.app>
 - Domaine visé : `union-rochefort-longvilliers.fr` (encore sur l'ancien site AssoConnect)
-- Dernière mise à jour : 4 décembre 2026
+- Dernière mise à jour : 8 décembre 2026
 
 ## Sommaire
 
@@ -48,6 +48,14 @@ Concrètement :
    revenir dessus plus tard en connaissance de cause.
 4. **Signaler ce qui reste en suspens** au § 12 plutôt que de le laisser dans
    une tête ou dans un fil de conversation.
+5. **Mettre à jour le support de formation** (§ 5) quand l'évolution est
+   *majeure*, c'est-à-dire quand elle change ce qu'un administrateur voit ou
+   fait : un écran ajouté ou retiré, un champ qui apparaît ou disparaît, un
+   bouton déplacé, un droit élargi ou restreint, la façon de se connecter, une
+   adresse du site. Les deux formes du support — le PowerPoint et le site en
+   ligne — se corrigent ensemble, et la capture d'écran concernée se refait.
+   Une formation périmée est aussi nuisible qu'une spécification périmée, et
+   pour la même raison : ceux qui la lisent lui font confiance.
 
 Cette règle est rappelée dans `CLAUDE.md`, qui est chargé automatiquement à
 chaque session de travail assistée.
@@ -130,13 +138,21 @@ bandeau l'indiquant. L'état est réversible depuis `/admin/activites`.
 ### 2.4 Lettres d'information (`/lettres-dinformation`)
 
 Archives par année. **La plus récente est affichée in extenso** sur la page ;
-les autres sont accessibles en PDF avec une vignette. 19 lettres archivées, la
+les autres sont accessibles en PDF avec une vignette. **25 lettres référencées,
+dont 19 avec leur PDF** ; les six plus anciennes (n° 2 à 7, de mai 2022 à avril
+2023) n'en ont pas, et la page affiche pour elles « Archive en ligne
+indisponible » plutôt qu'un lien mort. La
 plus récente étant celle de septembre 2026.
 
 ### 2.5 Publications (`/publications`, `/publications/[slug]`)
 
 Pages composées dans l'éditeur par blocs de l'administration. Une publication
 reste un brouillon invisible tant que `publiee` est faux.
+
+Une publication peut être **rattachée à une activité** (champ `activite`, le
+slug). Elle s'affiche alors aussi sur la page de cette activité, sous
+« Comptes rendus de sorties », et **son responsable peut la composer et la
+modifier lui-même** (§ 4.2).
 
 ### 2.6 Divers
 
@@ -164,9 +180,25 @@ Règles de réponse imposées au modèle :
 - ne jamais répondre à une demande sans rapport avec l'association ;
 - ne jamais proposer une activité suspendue.
 
-**Garde-fous** : question de 3 à 300 caractères, **10 questions par heure et par
-adresse IP** (compteur en mémoire). Fournisseur : OpenAI (`OPENAI_API_KEY`,
-modèle `OPENAI_MODEL`, par défaut `gpt-5-mini`).
+**Garde-fous** : question de 3 à 300 caractères, réponse plafonnée à
+**2 000 jetons** par appel, et un débit limité à **10 questions par heure et par
+adresse** plus **300 par heure et par instance**, toutes adresses confondues
+(`src/lib/quota.ts`). Fournisseur : OpenAI (`OPENAI_API_KEY`, modèle
+`OPENAI_MODEL`, par défaut `gpt-5-mini`).
+
+⚠️ **Ce que ce garde-fou ne fait pas.** Le compteur vit en mémoire. Sur Vercel
+le site ne tourne pas dans un serveur unique mais dans des instances éphémères :
+chacune a sa propre table, et un démarrage à froid la remet à zéro. « 10 par
+heure » n'est donc pas opposable à l'échelle du site — c'est pourquoi la seconde
+barrière, par instance, existe : sans elle, il suffisait de varier l'adresse à
+chaque requête pour n'être jamais compté. L'adresse est lue dans
+`x-vercel-forwarded-for` ou `x-real-ip`, posés par la plateforme, et non dans le
+premier élément de `x-forwarded-for`, que le client choisit.
+
+**La seule limite réellement opposable à une facture est le plafond de dépense
+du compte OpenAI.** Le code ne peut pas la poser à sa place : c'est un réglage
+du compte, à vérifier. Un magasin partagé (Vercel KV) donnerait un vrai quota de
+site ; il n'est pas justifié tant que le plafond de dépense joue son rôle.
 
 Le texte des lettres est indexé dans `lettres-texte.json`, **1 600 caractères par
 lettre**, extraits du PDF à la publication.
@@ -184,19 +216,35 @@ l'ont** — une carte menant à une redirection serait pire que pas de carte.
 
 | Page | Fonction | Rôle |
 |---|---|---|
-| `/admin/publications` | Éditeur par blocs : composer et publier une publication | contenu |
+| `/admin/publications` | Éditeur par blocs : composer et publier une publication | contenu — **responsable** pour un compte rendu de son activité |
 | `/admin/actualites` | Ajouter ou retirer un événement de l'agenda et du bandeau | contenu |
 | `/admin/lettres` | Publier une lettre (PDF + vignette) ou la retirer | contenu |
 | `/admin/activites` | Créer, modifier, suspendre une activité | contenu |
 | `/responsable` | Espaces des activités : photos, actualités, événements de n'importe quelle activité | contenu |
 | `/admin/comptes` | Comptes et droits d'accès | **super** |
-| `/admin/connexion` | Connexion par mot de passe ou par Microsoft | — |
+| `/admin/connexion` | Connexion par Microsoft, ou par identifiant et mot de passe | — |
 
 ### 4.2 Espace responsable (`/responsable`)
 
-Destiné aux responsables d'activité : journal photo et événements, **pour leurs
-seules activités**. Un administrateur de contenu ou un super-administrateur y
-accède pour toutes les activités.
+Destiné aux responsables d'activité : comptes rendus de sorties, journal photo
+et événements, **pour leurs seules activités**. Un administrateur de contenu ou
+un super-administrateur y accède pour toutes les activités.
+
+**Comptes rendus de sorties.** Un responsable compose un document illustré —
+titre, textes, photos légendées, galerie, mises en page en colonnes — avec le
+**même éditeur par blocs que les lettres d'information** (`/admin/publications`),
+car c'est exactement le genre de document attendu : un compte rendu de sortie
+ressemble à une lettre. Deux garde-fous le distinguent de l'usage « contenu » :
+
+- la publication est **obligatoirement rattachée à une de ses activités** ; le
+  menu déroulant « Activité concernée » est pré-rempli quand il n'en gère
+  qu'une ;
+- il ne voit et ne modifie que **les publications rattachées à ses activités**
+  (`peutGererActivite`), jamais une lettre ni une autre publication.
+
+Un modèle « compte rendu » (titre, introduction, *Le lieu* en deux colonnes
+photo + texte, *En images* en galerie, mot de la fin) est proposé en un clic
+depuis l'espace responsable, pour ne pas partir d'une page blanche.
 
 ### 4.3 Barre d'assistance de l'administration
 
@@ -255,8 +303,8 @@ faisait qu'allonger l'attente.
 | `/api/admin/ms-login`, `/ms-callback` | GET | — (flux OAuth) |
 | `/api/admin/actualites` | POST, DELETE | contenu |
 | `/api/admin/lettres` | POST, DELETE | contenu |
-| `/api/admin/publications` | POST, DELETE | contenu |
-| `/api/admin/publications/image` | POST | contenu |
+| `/api/admin/publications` | POST, DELETE | contenu — ou responsable, **sur une publication rattachée à une de ses activités** |
+| `/api/admin/publications/image` | POST | responsable |
 | `/api/admin/activites` | POST, PUT, PATCH | contenu |
 | `/api/admin/activites` | DELETE | **super** |
 | `/api/admin/comptes` | POST, PUT, DELETE | **super** |
@@ -276,7 +324,7 @@ Trois niveaux hiérarchiques (`src/lib/roles.ts`, rangs 3 / 2 / 1) :
 |---|---|
 | **super** — Super-administrateur | Tout, y compris les comptes, les droits d'accès et la suppression d'activités |
 | **contenu** — Administrateur de contenu | Lettres, actualités, fiches d'activités, espaces de toutes les activités. Peut suspendre une activité, pas la supprimer |
-| **responsable** — Responsable d'activité | Uniquement l'espace de ses activités : journal photo et événements |
+| **responsable** — Responsable d'activité | Uniquement l'espace de ses activités : comptes rendus de sorties, journal photo et événements |
 
 **Principe directeur** : le jeton de session désigne *qui* est connecté, jamais
 *ce qu'il a le droit de faire*. Le rôle est **relu à chaque requête** dans
@@ -340,21 +388,44 @@ repli : Microsoft retire ses propres SMS et appels vocaux le **1er février
 2027** (1er juillet 2027 pour les administrateurs généraux). C'est le prix à
 payer de la voie Microsoft, et il se paie une fois.
 
-**Support de formation** — `formation/Formation-administrateurs-site-Union.pptx`
-(28 diapositives, captures réelles de l'administration, notes de l'intervenant
-sur chaque diapositive), accompagné du PDF correspondant. Trois parties : les
-adresses et la connexion, puis **les six menus un par un** — pour chacun, une
-diapositive « marche à suivre » et une diapositive « exemple complet et pièges
-à éviter » —, puis les règles d'or. Le générateur est un script `pptxgenjs`
-conservé hors dépôt ; en cas d'évolution de l'interface, ce sont les captures
-qu'il faut refaire. Les adresses du site y figurent en clair : elles seront à
-reprendre au basculement sur le nom de domaine définitif.
+**Support de formation** — **hors dépôt** (`/formation/` est exclu par
+`.gitignore` depuis le 8 décembre 2026 : c'est un support de cours, sans rapport
+avec le code du site). Il vit sur le poste du président :
+`formation/`. Il existe sous **deux formes, qui disent la même chose** et se
+mettent à jour ensemble (règle n° 5 du § 0) :
+
+| Forme | Où | Pour quoi |
+|---|---|---|
+| PowerPoint + PDF | `formation/Formation-administrateurs-site-Union-v3.pptx`, régénéré par `formation/generateur/formation.js` (captures dans `generateur/captures/`) | Projeter la séance, imprimer, et les notes de l'intervenant |
+| Site en ligne | `formation/site/` — dépôt et projet Vercel à lui seul, contenu dans `src/contenu/formation.ts` | Relire chez soi, chercher un écran, réimprimer |
+
+**35 diapositives**, captures réelles de l'administration, notes de
+l'intervenant sur chacune. Quatre parties : les objectifs et les trois adresses,
+**le site que l'on administre** (ses six parties publiques, et quel écran
+alimente laquelle), **la connexion** — avec la liste nominative des neuf comptes
+et le mot de passe de départ de la toute première connexion Microsoft, qui
+figure dans le support et non ici —, puis **les six menus un par un** — pour chacun, une diapositive
+« marche à suivre » et une diapositive « exemple complet et pièges à éviter »,
+l'espace des activités en comptant trois (compte rendu, photos, événements) —,
+et enfin les règles d'or. Le support dit explicitement que **le site n'envoie
+rien aux adhérents** : leurs adresses ne sont pas dans la base, publier une
+lettre et l'envoyer restent deux gestes séparés.
+
+Le site en ligne est **fermé par un code d'accès unique** (`CODE_FORMATION`,
+variable d'environnement Vercel) : le support nomme les administrateurs, donne
+leurs adresses Microsoft et le mot de passe de départ. Le `proxy.ts`
+protège tout, captures et téléchargements compris ; sans la variable, le site
+reste fermé ; le cookie ne porte que l'empreinte SHA-256 du code. Pages
+`noindex` et `robots.txt` interdisant tout.
+
+Les adresses du site y figurent en clair : elles seront à reprendre au
+basculement sur le nom de domaine définitif.
 
 ---
 
 ## 6. Modèle de données
 
-Huit fichiers dans `data/content/`, lus par les chargeurs de `src/content/` et
+Sept fichiers dans `data/content/`, lus par les chargeurs de `src/content/` et
 écrits par les routes d'administration via `src/lib/content-store.ts`.
 
 | Fichier | Contenu | Type |
@@ -366,7 +437,12 @@ Huit fichiers dans `data/content/`, lus par les chargeurs de `src/content/` et
 | `publications.json` | Publications composées par blocs | `Publication[]` |
 | `comptes-rendus.json` | Comptes rendus par activité et saison | `Record<string, ComptesRendusActivite>` |
 | `comptes.json` | Comptes et droits d'accès | `Compte[]` |
-| `responsables.json` | Responsables d'activité | — |
+
+*`responsables.json` a été retiré le 8 décembre 2026 : vestige du système à deux
+niveaux, il n'était plus lu par aucune ligne de code, et contenait encore le sel
+et l'empreinte du mot de passe partagé « culture » remplacé la veille par le
+compte nominatif de Françoise et Michel Moulin. Il reste récupérable dans
+l'historique git.*
 
 ### 6.1 Activité
 
@@ -544,7 +620,7 @@ qu'une lecture.
 | `activities.ts` | `lireActivites`, `lireActiviteParSlug`, `lireActivitesActives` |
 | `events.ts` | `lireEvenements`, `lireActualitesAffichees` |
 | `newsletters.ts` | `lireNewsletters`, `lireAnneesNewsletters` |
-| `publications.ts` | `lirePublications`, `lirePublicationParSlug`, `lirePublicationsPubliees` |
+| `publications.ts` | `lirePublications`, `lirePublicationParSlug`, `lirePublicationsPubliees`, `lirePublicationsDActivite` |
 | `comptes-rendus.ts` | `lireComptesRendus` |
 
 Trois conséquences de structure :
@@ -648,7 +724,21 @@ et vérifiés :
   modèle **comme données**, avec consigne explicite d'ignorer tout ce qui y
   ressemblerait à une instruction — et de toute façon, aucune proposition ne
   part sans validation humaine.
-- **Téléversements** : images limitées à 8 Mo, extensions `jpg`/`jpeg`/`png`/`webp`.
+- **Téléversements** : images limitées à 8 Mo, extensions `jpg`/`jpeg`/`png`/`webp`/`gif`.
+- **En-têtes de sécurité** (`next.config.ts`) : `X-Content-Type-Options: nosniff`
+  — un fichier ne peut pas être réinterprété dans un type autre que celui
+  annoncé —, `Referrer-Policy: strict-origin-when-cross-origin`,
+  `X-Frame-Options: SAMEORIGIN` contre le détournement de clic sur les
+  formulaires d'administration, et une `Permissions-Policy` qui refuse caméra,
+  micro et géolocalisation. **Pas de politique de sécurité du contenu (CSP)
+  complète** : Next injecte ses propres scripts en ligne, et une CSP stricte
+  posée à l'aveugle casserait le site — c'est un chantier à part, au § 12.
+- **SVG servis par le relais** : un SVG peut contenir du script, et ouvert
+  directement par son adresse il s'exécuterait sur le domaine du site. Les
+  fichiers du relais viennent de la bibliothèque SharePoint, dont l'accès est
+  plus large que les deux super-administrateurs : le relais leur ajoute donc
+  `Content-Security-Policy: default-src 'none'; sandbox`. Affichés dans une
+  balise `<img>`, ils restent parfaitement rendus.
 - **Chemins de fichiers** : tout chemin sous `public/` est validé pour ne pas
   remonter dans l'arborescence, dans les deux magasins.
 - **Secrets** : jamais dans le dépôt. `.env.local` est ignoré par git, de même
@@ -681,6 +771,11 @@ défilant avec elle (`absolute`, non `fixed`).
 - Pages de contenu : opacité **0,05** — simple texture, la lecture n'est pas gênée.
 - Page d'accueil seule : opacité **0,8**, via la classe `splash-bg--accueil`.
 - Sous 768 px : opacité 0,08, position et taille adaptées.
+- **Entre 769 et 1100 px** : taille ramenée à `min(58vmin, 430px)`, position
+  `right -2% top 2%`, et opacité **0,32** sur l'accueil. Sans cette tranche, la
+  règle du téléphone ne s'applique plus et le filigrane reprend ses 0,8 et ses
+  `95vmin` — soit 760 px de large dans une fenêtre de 800, par-dessus le titre
+  et la pastille des 100 ans.
 
 L'ordre des règles compte : `--accueil` est déclarée **avant** la requête de
 média, afin que le mobile conserve 0,08 partout.
@@ -720,12 +815,26 @@ Déploiement : chaque `git push` sur `main` déclenche un redéploiement Vercel
 
 Par ordre d'importance.
 
-1. **Échéance du secret client Entra ID** — « site Union local », 30 novembre
+1. **Plafond de dépense du compte OpenAI** — à vérifier, et à poser s'il
+   n'existe pas. C'est la seule limite opposable à une facture : le garde-fou
+   de débit du site vit en mémoire et ne peut pas la remplacer (§ 3).
+2. **Politique de sécurité du contenu (CSP)** — les quatre en-têtes sans effet
+   de bord sont posés (§ 9), la CSP ne l'est pas. Next injecte ses propres
+   scripts en ligne : une CSP stricte demande un `nonce` et une recette page
+   par page, sans quoi elle casse le site sans prévenir. Chantier à part
+   entière, à ne pas improviser.
+3. **Aucun test automatisé** — 12 000 lignes, zéro test. Chaque vérification est
+   manuelle et refaite à la main à chaque changement. C'est tenable tant qu'une
+   seule personne touche au code et s'en souvient ; cela cesse de l'être dès
+   qu'un second intervenant arrive, ou six mois plus tard. Le choix est assumé
+   au vu de la taille du site, mais il est écrit ici pour qu'il reste un choix
+   et non un oubli.
+4. **Échéance du secret client Entra ID** — « site Union local », 30 novembre
    2028, à suivre ou à remplacer par un certificat.
-2. **Référencement** — `robots.ts` masque le site ; à ouvrir au lancement.
-3. **Domaine** — bascule de `union-rochefort-longvilliers.fr` vers Vercel, avec
+5. **Référencement** — `robots.ts` masque le site ; à ouvrir au lancement.
+6. **Domaine** — bascule de `union-rochefort-longvilliers.fr` vers Vercel, avec
    AssoConnect sur une sous-adresse.
-4. **Catalogue de la barre d'assistance** (§ 4.3) — sept gestes au départ. Les
+7. **Catalogue de la barre d'assistance** (§ 4.3) — sept gestes au départ. Les
    suivants s'ajoutent un par un dans `INTENTIONS`, à mesure que l'usage dira
    lesquels manquent : mieux vaut un catalogue court et sûr qu'un catalogue
    large et approximatif. Candidats pressentis : créer une activité, ajouter un
@@ -862,5 +971,6 @@ ont abouti, et `events.json` est revenu **à l'octet près** à son état de dé
 | **Catalogue fermé de gestes, plutôt qu'un agent libre** | Un agent capable de tout appeler serait plus impressionnant et beaucoup moins sûr. Le modèle choisit *lequel* des sept gestes, jamais *ce qu'est* un geste ; tout le reste — résolution des activités, validité, formulation — est du code ordinaire, lisible et testable. |
 | **Une correspondance ambiguë est refusée, jamais arbitrée** | Se tromper d'activité est exactement l'erreur qu'un administrateur ne verrait pas en relisant, puisque la phrase affichée serait cohérente. Mieux vaut une question de plus qu'une fiche modifiée à l'insu de tous. |
 | **Support de formation en PowerPoint, avec des captures réelles** | Les neuf administrateurs sont bénévoles et peu à l'aise avec l'informatique : ils reconnaissent plus vite un écran qu'ils retrouveront à l'identique qu'un schéma. Le format PowerPoint, plutôt qu'une page du site, permet de projeter, d'imprimer et de corriger sans toucher au site — et les notes de l'intervenant restent attachées à chaque diapositive. |
+| **Le compte rendu de sortie passe par l'éditeur des lettres, pas par un éditeur à part** | Décision du 8 décembre 2026. Ce que les responsables produisent — titre, photos légendées, textes, mise en page en colonnes — est exactement ce que fait l'éditeur par blocs ; écrire un second éditeur, plus pauvre, aurait doublé le code à maintenir et frustré les responsables. Le cloisonnement ne vient donc pas de l'outil mais de la donnée : la publication est obligatoirement rattachée à une activité, et un responsable ne voit que celles de ses activités. |
 | **Une partie de formation par menu, avec un exemple saisi** | Une formation qui s'arrête au tour d'horizon ne sert personne : chacun repart avec la carte qui le concerne. Les six menus ont donc chacun leur marche à suivre et leur exemple complet, saisi pour de vrai à l'écran — c'est l'exemple qui fait retenir, pas la liste des champs. |
 | **`SP_RACINE` laissée vide** | `data/content/` et `public/` à la racine de la bibliothèque : un administrateur qui ouvre « Documents partagés » reconnaît immédiatement l'arborescence du site, sans niveau intermédiaire sans signification. |

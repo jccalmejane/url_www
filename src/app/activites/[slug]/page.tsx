@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, Camera, Globe, MapPin, MessageCircle, UserRound } from "lucide-react"
+import { ArrowLeft, Camera, FileText, Globe, MapPin, MessageCircle, UserRound } from "lucide-react"
 import { lireActivites, lireActiviteParSlug } from "@/content/activities"
 import { journalLettres } from "@/content/journal-lettres"
 import { lireEvenements } from "@/content/events"
 import { lireComptesRendus } from "@/content/comptes-rendus"
+import { lirePublicationsDActivite } from "@/content/publications"
 import ComptesRendus from "@/components/comptes-rendus"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
@@ -38,10 +39,11 @@ export default async function ActivityPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const [parSlug, actualites, comptesRendus] = await Promise.all([
+  const [parSlug, actualites, comptesRendus, recits] = await Promise.all([
     lireActiviteParSlug(),
     lireEvenements(),
     lireComptesRendus(),
+    lirePublicationsDActivite(slug),
   ])
   const activity = parSlug.get(slug)
   if (!activity) notFound()
@@ -270,6 +272,32 @@ export default async function ActivityPage({
                 Le responsable de l’activité publiera bientôt ici des photos et
                 des nouvelles de l’atelier.
               </p>
+            </div>
+          )}
+
+          {/* Comptes rendus composés dans l'éditeur par le responsable :
+              une page illustrée par sortie, comme les documents qu'il
+              rédigeait jusqu'ici dans un traitement de texte. */}
+          {recits.length > 0 && (
+            <div className="mt-10">
+              <h3 className="mb-4 text-lg font-semibold">Comptes rendus de sorties</h3>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {recits.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/publications/${p.slug}`}
+                    className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-white p-4 shadow-sm transition hover:bg-muted"
+                  >
+                    <span>
+                      <span className="block font-medium text-primary">{p.titre}</span>
+                      {p.date && (
+                        <span className="text-xs text-muted-foreground">{p.date}</span>
+                      )}
+                    </span>
+                    <FileText className="h-5 w-5 shrink-0 text-primary" />
+                  </Link>
+                ))}
+              </div>
             </div>
           )}
 
