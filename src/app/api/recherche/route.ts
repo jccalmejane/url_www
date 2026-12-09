@@ -59,7 +59,7 @@ async function construireContexte(): Promise<string> {
   return `# L'association
 L'Union de Rochefort et Longvilliers, association loi 1901 fondée le 15 décembre 1925 (100 ans en 2025), développe les activités artistiques, culturelles et sportives des communes de Rochefort-en-Yvelines et Longvilliers.
 Contact : secretariat@union-rochefort-longvilliers.com — Adresse : Union, Mairie de Rochefort, Place des Halles, 78730 Rochefort-en-Yvelines.
-Président : Jean-Christophe Calmejane. Page vie de l'asso : /vie-de-lasso (organigramme, statuts /vie-de-lasso/statuts, règlement intérieur /vie-de-lasso/reglement-interieur).
+Président : Manuel Dupont (depuis décembre 2026 ; Jean-Christophe Calmejane, président jusque-là, est désormais secrétaire). Vice-présidente : Catherine Mariau. Trésoriers : Patricia Danilo Poirier et Joël Tisserand. Page vie de l'asso : /vie-de-lasso (organigramme, statuts /vie-de-lasso/statuts, règlement intérieur /vie-de-lasso/reglement-interieur).
 
 # Adhésion 2026-2027 (page /#adhesion)
 Adulte 25 €, 2e personne du couple 12 €, jeune (-18 ans) et étudiant (-25 ans) 8 €. Cotisation d'activité en plus (voir chaque activité). Paiement en ligne par carte (AssoConnect), chèque à l'ordre de l'UNION, PASS+ Yvelines (jusqu'à 80 € pour écoliers/étudiants), chèques ANCV. Les inscriptions pour la saison 2026-2027 sont ouvertes (le Forum annuel de septembre est passé). L'exercice va du 1er septembre au 31 août.

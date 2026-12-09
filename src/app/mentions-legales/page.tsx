@@ -45,7 +45,7 @@ export default function MentionsLegalesPage() {
                 Directeur de la publication
               </h2>
               <p className="text-muted-foreground">
-                Le président de l’association, Jean-Christophe Calmejane.
+                Le président de l’association, Manuel Dupont.
               </p>
             </div>
 

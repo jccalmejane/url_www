@@ -4,10 +4,11 @@ import { FileText, Landmark, ScrollText, Users } from "lucide-react"
 import {
   association,
   bureau,
-  commissions,
   comptesRendusAg,
   conseilAdministration,
   edito,
+  responsabilites,
+  sectionsAutonomes,
 } from "@/content/association"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
@@ -59,7 +60,7 @@ export default function VieDeLAssoPage() {
           <SectionTitle
             kicker="Organigramme"
             title="Les instances de l’Union"
-            subtitle="Bureau, conseil d’administration, commissions et pôle communication."
+            subtitle="Bureau, conseil d’administration, responsabilités et sections autonomes."
           />
 
           {/* Bureau */}
@@ -108,15 +109,50 @@ export default function VieDeLAssoPage() {
             </CardContent>
           </Card>
 
-          {/* Commissions et pôle */}
+          {/* Responsabilités transversales */}
+          <h3 className="mb-4 text-center text-xl font-semibold">
+            Les responsabilités
+          </h3>
+          <div className="mx-auto mb-12 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {responsabilites.map((groupe) => (
+              <Card key={groupe.titre} className="rounded-2xl">
+                <CardHeader>
+                  <CardTitle className="text-lg">{groupe.titre}</CardTitle>
+                  {groupe.missions && (
+                    <ul className="mt-1 space-y-0.5 text-sm text-muted-foreground">
+                      {groupe.missions.map((mission) => (
+                        <li key={mission}>{mission}</li>
+                      ))}
+                    </ul>
+                  )}
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2 text-sm font-medium">
+                    {groupe.membres.map((m) => (
+                      <li key={m.name}>{m.name}</li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Sections autonomes */}
+          <h3 className="mb-2 text-center text-xl font-semibold">
+            Les sections autonomes
+          </h3>
+          <p className="mx-auto mb-4 max-w-2xl text-center text-sm text-muted-foreground">
+            Elles conduisent leur activité et présentent elles-mêmes leur bilan
+            à l’assemblée générale.
+          </p>
           <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 md:grid-cols-3">
-            {commissions.map((groupe) => (
+            {sectionsAutonomes.map((groupe) => (
               <Card key={groupe.titre} className="rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-lg">{groupe.titre}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-2 text-sm text-muted-foreground">
+                  <ul className="space-y-2 text-sm font-medium">
                     {groupe.membres.map((m) => (
                       <li key={m.name}>{m.name}</li>
                     ))}

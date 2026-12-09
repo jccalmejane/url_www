@@ -36,56 +36,66 @@ export const edito = {
   ],
 }
 
-// Organigramme d'après la déclaration préfectorale (décision du 06/12/2023).
-// Organigramme fourni par JC (août 2026) : bureau, conseil d'administration,
-// commissions et pôle communication.
-// NB : la déclaration des dirigeants en préfecture (avril 2024) ne correspond
-// plus à cette composition — elle reste à mettre à jour auprès de la
-// sous-préfecture de Rambouillet.
+// Organigramme **réorganisé le 9 décembre 2026** (nouveau bureau et nouvelles
+// responsabilités transmis par JC, organigramme à l'appui). Il remplace celui
+// d'août 2026, qui reposait encore sur les commissions (Activités,
+// Communication, Événementiel) ; ces commissions ont laissé place aux cinq
+// responsabilités ci-dessous.
+// NB : la déclaration des dirigeants en préfecture (avril 2024, décision du
+// 06/12/2023) ne correspond plus du tout à cette composition — elle reste à
+// mettre à jour auprès de la sous-préfecture de Rambouillet, et c'est
+// désormais un changement de président, donc obligatoire sous trois mois.
 // `photo` : portrait dans public/media/team/ (ex. "/media/team/dupont.jpg")
 export type OrgMembre = { name: string; role?: string; photo?: string }
-export type OrgGroupe = { titre: string; membres: OrgMembre[] }
+// `missions` : précisions affichées sous le titre, quand le groupe recouvre
+// plusieurs fonctions confiées à la même personne.
+export type OrgGroupe = {
+  titre: string
+  membres: OrgMembre[]
+  missions?: string[]
+}
 
 export const bureau: OrgMembre[] = [
   {
-    name: "Jean-Christophe Calmejane",
-    role: "Président",
-    photo: "/media/team/calmejane.jpg",
-  },
-  {
     name: "Manuel Dupont",
-    role: "Vice-Président",
+    role: "Président",
     photo: "/media/team/dupont.jpg",
   },
-  { name: "Francine Piron", role: "Secrétaire" },
+  { name: "Catherine Mariau", role: "Vice-Présidente" },
+  {
+    name: "Jean-Christophe Calmejane",
+    role: "Secrétaire",
+    photo: "/media/team/calmejane.jpg",
+  },
+  // Les deux trésoriers sont à parité : il n'y a plus de trésorier adjoint.
+  // Pas de photo pour Patricia Danilo Poirier (demande de JC)
+  { name: "Patricia Danilo Poirier", role: "Trésorière" },
   {
     name: "Joël Tisserand",
     role: "Trésorier",
     photo: "/media/team/tisserand.jpg",
   },
-  // Pas de photo pour Patricia Danilo Poirier (demande de JC)
-  { name: "Patricia Danilo Poirier", role: "Trésorière adjointe" },
 ]
 
 export const conseilAdministration: OrgMembre[] = [
-  { name: "Jean-Christophe Calmejane", role: "Président" },
-  { name: "Manuel Dupont", role: "Vice-Président" },
+  { name: "Manuel Dupont", role: "Président" },
+  { name: "Catherine Mariau", role: "Vice-Présidente" },
+  { name: "Jean-Christophe Calmejane", role: "Secrétaire" },
+  { name: "Patricia Danilo Poirier", role: "Trésorière" },
   { name: "Joël Tisserand", role: "Trésorier" },
-  { name: "Patricia Danilo Poirier", role: "Trésorière adjointe" },
   {
     name: "Francine Piron",
-    role: "Secrétaire et Présidente de la section autonome Tir à l’arc",
+    role: "Présidente de la section autonome Tir à l’arc",
   },
   { name: "Michel Mesneau", role: "Président de la section autonome Golf" },
   {
     name: "Michel Moulin",
-    role: "Responsable de la section autonome Culture et découvertes",
+    role: "Responsable de la section autonome Culture et Découvertes",
   },
   { name: "Françoise Moulin" },
   { name: "Hubert Calu" },
   { name: "Francis Poirier" },
-  { name: "Catherine Mariau" },
-  { name: "Jacqueline Lecuyer" },
+  { name: "Jacqueline Lécuyer" },
   { name: "Marie Hélène Calmejane" },
   { name: "Marc Henry" },
   { name: "Daniel Grout" },
@@ -93,34 +103,54 @@ export const conseilAdministration: OrgMembre[] = [
   { name: "Jacqueline Daële" },
 ]
 
-export const commissions: OrgGroupe[] = [
+// Les cinq responsabilités transversales de l'organigramme du 9 décembre 2026.
+// Elles remplacent les trois commissions précédentes.
+export const responsabilites: OrgGroupe[] = [
   {
-    titre: "Commission Activités",
+    titre: "Communication & Événementiel",
+    membres: [
+      { name: "Jacqueline Lécuyer" },
+      { name: "Catherine Mariau" },
+      { name: "Manuel Dupont" },
+    ],
+  },
+  {
+    titre: "Web Master",
+    membres: [{ name: "Jean-Christophe Calmejane" }],
+  },
+  {
+    titre: "Planning & gestion des salles",
+    membres: [{ name: "Catherine Mariau" }],
+  },
+  {
+    titre: "Référents des activités",
     membres: [
       { name: "Daniel Grout" },
+      { name: "Jacqueline Lécuyer" },
       { name: "Catherine Mariau" },
-      { name: "Martine Merelle" },
       { name: "Marc Henry" },
-      { name: "Jacqueline Lecuyer" },
+      { name: "Hubert Calu" },
     ],
   },
   {
-    titre: "Pôle Communication",
-    membres: [
-      { name: "Jacqueline Lecuyer" },
-      { name: "Catherine Mariau" },
-      { name: "Joëlle Carpentier" },
+    titre: "Intendance",
+    missions: [
+      "Gestion des stocks",
+      "Catering réunions",
+      "Gestion des contrats d’assurance",
     ],
+    membres: [{ name: "Jacqueline Daële" }],
   },
+]
+
+// Les trois sections autonomes, qui conduisent leur activité et présentent
+// elles-mêmes leur bilan à l'assemblée générale.
+export const sectionsAutonomes: OrgGroupe[] = [
+  { titre: "Tir à l’arc", membres: [{ name: "Francine Piron" }] },
+  { titre: "Golf", membres: [{ name: "Michel Mesneau" }] },
   {
-    titre: "Commission Événementiel",
-    membres: [
-      { name: "Daniel Grout" },
-      { name: "Marie Hélène Calmejane" },
-      { name: "Jacqueline Daële" },
-      { name: "Françoise Moulin" },
-      { name: "Michel Moulin" },
-    ],
+    titre: "Culture et Découvertes",
+    membres: [{ name: "Françoise Moulin" }, { name: "Michel Moulin" }],
   },
 ]
 
