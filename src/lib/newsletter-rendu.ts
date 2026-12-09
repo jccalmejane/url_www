@@ -182,12 +182,22 @@ export function blocHtml(bloc: BlocSimple, t: ThemeComplet, o: OptionsRendu): st
       const taille = { 1: 28, 2: 22, 3: 17 }[niveau]
       const bandeau = bloc.bandeau !== false
       const texte = couleur(bloc.couleur, bandeau ? "#ffffff" : t.couleurPrincipale)
+      // Police propre au titre si elle est connue, sinon celle du document.
+      // On ne retient qu'une valeur de POLICES : le style est injecté tel
+      // quel, rien d'autre n'a le droit d'y entrer.
+      const policeTitre = POLICES.some((p) => p.valeur === bloc.police)
+        ? `font-family:${bloc.police}`
+        : police
+      // Gras : le choix de l'auteur l'emporte ; sans choix, on garde la règle
+      // d'origine (seul le petit niveau était en gras).
+      const gras = bloc.gras ?? niveau === 3
       const styles = [
         "margin:0",
-        police,
+        policeTitre,
         `font-size:${taille}px`,
         "line-height:1.25",
-        `font-weight:${niveau === 3 ? "bold" : "normal"}`,
+        `font-weight:${gras ? "bold" : "normal"}`,
+        `font-style:${bloc.italique ? "italic" : "normal"}`,
         `color:${texte}`,
         `text-align:${aligne(bloc.align, "left")}`,
       ]

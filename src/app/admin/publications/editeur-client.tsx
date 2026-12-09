@@ -11,6 +11,7 @@ import {
   ClipboardCopy,
   Copy,
   Download,
+  FileDown,
   LayoutTemplate,
   Monitor,
   Pencil,
@@ -322,6 +323,54 @@ export function EditeurPublication({
     URL.revokeObjectURL(a.href)
   }
 
+  /**
+   * PDF de la lettre, par l'impression du navigateur.
+   *
+   * On imprime exactement le HTML de l'e-mail : c'est ce que les adhérents
+   * reçoivent, donc l'archive leur est familière. Le texte reste du vrai
+   * texte — sélectionnable, cherchable, lisible par un lecteur d'écran —
+   * ce qu'une capture d'image ne donnerait pas.
+   *
+   * Passage par un cadre caché plutôt qu'une fenêtre : les bloqueurs de
+   * fenêtres surgissantes font échouer `window.open` une fois sur deux, sans
+   * rien dire à l'utilisateur.
+   */
+  function telechargerPdf() {
+    // @page : marges de la feuille. Le reste est déjà en style en ligne.
+    // Le <title> de l'e-mail est conservé : c'est lui que le navigateur
+    // propose comme nom de fichier, et c'est le titre de la lettre.
+    const html = pourEmail(origine).replace(
+      "</head>",
+      `<style>
+         @page { size: A4; margin: 12mm 10mm; }
+         @media print {
+           body { background: #ffffff !important; }
+           /* Évite qu'un bloc soit coupé en deux entre deux pages */
+           table, tr, td, img, h1, h2, h3 { page-break-inside: avoid; }
+         }
+       </style>
+       </head>`
+    )
+
+    const cadre = document.createElement("iframe")
+    cadre.setAttribute("aria-hidden", "true")
+    cadre.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0"
+    cadre.onload = () => {
+      const f = cadre.contentWindow
+      if (!f) return
+      f.focus()
+      f.print()
+      // On laisse le temps à la boîte d'impression de s'ouvrir avant de
+      // retirer le cadre : la détruire trop tôt annule l'impression.
+      setTimeout(() => cadre.remove(), 60_000)
+    }
+    document.body.appendChild(cadre)
+    cadre.srcdoc = html
+    setMessage(
+      "🖨️ Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » comme destination."
+    )
+  }
+
   async function supprimerPublication(p: Publication) {
     if (!window.confirm(`Supprimer définitivement « ${p.titre} » ?`)) return
     const res = await fetch("/api/admin/publications", {
@@ -384,6 +433,15 @@ export function EditeurPublication({
             </Button>
             <Button variant="outline" size="sm" className="rounded-xl" onClick={telechargerHtml} title="Télécharger le fichier HTML de l’e-mail">
               <Download className="mr-1 h-4 w-4" /> Télécharger
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="rounded-xl"
+              onClick={telechargerPdf}
+              title="Enregistrer la lettre en PDF, telle qu’elle part par e-mail"
+            >
+              <FileDown className="mr-1 h-4 w-4" /> PDF
             </Button>
             <Button size="sm" className="rounded-xl" onClick={enregistrer} disabled={enCours}>
               <Save className="mr-1 h-4 w-4" />

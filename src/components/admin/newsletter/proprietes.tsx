@@ -215,6 +215,40 @@ export function ProprietesBloc({
               <option value={3}>Petit</option>
             </select>
           </Ligne>
+          <Ligne label="Police">
+            <select
+              value={bloc.police ?? ""}
+              onChange={(e) => maj({ police: e.target.value || undefined })}
+              className={selectCls}
+            >
+              <option value="">Police du document</option>
+              {POLICES.map((p) => (
+                <option key={p.valeur} value={p.valeur}>
+                  {p.label}
+                </option>
+              ))}
+            </select>
+          </Ligne>
+          <div className="flex items-center gap-4">
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={bloc.gras ?? (bloc.niveau ?? 2) === 3}
+                onChange={(e) => maj({ gras: e.target.checked })}
+                className="h-4 w-4"
+              />
+              <strong>Gras</strong>
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={bloc.italique === true}
+                onChange={(e) => maj({ italique: e.target.checked })}
+                className="h-4 w-4"
+              />
+              <em>Italique</em>
+            </label>
+          </div>
           <label className="flex items-center gap-2 text-sm">
             <input
               type="checkbox"

@@ -31,6 +31,12 @@ export type BlocSimple =
       fond?: string // couleur du bandeau (par défaut : couleur principale)
       couleur?: string // couleur du texte
       align?: Alignement
+      // Typographie propre au titre. Non renseignée : le titre suit la police
+      // du document. La valeur doit être l'une de POLICES
+      // (src/lib/newsletter-rendu.ts) ; toute autre est ignorée au rendu.
+      police?: string
+      gras?: boolean
+      italique?: boolean
     }
   // `html` : texte mis en forme (gras, listes, couleurs…) ; `texte` reste
   // utilisé pour les anciens blocs sans mise en forme.
