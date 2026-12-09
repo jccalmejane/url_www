@@ -113,6 +113,10 @@ Page unique à ancres, composée de sections dans cet ordre :
 La navigation (`src/content/site-data.ts`) utilise des liens absolus (`/#union`)
 afin de fonctionner aussi depuis les pages d'activités.
 
+L'agenda et le bandeau défilant **ne montrent pas les sorties passées de plus de
+trois semaines** (§ 6.2). Elles restent visibles sur la page de leur activité,
+où elles font mémoire.
+
 **Tarifs d'adhésion 2026-2027** : adulte 25 €, 2ᵉ personne du couple 12 €, jeune
 (−18 ans) et étudiant (−25 ans) 8 €, plus la cotisation propre à chaque
 activité. Paiement par carte (AssoConnect), chèque à l'ordre de l'UNION,
@@ -131,9 +135,31 @@ bandeau l'indiquant. L'état est réversible depuis `/admin/activites`.
 
 ### 2.3 Vie de l'association
 
-- `/vie-de-lasso` — organigramme et liens
+- `/vie-de-lasso` — édito, organigramme, comptes rendus d'AG, repères historiques
 - `/vie-de-lasso/statuts` — statuts (quorum de l'assemblée générale : **25 %**, article 14)
 - `/vie-de-lasso/reglement-interieur` — règlement intérieur
+
+**Organigramme — réorganisation du 9 décembre 2026.** Tout vient de
+`src/content/association.ts` et s'affiche en quatre blocs : le **bureau**
+(cartes avec portrait), le **conseil d'administration** (17 membres), les
+**cinq responsabilités** transversales et les **trois sections autonomes**.
+
+| Fonction | Titulaire |
+|---|---|
+| Président | **Manuel Dupont** |
+| Vice-présidente | **Catherine Mariau** |
+| Secrétaire | **Jean-Christophe Calmejane** |
+| Trésoriers | **Patricia Danilo Poirier** et **Joël Tisserand**, à parité |
+
+Les **trois commissions** précédentes (Activités, Pôle Communication,
+Événementiel) sont supprimées : elles laissent place à Communication &
+Événementiel, Web Master, Planning & gestion des salles, Référents des
+activités, et Intendance (stocks, catering, assurances).
+
+Le nom du président figure à **trois endroits** dans le code — l'organigramme,
+le directeur de la publication des mentions légales, et la base de
+connaissances de l'assistant de recherche (`src/app/api/recherche/route.ts`).
+Les trois sont à reprendre ensemble à chaque changement de bureau.
 
 ### 2.4 Lettres d'information (`/lettres-dinformation`)
 
@@ -170,6 +196,13 @@ modifier lui-même** (§ 4.2).
 - `/mentions-legales`
 - `src/app/robots.ts` — **le site est actuellement masqué des moteurs de
   recherche** ; à ouvrir au lancement officiel.
+- **Pied de page** (`src/components/footer.tsx`) — plan du site, vie
+  associative, contact, puis trois boutons : **« Se connecter à AssoConnect »**
+  (espace adhérent, ajouté le 8 décembre 2026), « Adhérer / Donner » et « Haut
+  de page ». Les deux adresses AssoConnect du site — connexion et paiement —
+  sont réunies dans **`src/lib/assoconnect.ts`** : elles sont toutes deux sur
+  `union-rochefort-longvilliers.fr` et casseront ensemble le jour de la bascule
+  du domaine (point ouvert n° 6), d'où le fichier unique à corriger ce jour-là.
 
 ---
 
@@ -234,6 +267,14 @@ l'ont** — une carte menant à une redirection serait pire que pas de carte.
 | `/responsable` | Espaces des activités : photos, actualités, événements de n'importe quelle activité | contenu |
 | `/admin/comptes` | Comptes et droits d'accès | **super** |
 | `/admin/connexion` | Connexion par Microsoft, ou par identifiant et mot de passe | — |
+
+**Aperçu avant publication.** Le formulaire de création d'activité
+(`/admin/activites`) a un bouton **« Aperçu »** qui montre, sans rien
+enregistrer, la vignette telle qu'elle apparaîtra sur l'accueil et l'en-tête de
+la fiche avec son encadré « Infos pratiques ». L'aperçu se met à jour à la
+frappe et porte la mention « rien n'est encore en ligne ».
+`src/components/admin/apercu-activite.tsx` **reproduit** les deux rendus
+publics : il doit être corrigé en même temps qu'eux, sinon il mentirait.
 
 ### 4.2 Espace responsable (`/responsable`)
 
@@ -324,6 +365,7 @@ faisait qu'allonger l'attente.
 | `/api/admin/assistant` | POST | responsable — **ne modifie rien**, quota 30/h/personne |
 | `/api/recherche` | POST | public, quota 10/h/IP |
 | `/api/qrcode` | GET | public |
+| `/api/cron/purger-actualites` | GET | **`Authorization: Bearer $CRON_SECRET`** — aucun rôle, aucune session ; refuse tout si le secret n'est pas configuré (§ 6.2) |
 
 ---
 
@@ -435,17 +477,30 @@ veut pas dire à référencer.
 Les adresses du site y figurent en clair : elles seront à reprendre au
 basculement sur le nom de domaine définitif.
 
+**⚠️ Le support est en retard sur le site** (au 8 décembre 2026, après la
+séance). Cinq points à reprendre à la prochaine régénération :
+
+1. la liste nominative compte désormais **dix comptes** — Francis Jouffroy,
+   responsable du Golf, s'est ajouté ;
+2. le formulaire de création d'activité a un **bouton « Aperçu »** (§ 4.1) ;
+3. le bloc titre de l'éditeur a **police, gras et italique** (§ 6.3) ;
+4. l'éditeur a un bouton **« Enregistrer la lettre en PDF »** (§ 6.3), qui est
+   aussi la réponse à « comment une composition devient une lettre d'info » ;
+5. l'ajout d'une actualité exige une **date réelle**, et les sorties passées de
+   plus de trois semaines se retirent seules (§ 6.2).
+
 ---
 
 ## 6. Modèle de données
 
-Sept fichiers dans `data/content/`, lus par les chargeurs de `src/content/` et
+Huit fichiers dans `data/content/`, lus par les chargeurs de `src/content/` et
 écrits par les routes d'administration via `src/lib/content-store.ts`.
 
 | Fichier | Contenu | Type |
 |---|---|---|
 | `activities.json` | Fiches d'activités | `ActivityInfo[]` |
 | `events.json` | Actualités de l'agenda | `UnionEvent[]` |
+| `actualites-archivees.json` | Actualités retirées par la purge (§ 6.2) | `UnionEvent[]` |
 | `newsletters.json` | Lettres d'information | `Newsletter[]` |
 | `lettres-texte.json` | Extraits indexés pour l'assistant | `{slug, date, texte}[]` |
 | `publications.json` | Publications composées par blocs | `Publication[]` |
@@ -470,13 +525,38 @@ de bien-être, musicales. Une catégorie sans activité active n'est pas affich�
 
 ### 6.2 Actualité
 
-`date` (affichage libre, ex. « 12 OCT »), `title`, `desc`, `place`, `activite`
-(slug associé), `image`.
+`quand` (date réelle, `AAAA-MM-JJ`), `date` (affichage libre, ex. « 12 OCT »),
+`title`, `desc`, `place`, `activite` (slug associé), `image`.
 
-Le tri repose sur une **lecture approximative de la date écrite en clair** :
-jour et mois reconnus par motif, année déduite quand elle est absente en
-supposant la prochaine occurrence à venir. Une date non reconnue est renvoyée en
-fin de liste plutôt que de faire échouer l'affichage.
+**`quand` est le champ qui fait foi** pour le tri et pour la péremption ;
+`date` n'est plus qu'une étiquette d'affichage, générée depuis `quand` quand
+l'administrateur ne saisit rien. Le formulaire d'ajout exige `quand` (sélecteur
+de date) et affiche, sous chaque actualité, la date à laquelle elle se retirera
+du site.
+
+Le tri repose sur `quand` quand il est renseigné. À défaut — les actualités
+d'avant la bascule, ou celles saisies par une interface qui l'ignore — il
+retombe sur une **lecture approximative de la date écrite en clair** : jour et
+mois reconnus par motif, année déduite quand elle est absente en supposant la
+prochaine occurrence à venir. Une date non reconnue est renvoyée en fin de liste
+plutôt que de faire échouer l'affichage.
+
+**Règle de péremption — trois semaines de grâce.** Une actualité dont `quand`
+est passé de plus de **trois semaines** disparaît du site. Elle est appliquée à
+deux endroits, et `src/lib/peremption.ts` en est la seule source :
+
+- **à l'affichage**, `sansPerimees()` filtre la liste à chaque rendu — la règle
+  s'applique donc même si la purge ne tourne pas ;
+- **à la purge**, la routine quotidienne `/api/cron/purger-actualites`
+  (3 h du matin, `vercel.json`) **déplace** les actualités périmées dans
+  `actualites-archivees.json` avec la date d'archivage. Rien n'est détruit :
+  l'archive reste relisible, et une actualité retirée par erreur se remet en
+  place à la main.
+
+Une actualité **sans `quand` n'est jamais considérée comme périmée** : dans le
+doute, on garde. La route de purge exige l'en-tête
+`Authorization: Bearer $CRON_SECRET` et **refuse tout si le secret n'est pas
+configuré** (§ 11).
 
 **Règle métier** : les événements de l'activité `culture-et-decouvertes` sont
 automatiquement reversés dans les actualités de l'accueil et le bandeau
@@ -491,7 +571,26 @@ et `colonnes` permettant d'imbriquer des blocs selon cinq dispositions
 (`1-1`, `1-2`, `2-1`, `1-1-1`, `1-1-1-1`). Un thème règle l'apparence générale
 (fond, largeur — 600 px par défaut, police, couleurs).
 
+Le bloc **titre** porte, comme le bloc texte, sa propre typographie :
+`police` (l'une des valeurs de `POLICES`, sinon celle du document),
+`gras` et `italique`. Non renseignées, elles retombent sur le thème — un titre
+de niveau 3 reste gras par défaut, comme avant.
+
 Le HTML saisi est **toujours nettoyé** à l'enregistrement (voir § 9).
+
+**Un seul moteur de rendu.** `src/lib/newsletter-rendu.ts` produit le HTML des
+blocs pour les trois sorties : l'aperçu de l'éditeur, la page publique et
+l'export e-mail. Toute mise en forme ajoutée là se retrouve dans les trois ;
+c'est la raison pour laquelle ce fichier ne doit pas être contourné.
+
+**Export PDF.** L'éditeur propose « Enregistrer la lettre en PDF » à côté de
+« Télécharger ». Il imprime **la lettre telle qu'elle part par e-mail** dans un
+cadre caché, avec une feuille de style d'impression (A4, marges 12/10 mm, fond
+blanc, blocs non coupés entre deux pages) ; c'est la fenêtre d'impression du
+navigateur qui propose « Enregistrer au format PDF ». Le texte reste du vrai
+texte, sélectionnable, et le fichier porte le titre de la lettre. Le PDF obtenu
+peut ensuite être déposé dans `/admin/lettres` pour rejoindre les archives —
+c'est le chaînon entre « composer » et « archiver ».
 
 ### 6.4 Comptes rendus
 
@@ -649,6 +748,20 @@ Les règles qui en découlent :
    regarder la donnée réelle, pas celle du dépôt.
 3. **Après toute reprise de données en masse**, vérifier que les deux copies
    concordent.
+
+**Le sens de l'écart compte.** `comparer-contenu-sharepoint.mjs` signale toute
+différence, mais elles ne se valent pas :
+
+- **SharePoint en avance sur le dépôt : normal, et sain.** C'est ce que produit
+  chaque usage de l'administration. Exemple vu le 8 décembre : une publication
+  dans le dépôt, deux en ligne — la seconde était la lettre de décembre composée
+  par le président pendant sa formation. Rien à corriger. Le dépôt n'a pas à
+  suivre : il n'est qu'un point de départ.
+- **Le dépôt en avance sur SharePoint : c'est l'alerte.** Cela signifie qu'une
+  donnée a été écrite dans le dépôt et n'est jamais arrivée en ligne — la panne
+  ci-dessus, exactement. Il faut alors comprendre d'où vient cette écriture
+  avant de pousser quoi que ce soit : refaire le geste par l'administration vaut
+  mieux que réaligner à l'aveugle.
 
 | Besoin | Commande |
 |---|---|
@@ -855,6 +968,12 @@ Vercel).
 | `SP_RACINE` | Sous-dossier de la bibliothèque — **vide en local, non déclarée dans Vercel** (qui refuse une valeur vide ; absente et vide sont équivalentes) | facultatif |
 | `OPENAI_API_KEY` | Assistant de recherche | assistant |
 | `OPENAI_MODEL` | Modèle, défaut `gpt-5-mini` | facultatif |
+| `CRON_SECRET` | Jeton de la purge quotidienne des actualités (§ 6.2) | purge automatique |
+
+**`CRON_SECRET` est à poser dans les variables de projet Vercel** : sans lui, la
+route de purge refuse tout appel (401) et la routine ne tourne jamais. Le
+filtrage à l'affichage, lui, fonctionne sans elle — le site reste juste, seule
+l'archive ne se fait pas.
 
 `.env.example` liste ces onze variables, regroupées par usage et commentées
 (commande de génération du secret de session, avertissement sur l'expiration du
@@ -888,7 +1007,10 @@ Par ordre d'importance.
    2028, à suivre ou à remplacer par un certificat.
 5. **Référencement** — `robots.ts` masque le site ; à ouvrir au lancement.
 6. **Domaine** — bascule de `union-rochefort-longvilliers.fr` vers Vercel, avec
-   AssoConnect sur une sous-adresse.
+   AssoConnect sur une sous-adresse. Ce jour-là, **corriger
+   `src/lib/assoconnect.ts`** : il porte les deux seules adresses AssoConnect
+   du site (connexion à l'espace adhérent, paiement par carte), qui pointent
+   aujourd'hui vers ce domaine et deviendront fausses ensemble.
 7. **Catalogue de la barre d'assistance** (§ 4.3) — sept gestes au départ. Les
    suivants s'ajoutent un par un dans `INTENTIONS`, à mesure que l'usage dira
    lesquels manquent : mieux vaut un catalogue court et sûr qu'un catalogue
@@ -1029,4 +1151,11 @@ ont abouti, et `events.json` est revenu **à l'octet près** à son état de dé
 | **Le compte rendu de sortie passe par l'éditeur des lettres, pas par un éditeur à part** | Décision du 8 décembre 2026. Ce que les responsables produisent — titre, photos légendées, textes, mise en page en colonnes — est exactement ce que fait l'éditeur par blocs ; écrire un second éditeur, plus pauvre, aurait doublé le code à maintenir et frustré les responsables. Le cloisonnement ne vient donc pas de l'outil mais de la donnée : la publication est obligatoirement rattachée à une activité, et un responsable ne voit que celles de ses activités. |
 | **Une partie de formation par menu, avec un exemple saisi** | Une formation qui s'arrête au tour d'horizon ne sert personne : chacun repart avec la carte qui le concerne. Les six menus ont donc chacun leur marche à suivre et leur exemple complet, saisi pour de vrai à l'écran — c'est l'exemple qui fait retenir, pas la liste des champs. |
 | **`SP_RACINE` laissée vide** | `data/content/` et `public/` à la racine de la bibliothèque : un administrateur qui ouvre « Documents partagés » reconnaît immédiatement l'arborescence du site, sans niveau intermédiaire sans signification. |
+| **Les commissions remplacées par cinq responsabilités nommées** | Décision du 9 décembre 2026, avec le nouveau bureau. Les trois commissions décrivaient des groupes de travail ; l'organigramme adopté décrit des responsabilités — qui s'occupe de quoi, et qui appeler. C'est ce que cherche un adhérent qui ouvre cette page. La contrepartie assumée : deux personnes qui ne figuraient que dans les anciennes commissions (Joëlle Carpentier, Martine Merelle) n'y apparaissent plus ; Martine Merelle reste au conseil d'administration, Joëlle Carpentier n'en faisait pas partie. |
+| **Une date réelle (`quand`) à côté de la date d'affichage, plutôt que de continuer à deviner** | Décision du 8 décembre 2026. La péremption automatique devait reposer sur quelque chose de sûr : la lecture approximative suffisait à trier, pas à décider d'un retrait. Le cas qui a tranché est réel — « SAM 5 DÉC 2026 » était lu *26 décembre*, parce que les chiffres de l'année ressemblaient à un jour. Une actualité retirée trois semaines trop tôt, ou gardée trois semaines de trop, est une erreur visible de tous. L'étiquette libre est conservée : c'est elle qui donne « 12 OCT » plutôt qu'une date administrative. |
+| **Les actualités périmées sont archivées, jamais détruites** | Même raison que « suspendre plutôt que supprimer » : une sortie retirée par erreur doit pouvoir revenir, et l'historique de l'association a de la valeur. La purge déplace donc dans `actualites-archivees.json`, en datant l'archivage. Et comme le filtrage se fait aussi à l'affichage, le site reste juste même si la routine ne tourne pas — la purge ne fait que du rangement, pas de l'exactitude. |
+| **Les sorties passées restent sur la page de leur activité** | Décision du 8 décembre 2026. L'accueil doit montrer ce qui vient ; la page d'une activité, ce qu'elle fait. Une sortie de l'an dernier n'encombre pas l'agenda mais prouve qu'une activité vit — c'est la différence entre un agenda et une mémoire. |
+| **L'aperçu d'activité reproduit les rendus publics, au lieu de les réutiliser** | Les deux rendus publics sont des composants de page, avec leurs lectures de données ; les instancier dans un formulaire aurait demandé de fabriquer une fausse activité complète. La copie est assumée, avec un avertissement en tête du fichier : le risque qu'elle dérive est réel, mais un aperçu qui se contenterait d'un dessin approximatif ne servirait à rien. |
+| **Le PDF d'une publication est imprimé par le navigateur, pas fabriqué sur le serveur** | Décision du 8 décembre 2026. Un moteur de rendu PDF côté serveur (Chromium sans affichage) aurait ajouté une dépendance lourde, un temps de réponse et un deuxième rendu à maintenir — pour un résultat qui aurait pu s'écarter de l'e-mail. Imprimer l'e-mail lui-même garantit que le PDF *est* la lettre : même HTML, même moteur de rendu, texte sélectionnable. Le prix est une fenêtre d'impression à valider, et l'impossibilité de produire un PDF automatiquement sans navigateur. |
+| **La typographie des titres suit celle du bloc texte** | Un titre qui ne peut pas changer de police oblige à le faire en bloc texte, ce que les administrateurs faisaient déjà — en perdant la structure du document. Les trois réglages (police, gras, italique) ne font qu'aligner le bloc titre sur ce que le bloc texte permettait depuis le début, et ils retombent sur le thème quand on n'y touche pas. |
 | **Le message d'échec d'enregistrement n'envoie plus personne modifier le dépôt** | Décision du 8 décembre 2026, après panne. L'écran « Comptes » conseillait, en cas d'échec, de « faire la modification sur la version locale » — un geste qui ne change rien en ligne et qui donne l'illusion du contraire. C'est exactement ce qui s'est produit : neuf comptes écrits dans `data/content/comptes.json`, jamais arrivés dans SharePoint, et plus aucun administrateur capable de se connecter pendant trois jours (§ 8.1). Un message d'erreur qui propose une fausse solution est pire qu'un message d'erreur sec. |
