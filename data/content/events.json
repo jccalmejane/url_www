@@ -4,32 +4,37 @@
     "title": "Assemblée Générale",
     "desc": "Assemblée générale de l'association, à 10h.",
     "place": "Salle de la Ferme – Longvilliers",
-    "image": "/media/actualites/1789419925878-assemblee-generale-2026.png"
+    "image": "/media/actualites/1789419925878-assemblee-generale-2026.png",
+    "quand": "2026-11-21"
   },
   {
     "date": "SAM 5 DÉC 2026",
     "title": "Téléthon — Tournoi de Bridge",
     "desc": "Tournoi de bridge au profit du Téléthon, à 14h.",
     "place": "Salle Paragot – Bullion",
-    "activite": "bridge"
+    "activite": "bridge",
+    "quand": "2026-12-05"
   },
   {
     "date": "SAM 27 FÉV 2027",
     "title": "Conférence IA 1",
     "desc": "Première conférence sur l'intelligence artificielle, à 20h30.",
-    "place": "Salle de la Ferme – Longvilliers"
+    "place": "Salle de la Ferme – Longvilliers",
+    "quand": "2027-02-27"
   },
   {
     "date": "SAM 20 MARS 2027",
     "title": "Conférence IA 2",
     "desc": "Deuxième conférence sur l'intelligence artificielle, à 20h30.",
-    "place": "Salle de la Ferme – Longvilliers"
+    "place": "Salle de la Ferme – Longvilliers",
+    "quand": "2027-03-20"
   },
   {
     "date": "DIM 30 MAI 2027",
     "title": "Tir à l’arc — Concours annuel",
     "desc": "Concours annuel de la Compagnie des Archers de Gui Le Rouge.",
     "place": "Sur le pas de tir, route de Bullion",
-    "activite": "tir-a-larc"
+    "activite": "tir-a-larc",
+    "quand": "2027-05-30"
   }
 ]

@@ -7,6 +7,7 @@ import {
   slugifier,
 } from "@/lib/content-store"
 import { rafraichir } from "@/lib/rafraichir"
+import { libelleDepuisQuand, lireQuand } from "@/lib/peremption"
 import type { UnionEvent } from "@/content/events"
 import type { ActivityInfo } from "@/content/activities"
 
@@ -16,15 +17,27 @@ const MAX_IMAGE = 8 * 1024 * 1024 // 8 Mo
 export async function POST(request: Request) {
   if (!(await estAdmin())) return NextResponse.json({ ok: false }, { status: 401 })
   const form = await request.formData()
-  const date = String(form.get("date") ?? "").trim()
+  const quand = String(form.get("quand") ?? "").trim()
+  // Le libellé affiché est libre ; laissé vide, on le fabrique depuis la date.
+  const date =
+    String(form.get("date") ?? "").trim() ||
+    (quand ? libelleDepuisQuand(quand) : "")
   const title = String(form.get("title") ?? "").trim()
   const desc = String(form.get("desc") ?? "").trim()
   const place = String(form.get("place") ?? "").trim()
   const activite = String(form.get("activite") ?? "").trim()
   const photo = form.get("photo")
 
-  if (!date || !title) {
-    return NextResponse.json({ ok: false, erreur: "Date et titre obligatoires" }, { status: 400 })
+  if (!title) {
+    return NextResponse.json({ ok: false, erreur: "Le titre est obligatoire" }, { status: 400 })
+  }
+  // La vraie date est exigée : c'est elle qui permet de retirer l'actualité
+  // toute seule une fois passée (§ 2.3). Sans elle, elle resterait à vie.
+  if (!lireQuand(quand)) {
+    return NextResponse.json(
+      { ok: false, erreur: "La date de l'événement est obligatoire (jour, mois, année)" },
+      { status: 400 }
+    )
   }
   if (activite) {
     const activites = await lireJson<ActivityInfo[]>("activities.json")
@@ -50,6 +63,7 @@ export async function POST(request: Request) {
   const events = await lireJson<UnionEvent[]>(FICHIER)
   events.push({
     date,
+    quand,
     title,
     desc,
     place,

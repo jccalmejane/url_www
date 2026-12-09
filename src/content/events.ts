@@ -4,10 +4,15 @@
 // Lecture à l'exécution (voir activities.ts pour le pourquoi).
 import { cache } from "react"
 import { lireJson } from "@/lib/content-store"
+import { lireQuand, sansPerimees } from "@/lib/peremption"
 import { lireActiviteParSlug } from "./activities"
 
 export type UnionEvent = {
-  date: string // affichage court, ex. "12 OCT"
+  date: string // affichage court, ex. "12 OCT" — libre, peut dire "26-27 SEPT"
+  quand?: string // la vraie date, "AAAA-MM-JJ" : c'est elle qui fait foi pour
+  // le tri et pour la péremption (src/lib/peremption.ts). Pour un événement
+  // sur plusieurs jours, son dernier jour. Facultative pour les anciennes
+  // entrées, obligatoire à la saisie depuis le 8 décembre 2026.
   title: string
   desc: string
   place: string
@@ -28,9 +33,18 @@ const MOIS_ORDRE: Record<string, number> = {
   JUIN: 5, JUIL: 6, AOUT: 7, AOÛT: 7, SEPT: 8, OCT: 9, NOV: 10, DEC: 11, DÉC: 11,
 }
 
+// Clé de tri d'un événement. On se fie à `quand` dès qu'elle est là ; sinon on
+// retombe sur la lecture approximative du libellé, ci-dessous.
+function cleDeTri(ev: UnionEvent): number {
+  const vraie = lireQuand(ev.quand)
+  return vraie ? vraie.getTime() : cleApprochee(ev.date)
+}
+
 // "JEU 24 SEPT 2026", "26-27 SEPT", "21 NOV"… → date approximative pour le tri.
-// Sans année, on suppose la prochaine occurrence à venir.
-function cleDeTri(date: string): number {
+// Sans année, on suppose la prochaine occurrence à venir : c'est un pis-aller
+// pour les entrées d'avant le champ `quand`, et la raison pour laquelle la
+// péremption ne se fie jamais au libellé.
+function cleApprochee(date: string): number {
   const n = date.toUpperCase()
   const jour = Number(n.match(/(\d{1,2})/)?.[1] ?? 15)
   const mois = Object.keys(MOIS_ORDRE).find((m) => n.includes(m))
@@ -46,18 +60,24 @@ function cleDeTri(date: string): number {
 }
 
 // Actualités générales + événements des activités listées, triés par date.
+//
+// Ce qui est dépassé depuis plus de trois semaines ne s'affiche plus : la
+// section s'appelle « Retrouvez ici nos prochains rendez-vous ». Pour l'agenda
+// général, la routine quotidienne archive en plus l'entrée ; pour les sorties
+// d'activité, elle reste sur la page de l'activité, où elle a sa place.
 export const lireActualitesAffichees = cache(async (): Promise<UnionEvent[]> => {
   const [evenements, parSlug] = await Promise.all([
     lireEvenements(),
     lireActiviteParSlug(),
   ])
-  return [
+  return sansPerimees([
     ...evenements,
     ...ACTIVITES_DANS_ACTUS.flatMap((slug) => {
       const a = parSlug.get(slug)
       if (a?.suspendue) return []
       return (a?.events ?? []).map((ev) => ({
         date: ev.date,
+        ...(ev.quand ? { quand: ev.quand } : {}),
         title: ev.title,
         desc: ev.desc ?? "",
         place: ev.place ?? "",
@@ -65,5 +85,5 @@ export const lireActualitesAffichees = cache(async (): Promise<UnionEvent[]> => 
         ...(ev.image ? { image: ev.image } : {}),
       }))
     }),
-  ].sort((x, y) => cleDeTri(x.date) - cleDeTri(y.date))
+  ]).sort((x, y) => cleDeTri(x) - cleDeTri(y))
 })

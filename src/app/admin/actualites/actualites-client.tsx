@@ -9,6 +9,19 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { UnionEvent } from "@/content/events"
+import { SEMAINES_DE_GRACE, estDepassee, lireQuand } from "@/lib/peremption"
+
+/** « 12 décembre 2026 » : le jour où l'actualité quittera le site. */
+function dateDeRetrait(quand: string): string {
+  const d = lireQuand(quand)
+  if (!d) return "—"
+  d.setDate(d.getDate() + SEMAINES_DE_GRACE * 7)
+  return d.toLocaleDateString("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  })
+}
 
 export function AdminActualites({
   initiales,
@@ -77,8 +90,31 @@ export function AdminActualites({
           </CardHeader>
           <CardContent>
             <form onSubmit={ajouter} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Input name="date" placeholder="Date affichée (ex. 21 NOV)" required />
-              <Input name="title" placeholder="Titre (ex. Assemblée Générale)" required />
+              <label className="text-sm font-medium">
+                Date de l’événement
+                <Input name="quand" type="date" className="mt-1" required />
+                <span className="mt-1 block text-xs font-normal text-muted-foreground">
+                  S’il dure plusieurs jours, indiquez le dernier. L’actualité
+                  se retirera d’elle-même trois semaines après.
+                </span>
+              </label>
+              <label className="text-sm font-medium">
+                Titre
+                <Input
+                  name="title"
+                  placeholder="ex. Assemblée Générale"
+                  className="mt-1"
+                  required
+                />
+              </label>
+              <label className="text-sm font-medium sm:col-span-2">
+                Date affichée sur le site (facultatif)
+                <Input name="date" placeholder="ex. 26-27 SEPT" className="mt-1" />
+                <span className="mt-1 block text-xs font-normal text-muted-foreground">
+                  Laissez vide et le site l’écrit tout seul. À ne remplir que
+                  pour un libellé particulier : « 26-27 SEPT », « 23 OU 29 AVR ».
+                </span>
+              </label>
               <Input
                 name="place"
                 placeholder="Lieu (ex. Salle de la Ferme – Longvilliers)"
@@ -154,6 +190,22 @@ export function AdminActualites({
                       Activité : {nomActivite(ev.activite) ?? ev.activite}
                     </div>
                   )}
+                  <div className="mt-1 text-xs text-muted-foreground">
+                    {ev.quand ? (
+                      estDepassee(ev) ? (
+                        <span className="font-medium text-amber-700">
+                          Passée depuis plus de trois semaines — elle a quitté
+                          le site et sera archivée cette nuit.
+                        </span>
+                      ) : (
+                        `Se retirera du site le ${dateDeRetrait(ev.quand)}`
+                      )
+                    ) : (
+                      <span className="font-medium text-amber-700">
+                        Sans date réelle — elle ne se retirera pas toute seule.
+                      </span>
+                    )}
+                  </div>
                   </div>
                 </div>
                 <Button

@@ -125,67 +125,80 @@
       {
         "date": "JEU 24 SEPT 2026",
         "title": "Journée dans le Vexin",
-        "desc": "Visite théâtralisée du village de Genainville « Sur les pas de Rodolphe Salis » (propriétaire du Chat Noir à Montmartre). Domaine de Villarceaux à Chaussy."
+        "desc": "Visite théâtralisée du village de Genainville « Sur les pas de Rodolphe Salis » (propriétaire du Chat Noir à Montmartre). Domaine de Villarceaux à Chaussy.",
+        "quand": "2026-09-24"
       },
       {
         "date": "VEN 16 OCT 2026",
         "title": "Histoire du Louvre",
-        "desc": "Histoire du Louvre au gré de son architecture. Jardins des Champs-Élysées."
+        "desc": "Histoire du Louvre au gré de son architecture. Jardins des Champs-Élysées.",
+        "quand": "2026-10-16"
       },
       {
         "date": "JEU 19 NOV 2026",
         "title": "Église Sainte-Thérèse d’Elisabethville",
-        "desc": "À Aubergenville (78). Maisonnettes des Sœurs Boulanger à Gargenville (78)."
+        "desc": "À Aubergenville (78). Maisonnettes des Sœurs Boulanger à Gargenville (78).",
+        "quand": "2026-11-19"
       },
       {
         "date": "VEN 27 NOV 2026",
         "title": "Exposition Paul Cézanne",
-        "desc": "« Cézanne et nous » au Grand Palais."
+        "desc": "« Cézanne et nous » au Grand Palais.",
+        "quand": "2026-11-27"
       },
       {
         "date": "VEN 11 DÉC 2026",
         "title": "Musée de la Libération de Paris",
-        "desc": "Général Leclerc – Jean Moulin, et maison-atelier Jean Lurçat."
+        "desc": "Général Leclerc – Jean Moulin, et maison-atelier Jean Lurçat.",
+        "quand": "2026-12-11"
       },
       {
         "date": "VEN 8 JAN 2027",
         "title": "Exposition Mary Cassatt",
-        "desc": "« Le choix de l'indépendance », au musée d'Orsay."
+        "desc": "« Le choix de l'indépendance », au musée d'Orsay.",
+        "quand": "2027-01-08"
       },
       {
         "date": "JEU 21 JAN 2027",
         "title": "Hôtel Kergorlay-Langsdorff et Musée Clemenceau",
-        "desc": "Visite de l'hôtel Kergorlay-Langsdorff, puis du musée Clemenceau."
+        "desc": "Visite de l'hôtel Kergorlay-Langsdorff, puis du musée Clemenceau.",
+        "quand": "2027-01-21"
       },
       {
         "date": "VEN 26 FÉV 2027",
         "title": "Vie Romantique et Gustave Moreau",
-        "desc": "Musée de la Vie Romantique et musée Gustave Moreau."
+        "desc": "Musée de la Vie Romantique et musée Gustave Moreau.",
+        "quand": "2027-02-26"
       },
       {
         "date": "JEU 18 MARS 2027",
         "title": "Journée à Montargis",
-        "desc": "Visite guidée de « la Venise du Gâtinais » aux 131 ponts et passerelles. Musée de Chine. Découverte de la véritable prasline."
+        "desc": "Visite guidée de « la Venise du Gâtinais » aux 131 ponts et passerelles. Musée de Chine. Découverte de la véritable prasline.",
+        "quand": "2027-03-18"
       },
       {
         "date": "VEN 2 AVR 2027",
         "title": "Expositions Marie Laurencin et Bruxelles 1900",
-        "desc": "Marie Laurencin au musée du Luxembourg et Bruxelles 1900 au Petit Palais."
+        "desc": "Marie Laurencin au musée du Luxembourg et Bruxelles 1900 au Petit Palais.",
+        "quand": "2027-04-02"
       },
       {
         "date": "23 OU 29 AVR 2027",
         "title": "Journée à Châteaudun",
-        "desc": "Le château et les grottes du Foulon (vendredi 23 ou jeudi 29 avril, à confirmer)."
+        "desc": "Le château et les grottes du Foulon (vendredi 23 ou jeudi 29 avril, à confirmer).",
+        "quand": "2027-04-29"
       },
       {
         "date": "JEU 20 MAI 2027",
         "title": "Journée à Milly-la-Forêt",
-        "desc": "Le Cyclop, l'Écomusée des pompiers et la chapelle Saint-Blaise-des-Simples."
+        "desc": "Le Cyclop, l'Écomusée des pompiers et la chapelle Saint-Blaise-des-Simples.",
+        "quand": "2027-05-20"
       },
       {
         "date": "1-4 JUIN 2027",
         "title": "Séjour en Berry",
-        "desc": "Bourges (quartier historique, palais Jacques-Cœur, cathédrale, les Marais) • Menetou-Salon (château et dégustation, village des potiers de La Borne, « Cathédrale » de Jean Linard à Neuvy-Deux-Clochers) • Mehun-sur-Yèvre (cité médiévale, cité de la porcelaine) • Valençay (château et parc)."
+        "desc": "Bourges (quartier historique, palais Jacques-Cœur, cathédrale, les Marais) • Menetou-Salon (château et dégustation, village des potiers de La Borne, « Cathédrale » de Jean Linard à Neuvy-Deux-Clochers) • Mehun-sur-Yèvre (cité médiévale, cité de la porcelaine) • Valençay (château et parc).",
+        "quand": "2027-06-04"
       }
     ],
     "journal": [],
@@ -359,7 +372,8 @@
         "date": "14 DÉC",
         "title": "Concert Atelier Blues",
         "desc": "Restitution de l’atelier – entrée libre.",
-        "place": "Auditorium municipal"
+        "place": "Auditorium municipal",
+        "quand": "2026-12-14"
       }
     ],
     "journal": [

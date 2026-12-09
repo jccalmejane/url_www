@@ -12,7 +12,11 @@ import { cache } from "react"
 import { lireJson } from "@/lib/content-store"
 
 export type ActivityEvent = {
-  date: string // affichage court, ex. "14 DÉC"
+  date: string // affichage court, ex. "14 DÉC" — libre
+  quand?: string // la vraie date, "AAAA-MM-JJ" (voir UnionEvent.quand).
+  // Une sortie passée reste sur la page de l'activité — c'est la trace de la
+  // saison — mais quitte les actualités de l'accueil au bout de trois
+  // semaines (src/lib/peremption.ts).
   title: string
   desc?: string
   place?: string
