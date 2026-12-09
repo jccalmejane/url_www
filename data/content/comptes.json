@@ -48,6 +48,15 @@
     ]
   },
   {
+    "id": "francis-jouffroy",
+    "nom": "Francis Jouffroy",
+    "role": "responsable",
+    "email": "f.jouffroy@unionrl.onmicrosoft.com",
+    "activites": [
+      "golf"
+    ]
+  },
+  {
     "id": "marc-henry",
     "nom": "Marc Henry",
     "role": "responsable",
