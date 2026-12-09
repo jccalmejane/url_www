@@ -1,6 +1,7 @@
 import Link from "next/link"
-import { Heart, ArrowRight, Mail, MapPin } from "lucide-react"
+import { Heart, ArrowRight, LogIn, Mail, MapPin } from "lucide-react"
 import { Container } from "@/components/primitives"
+import { ASSOCONNECT_CONNEXION } from "@/lib/assoconnect"
 
 const planDuSite = [
   { label: "Accueil", href: "/#top" },
@@ -92,7 +93,18 @@ export default function Footer() {
               Administration
             </Link>
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {/* Espace adhérent AssoConnect : l'adhésion, les paiements et le
+                compte de l'adhérent y restent (§ 13 du journal des décisions). */}
+            <a
+              href={ASSOCONNECT_CONNEXION}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 hover:bg-muted"
+            >
+              <LogIn className="h-4 w-4 text-primary" /> Se connecter à
+              AssoConnect
+            </a>
             <Link
               href="/#adhesion"
               className="inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 hover:bg-muted"

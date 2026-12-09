@@ -3,13 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Container, SectionTitle } from "@/components/primitives"
-
-// Lien de paiement en ligne AssoConnect (CB, 3D Secure) de l'Union.
-// Décision : AssoConnect reste l'outil d'adhésion/paiement. Le jour où le
-// domaine union-rochefort-longvilliers.fr bascule vers ce site, AssoConnect
-// passera sur une sous-adresse et cette URL devra être mise à jour.
-const PAIEMENT_EN_LIGNE_URL =
-  "https://www.union-rochefort-longvilliers.fr/page/1085044-paiement-en-ligne-par-cb"
+import { ASSOCONNECT_PAIEMENT as PAIEMENT_EN_LIGNE_URL } from "@/lib/assoconnect"
 
 const TARIFS = [
   { label: "Adulte", prix: "25 €" },
