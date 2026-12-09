@@ -3,11 +3,16 @@
 import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ArrowLeft, CirclePause, Pencil, CirclePlay, Plus, Trash2, X } from "lucide-react"
+import { ArrowLeft, CirclePause, Eye, EyeOff, Pencil, CirclePlay, Plus, Trash2, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  ApercuActiviteVue,
+  apercuDepuisFormulaire,
+  type ApercuActivite,
+} from "@/components/admin/apercu-activite"
 import type { ActivityInfo } from "@/content/activities"
 
 const CATEGORIES = [
@@ -41,9 +46,40 @@ export function AdminActivites({
   const [enEdition, setEnEdition] = React.useState<ActivityInfo | null>(null)
   const formRef = React.useRef<HTMLDivElement>(null)
 
+  // ─── Aperçu avant publication ───
+  // Les champs restent non contrôlés (defaultValue) : on relit le formulaire
+  // à chaque frappe plutôt que de tout passer en état React, ce qui aurait
+  // demandé de réécrire chaque champ.
+  const [apercu, setApercu] = React.useState<ApercuActivite | null>(null)
+  // L'adresse temporaire de la photo choisie, à libérer quand elle change.
+  const urlPhoto = React.useRef<string | null>(null)
+
+  function libererPhoto() {
+    if (urlPhoto.current) {
+      URL.revokeObjectURL(urlPhoto.current)
+      urlPhoto.current = null
+    }
+  }
+  React.useEffect(() => libererPhoto, [])
+
+  /** Relit le formulaire. `forcer` sert au premier clic, aperçu encore fermé. */
+  function rafraichirApercu(form: HTMLFormElement, forcer = false) {
+    if (!forcer && !apercu) return
+    const fichier = (form.elements.namedItem("photo") as HTMLInputElement | null)?.files?.[0]
+    libererPhoto()
+    if (fichier) urlPhoto.current = URL.createObjectURL(fichier)
+    setApercu(apercuDepuisFormulaire(form, urlPhoto.current ?? enEdition?.img))
+  }
+
+  function fermerApercu() {
+    libererPhoto()
+    setApercu(null)
+  }
+
   function commencerEdition(a: ActivityInfo) {
     setEnEdition(a)
     setMessage("")
+    fermerApercu()
     formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
   }
 
@@ -66,6 +102,7 @@ export function AdminActivites({
           : "✅ Activité créée — sa page et sa vignette sont en ligne."
       )
       setEnEdition(null)
+      fermerApercu()
       ;(e.target as HTMLFormElement).reset()
       router.refresh()
     } else {
@@ -159,6 +196,8 @@ export function AdminActivites({
               <form
                 key={enEdition?.slug ?? "nouvelle"}
                 onSubmit={envoyer}
+                onInput={(e) => rafraichirApercu(e.currentTarget)}
+                onChange={(e) => rafraichirApercu(e.currentTarget)}
                 className="grid grid-cols-1 gap-4 sm:grid-cols-2"
               >
                 <Input
@@ -236,6 +275,40 @@ export function AdminActivites({
                   placeholder="Site de la section (facultatif)"
                   defaultValue={enEdition?.website}
                 />
+
+                {/* Aperçu : rien n'est enregistré tant qu'on n'a pas publié. */}
+                <div className="sm:col-span-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full rounded-2xl"
+                    onClick={(e) => {
+                      const form = e.currentTarget.form
+                      if (!form) return
+                      if (apercu) fermerApercu()
+                      else rafraichirApercu(form, true)
+                    }}
+                  >
+                    {apercu ? (
+                      <>
+                        <EyeOff className="mr-2 h-4 w-4" /> Masquer l’aperçu
+                      </>
+                    ) : (
+                      <>
+                        <Eye className="mr-2 h-4 w-4" /> Voir l’aperçu avant de publier
+                      </>
+                    )}
+                  </Button>
+
+                  {apercu && (
+                    <div className="mt-4 rounded-2xl border-2 border-dashed border-primary/40 bg-muted/30 p-4">
+                      <p className="mb-4 text-sm font-semibold text-primary">
+                        Aperçu — rien n’est encore en ligne
+                      </p>
+                      <ApercuActiviteVue a={apercu} />
+                    </div>
+                  )}
+                </div>
 
                 <Button type="submit" className="rounded-2xl sm:col-span-2" disabled={enCours}>
                   {enCours
